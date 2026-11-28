@@ -48,7 +48,7 @@
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1795796165,
+  "updated_at": 1795850772,
   "versions": [
     {
       "changelog": "v1.24.0：聊天 AI、TTS、查在线与群管理增强；新增背包/末影箱指定格物品查询。",
@@ -57,8 +57,8 @@
         {
           "filename": "HuHoBot-Penguin-1.24.jar",
           "primary": true,
-          "sha256": "5dcbf6e2248a47b823a2a0570b1309ef179d146c05151920116b97c854c49919",
-          "size": 37470819,
+          "sha256": "6832795911ab1aebf0c4a4f62daffd346ded9e6a357be0b46b4c9e78511b82e0",
+          "size": 37508401,
           "url": "https://github.com/MOCG3D/PenguinAgent/releases/download/v1.24.0/HuHoBot-Penguin-1.24.jar"
         }
       ],

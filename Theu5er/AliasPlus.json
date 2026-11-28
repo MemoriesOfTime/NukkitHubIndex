@@ -33,17 +33,17 @@
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1795793994,
+  "updated_at": 1795857583,
   "versions": [
     {
-      "changelog": "v1.1.2\r\nResourcePackSpoof:\r\n- 修复再次进服会下载所有人的资源包问题\r\nPerformance:\r\n- 改用 H2 存储数据，显著提升读写速度\r\nIdFormat(DeviceIdFormat):\r\n- 给ClientRandomId与SelfSignedId添加了非法值判断\r\nCommand:\r\n- 增加子命令 /alias -stats 输出各维度累计处罚了多少账号\r\n- 增加子命令 /alias -reload 用于重加载配置\r\nBlobCache:\r\n- 增加debug选项\r\nMisc:\r\n- 优化文件结构\r\n- 修复一些小问题\r\nAPI:\r\n- 改进Punish API\r\n- 移除执行命令的log",
+      "changelog": "v1.1.2\r\nResourcePackSpoof:\r\n- 修复再次进服会下载所有人的资源包问题\r\nPerformance:\r\n- 改用 H2 存储数据，显著提升读写速度\r\nIdFormat(DeviceIdFormat):\r\n- 给ClientRandomId与SelfSignedId添加了非法值判断\r\nCommand:\r\n- 增加子命令 /alias -stats 输出各维度累计处罚了多少账号\r\n- 增加子命令 /alias -reload 用于重加载配置\r\nBlobCache:\r\n- 增加debug选项\r\nMisc:\r\n- 优化文件结构\r\n- 修复一些小问题\r\nAPI:\r\n- 改进Punish API",
       "downloads": 0,
       "files": [
         {
           "filename": "AliasPlus-1.1.2.jar",
           "primary": true,
-          "sha256": "7c3e38ba83222a42be9caff05e908ca8f55d790f2fbb2e368066611db3812b81",
-          "size": 2726583,
+          "sha256": "29f252cece729c4f34deab9bb3387f0bd82061fd1be0f4d9e4ecd86de029020e",
+          "size": 2725998,
           "url": "https://github.com/Theu5er/AliasPlus/releases/download/v1.1.2/AliasPlus-1.1.2.jar"
         }
       ],
