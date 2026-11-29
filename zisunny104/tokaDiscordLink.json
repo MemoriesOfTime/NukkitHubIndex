@@ -30,7 +30,6 @@
   "links": null,
   "manifest_path": "src/main/resources/plugin.yml",
   "name": "tokaDiscordLink",
-  "pending": true,
   "primary_target": "nkx",
   "server_version": "",
   "source": "https://github.com/zisunny104/tokaDiscordLink",
@@ -40,6 +39,24 @@
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1793736987,
-  "versions": []
+  "updated_at": 1795977883,
+  "versions": [
+    {
+      "changelog": "SHA-256: `a823231bea7a709c84938aae832077b20f6b3f28c9679a976cff508bd9f244ef`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaDiscordLink-0.3.23.jar",
+          "primary": true,
+          "sha256": "a823231bea7a709c84938aae832077b20f6b3f28c9679a976cff508bd9f244ef",
+          "size": 28649647,
+          "url": "https://github.com/zisunny104/tokaDiscordLink/releases/download/v0.3.23/tokaDiscordLink-0.3.23.jar"
+        }
+      ],
+      "name": "tokaDiscordLink 0.3.23",
+      "prerelease": false,
+      "published_at": 1795977770,
+      "version": "v0.3.23"
+    }
+  ]
 }

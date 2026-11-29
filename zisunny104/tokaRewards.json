@@ -35,7 +35,6 @@
   "links": null,
   "manifest_path": "src/main/resources/plugin.yml",
   "name": "tokaRewards",
-  "pending": true,
   "primary_target": "nkx",
   "server_version": "",
   "source": "https://github.com/zisunny104/tokaRewards",
@@ -45,6 +44,24 @@
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1793736995,
-  "versions": []
+  "updated_at": 1795977903,
+  "versions": [
+    {
+      "changelog": "SHA-256: `9276018d324cf8b77f82dfcd8dc3c73d84d2634de9dbb4af50682fb9f54e8da4`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaRewards-0.3.17.jar",
+          "primary": true,
+          "sha256": "9276018d324cf8b77f82dfcd8dc3c73d84d2634de9dbb4af50682fb9f54e8da4",
+          "size": 12802357,
+          "url": "https://github.com/zisunny104/tokaRewards/releases/download/v0.3.17/tokaRewards-0.3.17.jar"
+        }
+      ],
+      "name": "tokaRewards 0.3.17",
+      "prerelease": false,
+      "published_at": 1795977762,
+      "version": "v0.3.17"
+    }
+  ]
 }

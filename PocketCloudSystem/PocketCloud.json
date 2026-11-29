@@ -1,0 +1,146 @@
+{
+  "api_version": "3.0.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/54471820?v=4",
+      "name": "r3pt1s",
+      "url": "https://github.com/r3pt1s"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+      "name": "claude",
+      "url": "https://github.com/claude"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/81467242?v=4",
+      "name": "GamilinoMC",
+      "url": "https://github.com/GamilinoMC"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/50714128?v=4",
+      "name": "xRookieFight",
+      "url": "https://github.com/xRookieFight"
+    }
+  ],
+  "categories": [],
+  "created_at": 1660100981,
+  "dependencies": [],
+  "description": "<div align=\"center\">\n\n# PocketCloud\n\n**A cloud system for Minecraft Bedrock networks.**\nRuns your [PowerNukkitX](https://github.com/PowerNukkitX/PowerNukkitX) servers and [WaterdogPE](https://github.com/WaterdogPE/WaterdogPE)\nproxies from templates, starts more when players come and stops them when they leave. One jar, on one machine or many.\n\n[![Release](https://img.shields.io/github/v/release/PocketCloudSystem/PocketCloud?filter=core-*&display_name=tag&include_prereleases&label=release)](https://github.com/PocketCloudSystem/PocketCloud/releases/tag/latest-core)\n[![Java 25](https://img.shields.io/badge/Java-25-orange?logo=openjdk&logoColor=white)](https://adoptium.net/)\n[![License](https://img.shields.io/github/license/PocketCloudSystem/PocketCloud)](https://github.com/PocketCloudSystem/PocketCloud/blob/main/LICENSE)\n[![bStats servers](https://img.shields.io/bstats/servers/28627?label=servers)](https://bstats.org/plugin/server-implementation/PocketCloud/28627)\n[![bStats players](https://img.shields.io/bstats/players/28627?label=players)](https://bstats.org/plugin/server-implementation/PocketCloud/28627)\n[![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/3HbPEpaE3T)\n\n[Wiki](https://github.com/PocketCloudSystem/PocketCloud/wiki) ·\n[Getting started](https://github.com/PocketCloudSystem/PocketCloud/blob/main/docs/getting-started.md) ·\n[Commands](https://github.com/PocketCloudSystem/PocketCloud/blob/main/docs/commands.md) ·\n[Web panel](https://github.com/PocketCloudSystem/PocketCloud/blob/main/docs/web-panel.md) ·\n[Cluster](https://github.com/PocketCloudSystem/PocketCloud/blob/main/docs/cluster/README.md) ·\n[Discord](https://discord.gg/3HbPEpaE3T)\n\n<img src=\"https://raw.githubusercontent.com/PocketCloudSystem/PocketCloud/main/docs/images/quickstart.gif\" alt=\"From an empty folder to a proxy and a lobby in the PocketCloud console\" width=\"820\">\n\n</div>\n\n## What is PocketCloud?\n\nYou describe a kind of server once, as a **template** (a lobby, a BedWars round, a proxy), and PocketCloud does the\nrest: it downloads the server software, copies the template into a fresh folder, picks a port, starts the server,\nconnects it to the proxy and moves players to a lobby. When servers fill up it starts more, when they are empty it\nstops them, when one crashes it starts a replacement.\n\n**For whom:** owners of Bedrock networks with more than one server, from a lobby plus a few minigames on a single\nVPS to a network spread over several machines.\n\n## Quickstart\n\nYou need **Java 25** on Linux.\n\n```bash\ncurl -LO https://github.com/PocketCloudSystem/PocketCloud/releases/download/latest-core/pocketcloud.jar\njava -jar pocketcloud.jar\n# in the cloud console:\ntemplate create   # name: Proxy, Enter for the defaults, software: waterdogpe-latest\ntemplate create   # name: Lobby, lobby: yes, Enter for the rest, software: powernukkitx-latest\n```\n\nConnect to `<your ip>:19132`. That's a running network with a proxy and a lobby.\n[Getting started](https://github.com/PocketCloudSystem/PocketCloud/blob/main/docs/getting-started.md) explains each step, the template setup and how to enable the web panel.\n\n## Why PocketCloud?\n\n|  | Servers by hand | PocketCloud |\n|---|---|---|\n| New server | Copy a folder, change the port, add it to the proxy config, start it in a `screen` | Happens on its own when players need one |\n| Updates | Download PowerNukkitX/WaterdogPE yourself | Software and bridge plugin are downloaded and updated by the cloud |\n| Change a plugin | Copy it into every server folder | Put it into the template, `template restart Lobby` replaces the servers one by one |\n| Crash | You notice when players complain | The crash is logged and the template's minimum servers are started again |\n| Overview | SSH into the machine | Console, web panel and HTTP API |\n| Second machine | Start over | `node add`, the cluster shares templates and spreads the servers |\n\n## Features\n\n- **Templates and auto scaling:** minimum and maximum servers, start more at a player load threshold, stop empty ones,\n  static servers that keep their worlds, maintenance mode, boot priority\n- **Proxy integration:** servers register with WaterdogPE on their own, players go to the least full lobby\n- **Web panel** built into the jar: live overview, console, servers with live console and files, template wizard and\n  file editor, players (also offline, with playtime), statistics, schedules, backups, users with roles\n  ([docs](https://github.com/PocketCloudSystem/PocketCloud/blob/main/docs/web-panel.md))\n\n<p align=\"center\">\n  <img src=\"https://raw.githubusercontent.com/PocketCloudSystem/PocketCloud/main/docs/images/panel-overview.png\" alt=\"Web panel overview with players, servers and charts\" width=\"820\">\n</p>\n\n- **Cluster:** several machines as one network, with a head node elected automatically, template replication with\n  history and rollback, mutual TLS between nodes and no database needed ([docs](https://github.com/PocketCloudSystem/PocketCloud/blob/main/docs/cluster/README.md))\n- **HTTP API** for your own tools and bots ([docs](https://github.com/PocketCloudSystem/PocketCloud/blob/main/docs/http-api.md))\n- **Plugin API** for cloud plugins and for server plugins through the bridge\n- **Operations:** rolling restarts with an in-game countdown, cron schedules for console commands, backups,\n  crash reports, Prometheus metrics, player history\n\n| Template wizard | Players |\n|---|---|\n| <img src=\"https://raw.githubusercontent.com/PocketCloudSystem/PocketCloud/main/docs/images/panel-template-wizard.png\" alt=\"Template wizard in the web panel\" width=\"400\"> | <img src=\"https://raw.githubusercontent.com/PocketCloudSystem/PocketCloud/main/docs/images/panel-players.png\" alt=\"Players page in the web panel\" width=\"400\"> |\n\n## Requirements\n\n- **Java 25** (for example [Temurin](https://adoptium.net/))\n- **Linux**. Other systems may work but are not tested\n- RAM for your servers (1024 MB per server by default, set per template)\n- UDP port `19132` open for players\n\nPowerNukkitX, WaterdogPE and the bridge plugin are downloaded by the cloud.\n\n## Status\n\nPocketCloud for Java is a complete rewrite, not a continuation of the PHP V4, and it is new (version 1.0.0). Expect\nrough edges and report them, the cluster especially: test it\nbefore you move a production network onto several machines.\nReleases: [`latest-core`](https://github.com/PocketCloudSystem/PocketCloud/releases/tag/latest-core) (the cloud) and\n[`latest-bridge`](https://github.com/PocketCloudSystem/PocketCloud/releases/tag/latest-bridge) (the server plugin,\ndownloaded automatically).\n\nThe old PHP version for PocketMine-MP lives on the branch [`v4`](https://github.com/PocketCloudSystem/PocketCloud/tree/v4);\nits documentation is under **Legacy PHP** in the wiki.\n\n## Documentation\n\nEverything is in the [wiki](https://github.com/PocketCloudSystem/PocketCloud/wiki). The wiki is generated from\n[`docs/`](https://github.com/PocketCloudSystem/PocketCloud/blob/main/docs/README.md) on every push to `main`, so a pull request can change both code and docs.\n\n## Contributing\n\nBug reports, ideas and pull requests are welcome.\n\n1. Look at the [issues](https://github.com/PocketCloudSystem/PocketCloud/issues), or open one before a big change\n   so we can agree on the approach.\n2. Build with Java 25 and Maven: `mvn -B install` (`-DskipPanel` skips the web panel build, which needs no local\n   Node.js but takes a while). Tests: `mvn -B -DskipPanel test`. The jar ends up in `target/cloud-core/compiled/`.\n3. Open a pull request against `main`. Keep one change per pull request and update `docs/` when behaviour changes.\n\nQuestions about the code: [Discord](https://discord.gg/3HbPEpaE3T).\n\n## License\n\n[Apache License 2.0](https://github.com/PocketCloudSystem/PocketCloud/blob/main/LICENSE)\n",
+  "detection_confidence": "high",
+  "downloads": 0,
+  "gallery": [
+    {
+      "created": "2026-11-29",
+      "description": "",
+      "title": "From an empty folder to a proxy and a lobby in the PocketCloud console",
+      "url": "https://raw.githubusercontent.com/PocketCloudSystem/PocketCloud/main/docs/images/quickstart.gif"
+    },
+    {
+      "created": "2026-11-29",
+      "description": "",
+      "title": "Web panel overview with players, servers and charts",
+      "url": "https://raw.githubusercontent.com/PocketCloudSystem/PocketCloud/main/docs/images/panel-overview.png"
+    },
+    {
+      "created": "2026-11-29",
+      "description": "",
+      "title": "Template wizard in the web panel",
+      "url": "https://raw.githubusercontent.com/PocketCloudSystem/PocketCloud/main/docs/images/panel-template-wizard.png"
+    },
+    {
+      "created": "2026-11-29",
+      "description": "",
+      "title": "Players page in the web panel",
+      "url": "https://raw.githubusercontent.com/PocketCloudSystem/PocketCloud/main/docs/images/panel-players.png"
+    }
+  ],
+  "icon_url": "https://avatars.githubusercontent.com/u/97796660?v=4",
+  "id": "PocketCloudSystem/PocketCloud",
+  "license": {
+    "id": "Apache-2.0",
+    "name": "Apache License 2.0",
+    "url": "https://spdx.org/licenses/Apache-2.0.html"
+  },
+  "links": null,
+  "manifest_path": "cloud-bridge/src/main/resources/powernukkitx.yml",
+  "name": "CloudBridge",
+  "primary_target": "pnx",
+  "server_version": "",
+  "source": "https://github.com/PocketCloudSystem/PocketCloud",
+  "stars": 13,
+  "summary": "PocketCloud CloudBridge for PNX",
+  "targets": [
+    "pnx"
+  ],
+  "updated_at": 1795967554,
+  "versions": [
+    {
+      "changelog": "",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "cloudbridge.jar",
+          "primary": true,
+          "sha256": "cd9fad5e373d2495be2bc619d0eb85a60db7a69c881985db251e23ed5783adb0",
+          "size": 9782282,
+          "url": "https://github.com/PocketCloudSystem/PocketCloud/releases/download/latest-bridge/cloudbridge.jar"
+        }
+      ],
+      "name": "cloud-bridge latest (1.0.0)",
+      "prerelease": false,
+      "published_at": 1795966698,
+      "version": "latest-bridge"
+    },
+    {
+      "changelog": "",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "cloudbridge.jar",
+          "primary": true,
+          "sha256": "cd9fad5e373d2495be2bc619d0eb85a60db7a69c881985db251e23ed5783adb0",
+          "size": 9782282,
+          "url": "https://github.com/PocketCloudSystem/PocketCloud/releases/download/bridge-1.0.0/cloudbridge.jar"
+        }
+      ],
+      "name": "cloud-bridge 1.0.0",
+      "prerelease": false,
+      "published_at": 1795966693,
+      "version": "bridge-1.0.0"
+    },
+    {
+      "changelog": "",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "pocketcloud.jar",
+          "primary": true,
+          "sha256": "11de7c8fcafd6c25d8fec6b4b0555ea9622bbf809d4cc70ced7320b7e754a500",
+          "size": 41889989,
+          "url": "https://github.com/PocketCloudSystem/PocketCloud/releases/download/latest-core/pocketcloud.jar"
+        }
+      ],
+      "name": "cloud-core latest (1.0.0)",
+      "prerelease": false,
+      "published_at": 1795966641,
+      "version": "latest-core"
+    },
+    {
+      "changelog": "",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "pocketcloud.jar",
+          "primary": true,
+          "sha256": "11de7c8fcafd6c25d8fec6b4b0555ea9622bbf809d4cc70ced7320b7e754a500",
+          "size": 41889989,
+          "url": "https://github.com/PocketCloudSystem/PocketCloud/releases/download/core-1.0.0/pocketcloud.jar"
+        }
+      ],
+      "name": "cloud-core 1.0.0",
+      "prerelease": false,
+      "published_at": 1795966635,
+      "version": "core-1.0.0"
+    }
+  ]
+}
