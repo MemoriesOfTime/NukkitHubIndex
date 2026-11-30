@@ -1,0 +1,179 @@
+{
+  "api_version": "1.0.4",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/18164643?v=4",
+      "name": "zisunny104",
+      "url": "https://github.com/zisunny104"
+    }
+  ],
+  "categories": [],
+  "created_at": 1795977678,
+  "dependencies": [
+    {
+      "dependency_type": "optional",
+      "plugin_id": "tokaEconomy",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "tokaSigns",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "tokaDisplay",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "tokaLand",
+      "version_range": ""
+    }
+  ],
+  "description": "# tokaTrain\n\n礦車列車插件：多節礦車串成一列，用告示牌呼叫，也可錄製固定路線定時發車。\n\n## 主要功能\n\n- **列車**：可設定節數，車廂固定間距一起行駛。列車由插件驅動，不使用原版礦車物理，也不會存進世界。\n- **呼叫告示牌**：與其他功能牌相同，由 tokaSigns 建立與管理。第 1 行 `train`、第 2 行節數、第 3 行開往方向（`N`、`S`、`E`、`W`，可空）、第 4 行路線名稱（可空）。列車從站外沿鐵軌開進停靠位置（預設 32 格，`approach-distance`；鐵軌不夠長時從較近處出發）；站上已有車或車正在進站時不再產生。也可用 `/sign set train 3,N`。\n- **方向**：第 3 行優先；空白時，軌道只通一邊就往那邊，否則往點牌者面向的方向，面向與軌道垂直時往遠離點牌者的一端。\n- **車站（充能鐵軌）**：連續的充能鐵軌就是車站範圍，呼叫的車讓列車中點停在這段中央。沒通電就停著，通電就發車；常通電則照一般停站秒數。沿途其他沒通電的充能鐵軌同樣會讓車停下。\n- **紅石叫車**：告示牌、牌下方塊或牆牌依附的方塊通電的瞬間叫車一次。第 3 行或第 4 行要寫（盡頭站除外）。\n- **停靠位置**：預設取告示牌附近最近的充能鐵軌，沒有時取最近的鐵軌；管理員可站在鐵軌上用 `/train bind` 再點告示牌指定。\n- **路線**：管理員沿路走一遍錄製，站點可設停留秒數。`free` 模式可錄不需鐵軌的路線。\n- **定時發車**：路線附近有玩家、上一班已結束時才發車。\n- **車資**：上車時從錢包扣銀幣（預設 5，`fare.price`），同一列車只收一次；`tokatrain.free` 免費。沒有 tokaEconomy 時不收費。\n- **整列一體**：管理員打任一節車廂，整列收回；車上有人時打不掉（用 `/train clear`），一般玩家一律打不掉。乘客的移動輸入不影響列車。\n- **自動收回**：閒置無人、抵達終點、鐵軌被拆、前方區塊未載入或長時間受阻時收回列車。\n\n## 試做車廂\n\n停站用的實體方塊車廂，本身不會行駛（會行駛的是下節的實體外觀車廂）。可同時放多組。每節車身 11 格加兩端各 1 格連接，寬 3；地板放在鐵軌那一層（站上去比鐵軌高一格），地板以上含車頂三格；側面兩個門各寬兩格。多節相接時中間可以走通，整組兩端封閉。\n\n1. 站在車站（連續的充能鐵軌）任一格，面向車頭或車尾方向，車廂會置中停放；車站比列車短（每節 13 格）也能放，超出的部分在站外。不在充能鐵軌上，或 `powered-rails` 為 false 時，從腳下往前放。\n2. 鐵軌要直且平，上方淨空。地板會暫時取代中間的鐵軌，收車時放回；兩側原本就有的方塊保留。車廂停著時，礦車列車無法通過。\n3. `/train car place [節數]` 放置；`/train car open left|right|both`、`/train car close` 開關門（左右以車頭方向為準）。\n4. `/train car remove`（或 `delete`）收掉。位置記在 `car.yml`，重啟後仍可收掉。\n\n車廂方塊不能破壞或開關。\n\n## 實體外觀車廂\n\n右鍵車門打開那一側，`door-seconds` 秒後自動關（門口有人時等人離開）；在車內右鍵座椅，或右鍵走道地板就近坐下，潛行起身。車頭車廂前端是面向前方的座位，左側為駕駛座：坐上即跳出駕駛台，關掉後潛行可再叫出；起身選「離開駕駛座」。駕駛台的「發車」關門、讓車內的人坐下後往車頭方向行駛；駕駛時快捷欄顯示各功能的物品與名稱（只改駕駛看到的畫面，背包不變；其間不能使用、丟棄或搬動物品，離座即恢復，`driver-hotbar-items`），駕駛台視窗也列出各格功能。駕駛用快捷欄操作：1 發車／停車／換端（依目前狀態切換；停車是到下一個可停處）、2 煞車、3 惰行（N）、4 加速、5 左車門、6 右車門、7 駕駛台、9 緊急制動（要停留一下才作動）（車門只在停靠時作用；緊急制動要切回 N 才解除；在 N 時前進、後退鍵也可加速、煞車），最高 `car-speed`，頂部顯示列車狀態與時速，快捷欄上方顯示駕駛身分與目前檔位，能過彎與鋸齒斜線；到軌道盡頭或駕駛停車時停下，重新變回可走動的車廂；`car-stations: true` 時遇到下一段充能鐵軌（車站）自動停。行駛中潛行叫出的駕駛台可選「緊急制動」「停車」（只有坐在駕駛座的人是駕駛，離開就不是）；也可用 `/train car start|stop`。同樣可放多組（合計最多 `max-car-sets`），`/train car` 指令作用在自己搭乘的或最近的一組；停著的車組會擋住線路，兩組同時行駛時彼此沒有碰撞。停靠處需要整列長度的平直鐵軌與放得下車廂的空間；停不下而暫停時可再發車或「退回可停靠處」（`/train car back`）。乘車時不能破壞或放置方塊。只往車頭方向開，到盡頭後在駕駛台選「換端」（或 `/train car turn`）折返。行駛中的列車沒有碰撞，也不會保存：伺服器關閉時車廂消失、鐵軌留在原處。\n\n車上的人在 tokaDisplay 的頂部顯示常駐一行列車狀態（`status-bar`）。\n\n車頂有冷氣機組，隔節裝集電弓（`pantograph: false` 可拿掉）。\n\n`/train car show [節數]`：放法、開關門與收掉都和試做車廂相同，外觀改由自訂實體顯示，底下是看不見的屏障方塊，可以走進去。每節車端有端牆與窗，中間是帶框的通道；整組頭尾的通道關門。放置起點（靠近自己）那端是車頭（白燈），遠端是車尾（紅燈）；車內有照明，開門時門上的指示燈亮起。\n\n資源包包在插件 jar 裡，伺服器完整重啟後生效，玩家進服時接受下載才看得到；拒絕的人只會撞到看不見的方塊。模型由 `tools/car_model.py` 產生。\n\n## 指令\n\n| 指令 | 說明 | 權限 |\n| --- | --- | --- |\n| `/train help`、`list` | 說明；路線與行駛中的列車 | `tokatrain.use` |\n| `/train bind` | 指定告示牌停靠位置 | `tokatrain.admin` |\n| `/train record start <名稱> [free]`、`stop <秒>`、`save`、`cancel` | 錄製路線；`stop` 設停留秒數 | `tokatrain.admin` |\n| `/train run <路線> [節數]` | 立刻發車 | `tokatrain.admin` |\n| `/train schedule <路線> <秒\\|off> [節數]` | 定時發車 | `tokatrain.admin` |\n| `/train car place\\|show [節數]`、`open left\\|right\\|both`、`close` | 放置車廂、開關門 | `tokatrain.admin` |\n| `/train car start\\|stop\\|turn\\|back\\|remove` | 發車、停車、換端、退回可停靠處、收車 | `tokatrain.admin` |\n| `/train build …` | 鋪軌輔助，見下節 | `tokatrain.admin` |\n| `/train delete <路線>`（或 `remove`）、`/train clear`、`/train reload` | 管理 | `tokatrain.admin` |\n\n建立呼叫告示牌需要 `tokaSigns.type.51`，遊戲內教學在 `/sign guide`。\n\n## 鋪軌輔助\n\n管理員用。站在平直的軌道上、面向要延伸的方向輸入 `/train build start`，再一段一段接；預覽只有自己看得到，`confirm` 後才放置。\n\n| `/train build` 後面接 | 作用 |\n| --- | --- |\n| `straight [格]`、`left`、`right` | 直行、轉彎 |\n| `ramp <高度> [距離]` | 首尾較緩的坡，負數往下；有給距離時挑放得下的最緩坡型，沒給則中段每升 1 平 2 |\n| `up [格]`、`down [格]` | 45 度升降（列車車身不傾斜，穿模明顯） |\n| `station [格]` | 充能鐵軌車站，至少 13 格 |\n| `back`、`confirm`、`cancel`、`undo` | 退一步、建造、放棄、復原（最近 5 次，重啟後清空） |\n\n- 斷面：每次 `start` 讀取腳下那段，左右各 1 格、下 2 格到上 7 格。軌道下 2 層原樣讀取（含礫石等），其他高度不含天然地形；起點直接鋪在地面上時，地面也會讀進來。腳下不是平直軌道時只鋪軌道與墊塊。\n- 坡道最底層多墊一層，坡旁補半磚，上方電車線取相鄰軌道的最高處；彎道四周補齊兩側方塊。\n- 紅色玻璃表示放不下或擋住行車空間，不會自動挖除。路基可取代天然地形，其他既有方塊保持原樣。\n- 斷面方塊不隨方向旋轉；已鋪好的舊軌道不會自動轉向銜接；礫石下方需有實心方塊。\n- 經過領地的提示需要 tokaLand 0.3.29 以上。\n\n## 第一次架線\n\n1. 鋪一段夠長的鐵軌（3 節至少 6 格）。\n2. 在旁邊放告示牌，寫 `train`、`3`。\n3. 面向要前進的方向點告示牌，列車出現後右鍵車廂上車。\n4. 想用按鈕發車，在停車處鋪充能鐵軌並接按鈕。\n\n## 設定 config.yml\n\n速度、節數與列車數上限、等待秒數、充能鐵軌、閒置收回與告示牌搜尋半徑，說明寫在檔案內。路線存在 `routes.yml`。\n\n## 限制\n\n- 只在已載入的區塊行駛。\n- 臨時呼叫的列車依行駛當下的岔道方向；錄製的路線依錄製時走過的方向。\n- 尚無乘車券。\n\n## 相依\n\ntokaSigns（呼叫告示牌）、tokaEconomy（車資）。建置：`build.ps1`。\n",
+  "detection_confidence": "medium",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/18164643?v=4",
+  "id": "zisunny104/tokaTrain",
+  "license": {
+    "id": "ARR",
+    "name": "All Rights Reserved",
+    "url": ""
+  },
+  "links": null,
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "tokaTrain",
+  "primary_target": "nkx",
+  "server_version": "",
+  "source": "https://github.com/zisunny104/tokaTrain",
+  "stars": 0,
+  "summary": "Nukkit plugin: coupled minecart trains, call signs, routes and timetables",
+  "targets": [
+    "nkx",
+    "nkmot"
+  ],
+  "updated_at": 1796014768,
+  "versions": [
+    {
+      "changelog": "SHA-256: `637d4f58489622509a45646a7d74e63de2defbb2475c04327335d4f74adbac7d`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaTrain-0.12.5.jar",
+          "primary": true,
+          "sha256": "637d4f58489622509a45646a7d74e63de2defbb2475c04327335d4f74adbac7d",
+          "size": 525610,
+          "url": "https://github.com/zisunny104/tokaTrain/releases/download/v0.12.5/tokaTrain-0.12.5.jar"
+        }
+      ],
+      "name": "tokaTrain 0.12.5",
+      "prerelease": false,
+      "published_at": 1795990253,
+      "version": "v0.12.5"
+    },
+    {
+      "changelog": "SHA-256: `29b80030d170cf45902c326789eb85dcb9ffa40d3a88217f9e5e043fc70b1569`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaTrain-0.12.4.jar",
+          "primary": true,
+          "sha256": "29b80030d170cf45902c326789eb85dcb9ffa40d3a88217f9e5e043fc70b1569",
+          "size": 525529,
+          "url": "https://github.com/zisunny104/tokaTrain/releases/download/v0.12.4/tokaTrain-0.12.4.jar"
+        }
+      ],
+      "name": "tokaTrain 0.12.4",
+      "prerelease": false,
+      "published_at": 1795989792,
+      "version": "v0.12.4"
+    },
+    {
+      "changelog": "SHA-256: `a1a4212577c5e1a398bce4ef1d6bd395e4aba23d69caf5a9a9dc5c0b2d387d82`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaTrain-0.12.3.jar",
+          "primary": true,
+          "sha256": "a1a4212577c5e1a398bce4ef1d6bd395e4aba23d69caf5a9a9dc5c0b2d387d82",
+          "size": 525477,
+          "url": "https://github.com/zisunny104/tokaTrain/releases/download/v0.12.3/tokaTrain-0.12.3.jar"
+        }
+      ],
+      "name": "tokaTrain 0.12.3",
+      "prerelease": false,
+      "published_at": 1795989521,
+      "version": "v0.12.3"
+    },
+    {
+      "changelog": "SHA-256: `5ad873d90652676d172e695ec650541abf44faf2f17becb1ab06cde3f02cdccc`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaTrain-0.12.2.jar",
+          "primary": true,
+          "sha256": "5ad873d90652676d172e695ec650541abf44faf2f17becb1ab06cde3f02cdccc",
+          "size": 524880,
+          "url": "https://github.com/zisunny104/tokaTrain/releases/download/v0.12.2/tokaTrain-0.12.2.jar"
+        }
+      ],
+      "name": "tokaTrain 0.12.2",
+      "prerelease": false,
+      "published_at": 1795989342,
+      "version": "v0.12.2"
+    },
+    {
+      "changelog": "SHA-256: `402d68034638ccc7593da703ef1c195827414a621b1c7930fe92df8cbb03af71`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaTrain-0.12.1.jar",
+          "primary": true,
+          "sha256": "402d68034638ccc7593da703ef1c195827414a621b1c7930fe92df8cbb03af71",
+          "size": 520603,
+          "url": "https://github.com/zisunny104/tokaTrain/releases/download/v0.12.1/tokaTrain-0.12.1.jar"
+        }
+      ],
+      "name": "tokaTrain 0.12.1",
+      "prerelease": false,
+      "published_at": 1795988261,
+      "version": "v0.12.1"
+    },
+    {
+      "changelog": "SHA-256: `7a4180a8a9d93bcc41df737694d8a99a9d0a7b252af5d7efba41b6559bbc9eb9`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaTrain-0.1.1.jar",
+          "primary": true,
+          "sha256": "7a4180a8a9d93bcc41df737694d8a99a9d0a7b252af5d7efba41b6559bbc9eb9",
+          "size": 414819,
+          "url": "https://github.com/zisunny104/tokaTrain/releases/download/v0.1.1/tokaTrain-0.1.1.jar"
+        }
+      ],
+      "name": "tokaTrain 0.1.1",
+      "prerelease": false,
+      "published_at": 1795979165,
+      "version": "v0.1.1"
+    },
+    {
+      "changelog": "SHA-256: `3e49ce430276ef46f3afb19f92d437cf68706bf5fec5578decf8a9e94eff4e43`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaTrain-0.1.0.jar",
+          "primary": true,
+          "sha256": "3e49ce430276ef46f3afb19f92d437cf68706bf5fec5578decf8a9e94eff4e43",
+          "size": 407737,
+          "url": "https://github.com/zisunny104/tokaTrain/releases/download/v0.1.0/tokaTrain-0.1.0.jar"
+        }
+      ],
+      "name": "tokaTrain 0.1.0",
+      "prerelease": false,
+      "published_at": 1795977775,
+      "version": "v0.1.0"
+    }
+  ]
+}

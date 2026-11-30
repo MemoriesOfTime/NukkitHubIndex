@@ -33,7 +33,7 @@
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1795968552,
+  "updated_at": 1796066311,
   "versions": [
     {
       "changelog": "Actualización de Libs\r\nCambio de puerto por default a 19132",
