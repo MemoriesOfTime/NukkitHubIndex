@@ -54,8 +54,42 @@
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1796014768,
+  "updated_at": 1796123375,
   "versions": [
+    {
+      "changelog": "SHA-256: `075ab3d1cb15f818ce85c2ba5692d91f3e28f6ae331eec5fcacb8ede758c992b`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaTrain-0.13.3.jar",
+          "primary": true,
+          "sha256": "075ab3d1cb15f818ce85c2ba5692d91f3e28f6ae331eec5fcacb8ede758c992b",
+          "size": 556809,
+          "url": "https://github.com/zisunny104/tokaTrain/releases/download/v0.13.3/tokaTrain-0.13.3.jar"
+        }
+      ],
+      "name": "v0.13.3",
+      "prerelease": false,
+      "published_at": 1796123375,
+      "version": "v0.13.3"
+    },
+    {
+      "changelog": "SHA-256: `81456c4073878e0f64dbe95d426bdd79586e156371ce4eede16bb20ebe2b53c1`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaTrain-0.13.2.jar",
+          "primary": true,
+          "sha256": "81456c4073878e0f64dbe95d426bdd79586e156371ce4eede16bb20ebe2b53c1",
+          "size": 556717,
+          "url": "https://github.com/zisunny104/tokaTrain/releases/download/v0.13.2/tokaTrain-0.13.2.jar"
+        }
+      ],
+      "name": "v0.13.2",
+      "prerelease": false,
+      "published_at": 1796122343,
+      "version": "v0.13.2"
+    },
     {
       "changelog": "SHA-256: `637d4f58489622509a45646a7d74e63de2defbb2475c04327335d4f74adbac7d`",
       "downloads": 0,

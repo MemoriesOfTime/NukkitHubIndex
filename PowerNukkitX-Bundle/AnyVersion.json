@@ -47,7 +47,7 @@
   "primary_target": "pnx",
   "server_version": "",
   "source": "https://github.com/PowerNukkitX-Bundle/AnyVersion",
-  "stars": 13,
+  "stars": 14,
   "summary": "Allow older clients to join your server.",
   "targets": [
     "pnx"

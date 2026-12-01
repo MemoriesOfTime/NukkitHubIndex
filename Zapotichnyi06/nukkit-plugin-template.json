@@ -1,0 +1,39 @@
+{
+  "api_version": "1.0.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/124262311?v=4",
+      "name": "Zapotichnyi06",
+      "url": "https://github.com/Zapotichnyi06"
+    }
+  ],
+  "categories": [],
+  "created_at": 1784131014,
+  "dependencies": [],
+  "description": "# Nukkit Plugin Template\n\nA minimal template for a standalone Nukkit plugin.\n\n## Getting Started\n\n1. Rename the project folder.\n2. Replace `__PLUGIN_NAME__` with your plugin name in `PascalCase`.\n3. Replace `__plugin_name__` with your lowercase package name.\n4. Update the `group` in `build.gradle` and the metadata in `plugin.yml` if needed.\n5. Add your Telegram username to `AUTHOR.md`.\n\nTo find all placeholders, run:\n\n```bash\nrg '__[A-Z_]+__|__plugin_name__'\n```\n\n## Build\n\nRequires JDK 21.\n\n```bash\n./gradlew build\n```\n\nThe compiled JAR file will be available in `build/libs/`.\n",
+  "detection_confidence": "medium",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/124262311?v=4",
+  "id": "Zapotichnyi06/nukkit-plugin-template",
+  "license": {
+    "id": "ARR",
+    "name": "All Rights Reserved",
+    "url": ""
+  },
+  "links": null,
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "__PLUGIN_NAME__",
+  "pending": true,
+  "primary_target": "nkx",
+  "server_version": "",
+  "source": "https://github.com/Zapotichnyi06/nukkit-plugin-template",
+  "stars": 0,
+  "summary": "Nukkit plugin template",
+  "targets": [
+    "nkx",
+    "nkmot"
+  ],
+  "updated_at": 1796114792,
+  "versions": []
+}

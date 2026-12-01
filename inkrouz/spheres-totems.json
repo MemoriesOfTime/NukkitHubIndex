@@ -1,0 +1,42 @@
+{
+  "api_version": "1.0.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/342906268?v=4",
+      "name": "inkrouz",
+      "url": "https://github.com/inkrouz"
+    }
+  ],
+  "categories": [],
+  "created_at": 1796132909,
+  "dependencies": [],
+  "description": "# SpheresTotems\n\nПлагин для сервера **Lumi** (Bedrock, форк Nukkit) — даёт **характеристики** (атрибуты)\nсферам и талисманам из ресурспака **ANARCY** (`SFERI_totems_colors_v1.0.17.mcpack`).\n\n> Это атрибуты, а **не** эффекты зелий. Бонусы суммируются со всех надетых\n> предметов: рука + оффхенд + броня, и откатываются при смене/снятии.\n>\n> Характеристики также показываются прямо на предмете в лоре (+/−).\n\n## Характеристики\n\n| Параметр | Что делает |\n| --- | --- |\n| `attack` | Сила: доп. урон в ближнем бою |\n| `defense` | Броня: доля поглощаемого урона (0.0–1.0) |\n| `health` | Здоровье: бонус к макс. здоровью |\n| `speed` | Скорость: бонус к скорости передвижения |\n| `kb_resistance` | Сопр. отбросу (0.0–1.0) |\n| `crit_chance` | Шанс крита (0.0–1.0), x2 урон |\n| `lifesteal` | Вампиризм: доля урона в лечение (0.0–1.0) |\n| `fire_aspect` | Огненный урон: секунды горения цели |\n| `regen` | Регенерация: HP в секунду |\n\nВсе значения настраиваются в `src/main/resources/config.yml`.\n\n## Предметы\n\n- **Сферы:** `sphere:iaso1`, `sphere:abanta3`, `sphere:filona4`, `sphere:epilona6`,\n  `sphere:afina9`, `sphere:dragon11`, `sphere:apalona13`, `sphere:fantom15`,\n  `sphere:astr18`, `sphere:erida`, `sphere:chaosa`\n- **Талисманы:** `talisman:totem_1` … `talisman:totem_8`\n\nТекстуры берутся из ресурспака ANARCY (совпадают с `textures/item_texture.json`).\n\n## Сборка\n\nТребуется **Java 21** и **Gradle**.\n\n```bash\ngradle build\n```\n\nГотовый плагин: `build/libs/SpheresTotems-1.0.0.jar`.\n\n> **Автосборка (CI):** `.github/workflows/build.yml` собирает `.jar` через GitHub Actions\n> при каждом пуше в `main` (и по запросу) и кладёт его в артефакты воркфлоу.\n\n## Установка\n\n1. Положите `.jar` в папку `plugins/` сервера Lumi.\n2. Установите ресурспак ANARCY на клиентах (для текстур).\n3. Перезапустите сервер. Плагин сам зарегистрирует предметы и применит характеристики.\n4. Выдайте предмет, например: `/give <ник> sphere:iaso1 1`.\n\n## Как это работает\n\n- Предметы регистрируются через `Registries.ITEM.registerCustom(...)`.\n- Характеристики считаются суммарно со всех надетых предметов (рука + оффхенд + броня).\n- Постоянные атрибуты (здоровье/скорость) пересчитываются при смене предмета\n  (`PlayerItemHeldEvent`) и при любом изменении инвентаря (`InventoryTransactionEvent`).\n- Урон/защита/отброс/крит/вампиризм/огонь считаются в момент удара через события урона.\n- Регенерация — периодическая задача планировщика (раз в секунду).\n- При выходе игрока все бонусы откатываются.\n\n## Зависимости\n\n- Lumi API (`com.koshakmine:Lumi:1.6.4`) — `compileOnly`.\n",
+  "detection_confidence": "high",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/342906268?v=4",
+  "id": "inkrouz/spheres-totems",
+  "license": {
+    "id": "ARR",
+    "name": "All Rights Reserved",
+    "url": ""
+  },
+  "links": {
+    "discord": "",
+    "homepage": "https://github.com/inkrouz/spheres-totems",
+    "wiki": ""
+  },
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "SpheresTotems",
+  "pending": true,
+  "primary_target": "lumi",
+  "server_version": "",
+  "source": "https://github.com/inkrouz/spheres-totems",
+  "stars": 0,
+  "summary": "Характеристики для сфер и талисманов (ANARCY RP) — атрибуты, а не эффекты",
+  "targets": [
+    "lumi"
+  ],
+  "updated_at": 1796133517,
+  "versions": []
+}

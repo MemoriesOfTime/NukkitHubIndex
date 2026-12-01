@@ -59,8 +59,25 @@
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1795977906,
+  "updated_at": 1796098723,
   "versions": [
+    {
+      "changelog": "SHA-256: `e70c27c98953a32432c150b4c8534242a7ad260a7e62cd003d7ceb311731bc14`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaShop-0.1.23.jar",
+          "primary": true,
+          "sha256": "e70c27c98953a32432c150b4c8534242a7ad260a7e62cd003d7ceb311731bc14",
+          "size": 12855247,
+          "url": "https://github.com/zisunny104/tokaShop/releases/download/v0.1.23/tokaShop-0.1.23.jar"
+        }
+      ],
+      "name": "tokaShop 0.1.23",
+      "prerelease": false,
+      "published_at": 1796098723,
+      "version": "v0.1.23"
+    },
     {
       "changelog": "SHA-256: `6c6ac56e577a6b494c7cdc43600faf5aa3f3b150246bf7ff4fcc33e5020cbe86`",
       "downloads": 0,

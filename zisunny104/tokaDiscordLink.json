@@ -39,8 +39,25 @@
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1795977883,
+  "updated_at": 1796098657,
   "versions": [
+    {
+      "changelog": "SHA-256: `0068ebf1da1cea6282fdd85bb01fee28b0afabde8a90cbf14a712ffdcc9197e2`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaDiscordLink-0.3.24.jar",
+          "primary": true,
+          "sha256": "0068ebf1da1cea6282fdd85bb01fee28b0afabde8a90cbf14a712ffdcc9197e2",
+          "size": 28650421,
+          "url": "https://github.com/zisunny104/tokaDiscordLink/releases/download/v0.3.24/tokaDiscordLink-0.3.24.jar"
+        }
+      ],
+      "name": "tokaDiscordLink 0.3.24",
+      "prerelease": false,
+      "published_at": 1796098657,
+      "version": "v0.3.24"
+    },
     {
       "changelog": "SHA-256: `a823231bea7a709c84938aae832077b20f6b3f28c9679a976cff508bd9f244ef`",
       "downloads": 0,
