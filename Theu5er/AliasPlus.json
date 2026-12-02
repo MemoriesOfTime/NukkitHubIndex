@@ -27,7 +27,7 @@
   "primary_target": "nkx",
   "server_version": "",
   "source": "https://github.com/Theu5er/AliasPlus",
-  "stars": 4,
+  "stars": 5,
   "summary": "Advanced Alt Detection Plugin",
   "targets": [
     "nkx",
@@ -36,7 +36,7 @@
   "updated_at": 1795857583,
   "versions": [
     {
-      "changelog": "v1.1.2\r\nResourcePackSpoof:\r\n- 修复再次进服会下载所有人的资源包问题\r\nPerformance:\r\n- 改用 H2 存储数据，显著提升读写速度\r\nIdFormat(DeviceIdFormat):\r\n- 给ClientRandomId与SelfSignedId添加了非法值判断\r\nCommand:\r\n- 增加子命令 /alias -stats 输出各维度累计处罚了多少账号\r\n- 增加子命令 /alias -reload 用于重加载配置\r\nBlobCache:\r\n- 增加debug选项\r\nMisc:\r\n- 优化文件结构\r\n- 修复一些小问题\r\nAPI:\r\n- 改进Punish API",
+      "changelog": "## v1.1.2\r\n\r\n### ResourcePackSpoof\r\n- Fixed the issue where rejoining the server would download everyone's resource packs\r\n\r\n### Performance\r\n- Switched to H2 for data storage, significantly improving read/write speed\r\n\r\n### IdFormat (DeviceIdFormat)\r\n- Added invalid value checks for ClientRandomId and SelfSignedId\r\n\r\n### Command\r\n- Added subcommand `/alias -stats` to output cumulative punished account counts for each dimension\r\n- Added subcommand `/alias -reload` to reload the configuration\r\n\r\n### BlobCache\r\n- Added a debug option\r\n\r\n### Misc\r\n- Optimized file structure\r\n- Fixed some minor issues\r\n\r\n### API\r\n- Improved Punish API\r\n\r\n## v1.1.2\r\n\r\n### ResourcePackSpoof\r\n- 修复再次进服会下载所有人的资源包问题\r\n\r\n### Performance\r\n- 改用 H2 存储数据，显著提升读写速度\r\n\r\n### IdFormat (DeviceIdFormat)\r\n- 给 ClientRandomId 与 SelfSignedId 添加了非法值判断\r\n\r\n### Command\r\n- 增加子命令 `/alias -stats` 输出各维度累计处罚了多少账号\r\n- 增加子命令 `/alias -reload` 用于重加载配置\r\n\r\n### BlobCache\r\n- 增加 debug 选项\r\n\r\n### Misc\r\n- 优化文件结构\r\n- 修复一些小问题\r\n\r\n### API\r\n- 改进 Punish API",
       "downloads": 0,
       "files": [
         {
