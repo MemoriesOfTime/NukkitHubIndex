@@ -1,0 +1,55 @@
+{
+  "api_version": "1.0.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/142114945?v=4",
+      "name": "Kaleert",
+      "url": "https://github.com/Kaleert"
+    }
+  ],
+  "categories": [],
+  "created_at": 1736084587,
+  "dependencies": [],
+  "description": "# ChattyNukkit Plugin\n\n**ChattyNukkit** — это мощный и настраиваемый чат-плагин для Nukkit-серверов. Плагин предоставляет возможности модерации, формата чата, уведомлений, личных сообщений и многое другое.\n\n## Основной функционал\n\n- **Поддержка нескольких чатов**: Локальный, глобальный и пользовательские чаты.\n- **Модерация чата**: Автоматический фильтр капслока, запрещенных слов, рекламных ссылок и IP-адресов.\n- **Уведомления**: Настраиваемые уведомления в чате, через ActionBar или Title.\n- **Команды**:\n  - Личные сообщения между игроками.\n  - Очищение чата.\n  - Шпионский режим для мониторинга локального чата.\n  - Игнорирование определенных чатов.\n- **Интеграция с LuckPerms** для отображения префиксов и суффиксов.\n- **Локализация**: Настраиваемые языковые файлы (`rus`, `eng` и пользовательские).\n\n\n## Прошу обратить внимание: \n**Плагин находится в разработке. Пожалуйста, сообщайте о найденных багах и недоработках)**\n\n---\n\n## Установка\n\n1. Скачайте `ChattyNukkit.jar` и поместите его в папку `plugins/` вашего Nukkit-сервера.\n2. Запустите сервер, чтобы плагин сгенерировал файлы конфигурации.\n3. Настройте конфигурационные файлы в папке `plugins/ChattyNukkit/` по своему усмотрению.\n4. Перезапустите сервер или перезагрузите плагин.\n\n---\n\n## Конфигурация\n\n### Основные настройки\n\nФайл: `config.yml`\n\n- **Язык**: Установите язык плагина в строке `language`. По умолчанию: `eng`.\n- **Чаты**: Вы можете добавить собственные чаты, изменить символы для использования, префиксы, радиус и разрешения.\n- **Модерация**: Настройки защиты от капслока, запрещенных слов и рекламы.\n- **Уведомления**: Настройка уведомлений через чат, ActionBar или Title.\n\n### Пример настройки чатов\n<pre><code>chats:\n  custom:\n    enable: true\n    display-name: &#39;Custom Chat&#39;\n    prefix: &#39;§l§6[§eCUSTOM§6]&#39;\n    range: 100\n    cooldown: 30\n    command: &#39;customchat&#39;\n    aliases: [&#39;custchat&#39;]\n    permission: &#39;chat.custom&#39;\n</code></pre>\n</div>\n\n<hr>\n\n<h2 id=\"команды\">Команды</h2>\n\n<h3 id=\"chatty-reload\"><code>/chatty reload</code></h3>\n\n<ul>\n<li><strong>Разрешение:</strong> <code>chatty.reload</code></li>\n<li><strong>Описание:</strong> Перезагрузка плагина.</li>\n</ul>\n\n<h3 id=\"clearchat\"><code>/clearchat</code></h3>\n\n<ul>\n<li><strong>Разрешение:</strong> <code>chatty.command.clearchat</code></li>\n<li><strong>Описание:</strong> Очистка чата.</li>\n</ul>\n\n<h3 id=\"spy\"><code>/spy</code></h3>\n\n<ul>\n<li><strong>Разрешение:</strong> <code>chatty.command.spy</code></li>\n<li><strong>Описание:</strong> Включение/выключение шпионского режима.</li>\n</ul>\n\n<h3 id=\"msg-игрок-сообщение\"><code>/msg &lt;игрок&gt; &lt;сообщение&gt;</code></h3>\n\n<ul>\n<li><strong>Разрешение:</strong> <code>chatty.command.msg</code></li>\n<li><strong>Описание:</strong> Отправить личное сообщение.</li>\n</ul>\n\n<h3 id=\"chatignore-chat\"><code>/chatignore &lt;chat&gt;</code></h3>\n\n<ul>\n<li><strong>Разрешение:</strong> <code>chatty.command.chatignore</code></li>\n<li><strong>Описание:</strong> Игнорирование определенного чата.</li>\n</ul>\n\n<hr>\n\n<h2 id=\"разрешения\">Разрешения</h2>\n\n<ul>\n<li><code>chat.*</code><strong>: Дает доступ к написанию во все чаты.</strong></li>\n<li><code>chat.{chat}</code><strong>: Дает доступ к написанию в конкретный чат.</strong></li>\n<li><code>chat.see.*</code><strong>: Дает доступ к просмотру всех чатов.</strong></li>\n<li><code>chat.see.{chat}</code><strong>: Дает доступ к просмотру конкретного чата.</strong></li>\n<li><code>chatty.command.msg</code><strong>: Отправка личных сообщений.</strong></li>\n<li><code>chatty.command.spy</code><strong>: Использование шпионского режима.</strong></li>\n<li><code>chatty.command.chatignore</code><strong>: Игнорирование определенных чатов.</strong></li>\n<li><code>chatty.command.clearchat</code><strong>: Очистка чата с помощью команды.</strong></li>\n<li><code>chatty.moderation.*</code><strong>: Обход всех фильтров модерации.</strong></li>\n<li><code>chatty.moderation.bypass.caps</code><strong>: Обход защиты от капслока.</strong></li>\n<li><code>chatty.moderation.bypass.badwords</code><strong>: Обход фильтрации запрещенных слов.</strong></li>\n<li><code>chatty.moderation.bypass.advertisement</code><strong>: Обход фильтрации рекламы.</strong></li>\n<li><code>chatty.notification.chat.default</code><strong>: Разрешение на получение уведомлений в чате.</strong></li>\n<li><code>chatty.notification.actionbar</code><strong>: Разрешение на получение уведомлений в ЭкшнБаре</strong></li>\n<li><code>chatty.notification.title.default</code><strong>: Разрешения на получение Тайтлов.</strong></li>\n<li><code>chatty.notification.*</code><strong>: Все разрешения на получение уведомлений.</strong></li>\n<li><code>chatty.misc.joinmessage</code><strong>: Разрешает видеть сообщение о входе.</strong></li>\n<li><code>chatty.misc.quitmessage</code><strong>: Разрешает видеть сообщение о выходе.</strong></li>\n<li><code>chatty.misc.deathmessage</code><strong>: Разрешает видеть сообщение о смерти.</strong></li>\n</ul>\n\n<hr>\n\n<h2 id=\"зависимости\">Зависимости</h2>\n\n<ul>\n<li><strong>LuckPerms API</strong>: Для отображения префиксов, суффиксов и работы с группами.</li>\n<li><strong>PaPI</strong>: Для управления плагинами и их взаимодействиями.</li>\n</ul>\n\n<hr>\n\n<h2 id=\"замечания\">Замечания</h2>\n\n<ol>\n<li>В файле <code>plugin.yml</code> убедитесь, что все команды и разрешения настроены правильно.</li>\n<li>Если вы добавляете собственные чаты или команды, не забудьте указать соответствующие разрешения в конфигурации.</li>\n</ol>\n\n<hr>\n\n<h2 id=\"сборка-плагина-самостоятельно\">Сборка плагина самостоятельно</h2>\n\n<p>Чтобы собрать плагин самостоятельно, следуйте этим шагам:</p>\n\n<ol>\n<li>Убедитесь, что у вас установлены JDK и Maven.</li>\n<li><p>Склонируйте репозиторий:</p>\n\n<div class=\"codehilite\">\n<pre><span></span><code>git<span class=\"w\"> </span>clone<span class=\"w\"> </span>https://github.com/kaleert/ChattyNukkit.git\n<span class=\"nb\">cd</span><span class=\"w\"> </span>ChattyNukkit\n</code></pre>\n</div></li>\n<li><p>Постройте проект:</p>\n\n<div class=\"codehilite\">\n<pre><span></span><code>mvn<span class=\"w\"> </span>clean<span class=\"w\"> </span>package\n</code></pre>\n</div></li>\n<li><p>После успешной сборки найдите скомпилированный JAR-файл в каталоге <code>target</code>.</p></li>\n</ol>\n\n<hr>\n\n<p><strong>Спасибо за использование ChattyNukkit!</strong>\n",
+  "detection_confidence": "medium",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/142114945?v=4",
+  "id": "Kaleert/ChattyNukkit",
+  "license": {
+    "id": "MIT",
+    "name": "MIT License",
+    "url": "https://spdx.org/licenses/MIT.html"
+  },
+  "links": null,
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "Chatty",
+  "primary_target": "nkx",
+  "server_version": "",
+  "source": "https://github.com/Kaleert/ChattyNukkit",
+  "stars": 2,
+  "summary": "---",
+  "targets": [
+    "nkx",
+    "nkmot"
+  ],
+  "updated_at": 1796240128,
+  "versions": [
+    {
+      "changelog": "Первая версия плагина, в которой добавлен основной функционал.",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "ChattyNukkit-1.0-SNAPSHOT.jar",
+          "primary": true,
+          "size": 28508,
+          "url": "https://github.com/Kaleert/ChattyNukkit/releases/download/Release/ChattyNukkit-1.0-SNAPSHOT.jar"
+        }
+      ],
+      "name": "ChattyNukkit v. 1.0",
+      "prerelease": false,
+      "published_at": 1736091369,
+      "version": "Release"
+    }
+  ]
+}

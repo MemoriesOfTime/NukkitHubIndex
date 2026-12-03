@@ -42,7 +42,7 @@
   "targets": [
     "pnx"
   ],
-  "updated_at": 1796152184,
+  "updated_at": 1796302836,
   "versions": [
     {
       "changelog": "Asteria 用フォーク。BuildTransfer がコンパイル時に参照する。",
