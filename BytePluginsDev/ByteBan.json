@@ -1,0 +1,59 @@
+{
+  "api_version": "1.0.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/362892951?v=4",
+      "name": "BytePluginsDev",
+      "url": "https://github.com/BytePluginsDev"
+    }
+  ],
+  "categories": [],
+  "created_at": 1796389677,
+  "dependencies": [],
+  "description": "# ByteBan\n\nFree, dependency-free `/ban` and `/pardon` (`/unban`) plugin for **Nukkit-MOT** with a built-in Form API.\n\n- **Authors:** BytePlugins, ButeLike, @BytePlugins, tg.me/byteplugins\n- **Telegram:** https://t.me/BytePlugins\n\n## Features\n\n- **Built-in Form API:** No external Form API plugins required.\n- **Commands & GUI:**\n  - `/ban` - Opens the ban form for players, or bans directly via `/ban <player> [duration|perm] [reason]`.\n  - `/pardon` (alias `/unban`) - Opens the unban list form with confirmation modal, or unbans via `/pardon <player>`.\n  - `/bblang <ru|en>` (alias `/bytebanlang`) - Console-only command to switch plugin language.\n- **Localization:** Supports Russian (`ru`) and English (`en`), auto-detected from system locale on first run (`plugins/ByteBan/lang/`).\n- **Protection & Checks:**\n  - `protected-players` list in `plugins/ByteBan/config.yml` (console and RCON bypass protection).\n  - Prevents banning already-banned players and shows the moderator who issued the ban.\n\n## Permissions\n\n- `byteban.ban` - Allows using `/ban` and the ban GUI (default: `op`).\n- `byteban.pardon` - Allows using `/pardon` (`/unban`) and the unban GUI (default: `op`).\n\n## Building\n\nRequires **Java 17+** and **Maven**:\n\n```bash\nmvn clean package\n```\n\n## License\n\nLicensed under the **BytePlugins Freeware & Attribution License v1.0** (see [LICENSE](https://github.com/BytePluginsDev/ByteBan/blob/main/LICENSE) and [LICENSE.txt](https://github.com/BytePluginsDev/ByteBan/blob/main/LICENSE.txt)).\n- 100% free to use.\n- Commercial resale is strictly prohibited.\n- Redistribution and modifications must preserve all original author credits and links to https://t.me/BytePlugins.\n",
+  "detection_confidence": "high",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/362892951?v=4",
+  "id": "BytePluginsDev/ByteBan",
+  "license": {
+    "id": "NOASSERTION",
+    "name": "Other",
+    "url": "https://github.com/BytePluginsDev/ByteBan/blob/main/LICENSE"
+  },
+  "links": {
+    "discord": "",
+    "homepage": "https://t.me/BytePlugins",
+    "wiki": ""
+  },
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "ByteBan",
+  "primary_target": "nkmot",
+  "server_version": "",
+  "source": "https://github.com/BytePluginsDev/ByteBan",
+  "stars": 0,
+  "summary": "Beautiful, dependency-free /ban & /pardon (/unban) plugin with built-in Form API.",
+  "targets": [
+    "nkmot"
+  ],
+  "updated_at": 1796389828,
+  "versions": [
+    {
+      "changelog": "Version: 1.0.0\r\nPls check https://t.me/BytePlugins",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "ByteBan-1.0.0.jar",
+          "primary": true,
+          "sha256": "e5df6aaca339cdcd4f10e7b95cd05cbdc027d552250ec6456fa89e58358c9efc",
+          "size": 34932,
+          "url": "https://github.com/BytePluginsDev/ByteBan/releases/download/v1.0.0/ByteBan-1.0.0.jar"
+        }
+      ],
+      "name": "Release",
+      "prerelease": false,
+      "published_at": 1796389828,
+      "version": "v1.0.0"
+    }
+  ]
+}

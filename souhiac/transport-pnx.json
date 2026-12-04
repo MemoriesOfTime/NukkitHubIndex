@@ -1,0 +1,55 @@
+{
+  "api_version": "3.0.6",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/71025924?v=4",
+      "name": "Zwuiix-cmd",
+      "url": "https://github.com/Zwuiix-cmd"
+    }
+  ],
+  "categories": [],
+  "created_at": 1796372331,
+  "dependencies": [],
+  "description": "# Souhi Transport for PowerNukkitX\n\n`transport-pnx` is the PowerNukkitX backend for Souhi's shared Transport v2 protocol. It replaces the RakNet path between WaterdogPE and PowerNukkitX with a persistent, encrypted TCP connection while passing Bedrock batches to PNX's normal session and packet handlers.\n\n> The protocol is shared with [`transport-wd`](https://github.com/souhiac/transport-wd). Both projects must use the same secret key.\n\n## Architecture\n\n```mermaid\nflowchart LR\n    C[Bedrock client] --> W[WaterdogPE<br/>transport-wd]\n    W <-->|TCP + Transport packets| T[transport-pnx]\n    T --> N[PNX Bedrock pipeline]\n    N --> S[PNX BedrockServerSession]\n```\n\n```mermaid\nsequenceDiagram\n    participant W as WaterdogPE\n    participant T as Transport PNX\n    participant P as BedrockServerSession\n    W->>T: TCP connect\n    W->>T: HandshakePacket(v2, nonce, HMAC proof)\n    T-->>W: HandshakeResponsePacket(v2, nonce, HMAC proof)\n    Note over W,T: Derive directional ChaCha20-Poly1305 keys\n    W->>T: Encrypted LoginPacket\n    T->>P: Create the forwarded PNX session\n    W->>T: ForwardPacket(compressed Bedrock batch)\n    T->>P: Compression, batch and packet codecs\n    P-->>T: Outgoing compressed Bedrock batch\n    T-->>W: Encrypted ForwardPacket\n```\n\nThe PNX network interface keeps native session handling and player packet processing in PNX. Each forwarded connection has its own Bedrock session, transport encryption state and player address.\n\n### Network pipeline\n\n```text\nLengthFieldBasedFrameDecoder\nLengthFieldPrepender\nProxyPacketCodec\nProxyFrameCodec\nCompressionCodec\nBedrockBatchDecoder / BedrockBatchEncoder\nBedrockPacketCodec_v3\nBedrockPeer\n```\n\nInbound frames are length-checked, authenticated and decrypted before the compressed Bedrock batch enters the PNX pipeline. PNX decodes and dispatches each packet to its normal server session. Outbound packets follow the same pipeline in reverse and retain their Bedrock batch compression.\n\n## Transport v2 protocol\n\n| ID | Packet | Direction | Payload |\n|---:|---|---|---|\n| `0x01` | `LoginPacket` | WaterdogPE → PNX | Player address, protocol, XUID, username and compressed client data |\n| `0x02` | `DisconnectPacket` | Both | UTF-8 reason |\n| `0x03` | `ForwardPacket` | Both | One compressed Bedrock batch |\n| `0x04` | `HandshakePacket` | WaterdogPE → PNX | Version, capabilities, 16-byte nonce and HMAC-SHA-256 proof |\n| `0x05` | `LatencyPacket` | Both | Timestamp and latency values |\n| `0x08` | `HandshakeResponsePacket` | PNX → WaterdogPE | Version, capabilities, both nonces and HMAC-SHA-256 proof |\n\nThe handshake authenticates both peers before login metadata is accepted. HKDF-SHA-256 derives separate keys for each direction. ChaCha20-Poly1305 authenticates every frame with a sequence number and direction-bound data; the shared secret is never sent over TCP.\n\n## Compression\n\n`ForwardPacket` carries the compressed Bedrock batch. This backend uses the Zlib compression negotiated by the PNX Bedrock pipeline and forwards the batch without decompressing and recompressing it in the transport layer. Waterdog and PNX must use compatible Bedrock compression settings.\n\n## Configuration\n\n```yaml\nsecret-key: \"change-me\"\nbind-address: 0.0.0.0\nport: 19134\nmax-frame-bytes: 2097152\nhandshake-timeout-seconds: 5\ntcp-no-delay: true\nallow-unsigned-proxy-login: true\ndisable-native-network: true\n```\n\nOn first startup, an empty key or `change-me` is replaced with a generated 256-bit key. Copy that value to `transport-wd`. Restrict the TCP port to connections from WaterdogPE.\n\nThe PNX proxy-auth provider is global. `allow-unsigned-proxy-login` permits the self-signed identity created from trusted Waterdog login metadata. Keep the backend private and leave `disable-native-network: true` so public clients cannot bypass the proxy and reach PNX's native listener.\n\n## Installation\n\n1. Build the plugin with `./gradlew.bat assemble` (Windows) or `./gradlew assemble` (Linux/macOS). This creates `build/libs/transport-pnx-1.0.0.jar`.\n2. Copy the JAR into the PNX `plugins/` directory.\n3. Start PowerNukkitX with the JVM module opens required by its plugin event compiler:\n\n   ```powershell\n   java --add-opens=java.base/java.lang=ALL-UNNAMED `\n        --add-opens=java.base/java.io=ALL-UNNAMED `\n        --add-opens=java.base/java.net=ALL-UNNAMED `\n        -jar powernukkitx.jar --skip-setup --accept-license --language eng\n   ```\n\n4. Configure the generated key and matching TCP address and port in `transport-wd`.\n\n## Build and releases\n\n```powershell\n.\\gradlew.bat clean assemble\n```\n\nGitHub Actions builds on pushes to `main` and pull requests. Updating the version in `src/main/resources/plugin.yml` and `build.gradle.kts` creates a matching `v*` tag and GitHub release. The release includes the built plugin JAR.\n\n## Validation\n\n- The Gradle build completes against PowerNukkitX `3.0.6-SNAPSHOT`.\n- A live Waterdog-to-PNX session decoded and dispatched `PlayerAuthInput`, `Interact` and `InventoryTransaction` packets.\n- Movement, attacks and an inventory transaction were confirmed working in game.\n- The repository does not yet include an automated test suite.\n",
+  "detection_confidence": "high",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/364189642?v=4",
+  "id": "souhiac/transport-pnx",
+  "license": {
+    "id": "LGPL-2.1",
+    "name": "GNU Lesser General Public License v2.1",
+    "url": "https://spdx.org/licenses/LGPL-2.1.html"
+  },
+  "links": null,
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "transport-pnx",
+  "primary_target": "pnx",
+  "server_version": "",
+  "source": "https://github.com/souhiac/transport-pnx",
+  "stars": 0,
+  "summary": "Encrypted TCP transport backend for PowerNukkitX",
+  "targets": [
+    "pnx"
+  ],
+  "updated_at": 1796372755,
+  "versions": [
+    {
+      "changelog": "**Full Changelog**: https://github.com/souhiac/transport-pnx/commits/v1.0.0\n\n**Full Changelog**: https://github.com/souhiac/transport-pnx/commits/v1.0.0",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "transport-pnx-1.0.0.jar",
+          "primary": true,
+          "sha256": "1d05c5651ab1a618df760d2cd3ed98c96938fea5e41aae8781c1079d83214349",
+          "size": 54188,
+          "url": "https://github.com/souhiac/transport-pnx/releases/download/v1.0.0/transport-pnx-1.0.0.jar"
+        }
+      ],
+      "name": "Souhi Transport for PowerNukkitX 1.0.0",
+      "prerelease": false,
+      "published_at": 1796372724,
+      "version": "v1.0.0"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "api_version": "1.1.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/71025924?v=4",
+      "name": "Zwuiix-cmd",
+      "url": "https://github.com/Zwuiix-cmd"
+    }
+  ],
+  "categories": [],
+  "created_at": 1796375719,
+  "dependencies": [],
+  "description": "# Souhi Transport for Nukkit\n\n`transport-nk` is the Nukkit backend for Souhi's shared Transport v2 protocol. It replaces the RakNet path between WaterdogPE and Nukkit with an authenticated TCP connection and sends Bedrock batches through Nukkit's normal network and player packet handlers.\n\n> The protocol is shared with [`transport-wd`](https://github.com/souhiac/transport-wd), [`transport-pm`](https://github.com/souhiac/transport-pm), and [`transport-pnx`](https://github.com/souhiac/transport-pnx). Configure the same secret key on WaterdogPE and Nukkit.\n\n## Architecture\n\n```mermaid\nflowchart LR\n    C[Bedrock client] --> W[WaterdogPE<br/>transport-wd]\n    W <-->|TCP + encrypted Transport v2| T[transport-nk]\n    T --> N[Nukkit Network.processBatch]\n    N --> S[Nukkit Player session and packet handlers]\n```\n\n```mermaid\nsequenceDiagram\n    participant W as WaterdogPE\n    participant T as Transport Nukkit\n    participant N as Nukkit Network and Player session\n    W->>T: TCP connect + v2 handshake\n    T-->>W: Authenticated handshake response\n    W->>T: Encrypted forwarded login metadata\n    T->>N: Construct and queue Nukkit login\n    W->>T: Encrypted ForwardPacket(compressed batch)\n    T->>N: Network.processBatch, then Player.handleDataPacket\n    N-->>T: Outgoing compressed Bedrock batch\n    T-->>W: Encrypted ForwardPacket\n```\n\nEach TCP connection has its own Transport encryption state and Nukkit player session. The plugin implements Nukkit's `AdvancedSourceInterface` and `NetworkPlayerSession`. It authenticates the proxy before accepting login metadata, builds Nukkit's self-signed login from that trusted metadata, and queues decoded packets for Nukkit's normal player handlers.\n\nThe plugin disables Nukkit's native Bedrock interface by default, leaving WaterdogPE as the backend's only client entry point. Set `disable-native-network: false` only when direct native connections are intentional. Because the forwarded login is self-signed, set `xbox-auth=false` on Nukkit and keep the TCP listener private to WaterdogPE.\n\n## Transport v2 protocol\n\n| ID | Packet | Direction | Payload |\n|---:|---|---|---|\n| `0x01` | `LoginPacket` | WaterdogPE → Nukkit | Player IP and port, protocol, XUID, username, compressed client data |\n| `0x02` | `DisconnectPacket` | Both | UTF-8 reason |\n| `0x03` | `ForwardPacket` | Both | One compressed Bedrock batch |\n| `0x04` | `HandshakePacket` | WaterdogPE → Nukkit | Version, capabilities, 16-byte nonce, HMAC-SHA-256 proof |\n| `0x05` | `LatencyPacket` | Both | Timestamp and latency fields |\n| `0x08` | `HandshakeResponsePacket` | Nukkit → WaterdogPE | Version, capabilities, both nonces, HMAC-SHA-256 proof |\n\nThe handshake authenticates both peers before login metadata is accepted. HKDF-SHA-256 derives separate keys for each direction. ChaCha20-Poly1305 authenticates each frame with a direction-bound sequence number; replayed, reordered, truncated, or modified frames close the affected connection. The shared secret is never sent over TCP.\n\n## Compression\n\n`ForwardPacket` carries the Bedrock batch with its compression prefix and payload. The transport layer preserves the batch; Nukkit's normal network path decodes it and dispatches its packets. Use Zlib or no compression with this backend and set `use-zstd: false` in WaterdogPE's Transport configuration. Zstandard batches are not supported by this Nukkit backend.\n\n## Configuration\n\nOn first start, edit `plugins/SouhiTransport/config.yml`:\n\n```yaml\nsecret-key: \"\"\nbind-address: \"127.0.0.1\"\nport: 19140\nmax-frame-bytes: 2097152\nhandshake-timeout-seconds: 5\ntcp-no-delay: true\ndisable-native-network: true\n```\n\nSet `secret-key` to the existing key configured in WaterdogPE's Transport plugin. The plugin refuses to start with an empty or placeholder key and never generates or logs one. Keep the configured frame limit within 1 KiB to 2 MiB and restrict the listener to WaterdogPE.\n\nAdd Nukkit to WaterdogPE's `servers` map as a TCP backend:\n\n```yaml\nnukkit:\n  address: 127.0.0.1:19140\n  server_type: tcp\n```\n\nTo make Nukkit the default destination, put it first in `listener.priorities` and keep PNX as the next option if it should remain available:\n\n```yaml\nlistener:\n  priorities:\n    - nukkit\n    - powernukkitx\n```\n\nPlayers can also switch with WaterdogPE's `/server nukkit` command. WaterdogPE must load the server entry before it can route connections.\n\n## Installation\n\n1. Build the plugin and copy `build/libs/transport-nk-<version>.jar` into Nukkit's `plugins/` directory.\n2. Start Nukkit once, then set the plugin's `secret-key` to the existing WaterdogPE key.\n3. Set `xbox-auth=false` in `server.properties` and keep the Nukkit TCP port private to WaterdogPE.\n4. Add the TCP server entry and matching secret key to WaterdogPE's Transport configuration. Set `use-zstd: false`.\n5. Restart Nukkit and WaterdogPE to load their configuration changes.\n\n## Build and tests\n\nRequirements: JDK 17 or newer. The plugin compiles against the published Cloudburst Nukkit `1.0-SNAPSHOT` API. Nukkit is a compile-time dependency and is not bundled in the plugin JAR.\n\n```powershell\n.\\gradlew.bat --no-daemon clean test jar\n```\n\nThe tests cover handshake agreement and rejection, direction and replay checks, encrypted forwarding and frame limits, forwarded login metadata, and Nukkit batch decoding.\n\n## Validation\n\n- The plugin builds against the Nukkit API and the isolated Nukkit server starts with the Transport TCP listener.\n- A live WaterdogPE connection completed the encrypted handshake and created a Nukkit player session.\n- Movement, attack or interaction, and an inventory transaction were confirmed in game through WaterdogPE.\n\n## Releases\n\nGitHub Actions runs the tests and builds the plugin JAR on pushes and pull requests to `main`. Pushing a `vX.Y.Z` tag triggers a release build; the workflow checks the tag against `build.gradle.kts` and `plugin.yml`, then attaches the built plugin JAR to the GitHub release.\n",
+  "detection_confidence": "high",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/364189642?v=4",
+  "id": "souhiac/transport-nk",
+  "license": {
+    "id": "LGPL-2.1",
+    "name": "GNU Lesser General Public License v2.1",
+    "url": "https://spdx.org/licenses/LGPL-2.1.html"
+  },
+  "links": null,
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "SouhiTransport",
+  "primary_target": "nkx",
+  "server_version": "",
+  "source": "https://github.com/souhiac/transport-nk",
+  "stars": 0,
+  "summary": "Transport v2 TCP backend for Nukkit",
+  "targets": [
+    "nkx",
+    "nkmot"
+  ],
+  "updated_at": 1796376223,
+  "versions": [
+    {
+      "changelog": "**Full Changelog**: https://github.com/souhiac/transport-nk/commits/v1.0.0",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "transport-nk-1.0.0.jar",
+          "primary": true,
+          "sha256": "272907b664fd11e8d7805f3ecddec9bead261d23a1daa9a35a1bfbbf21b9437a",
+          "size": 54492,
+          "url": "https://github.com/souhiac/transport-nk/releases/download/v1.0.0/transport-nk-1.0.0.jar"
+        }
+      ],
+      "name": "v1.0.0",
+      "prerelease": false,
+      "published_at": 1796375947,
+      "version": "v1.0.0"
+    }
+  ]
+}

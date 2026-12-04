@@ -1,0 +1,64 @@
+{
+  "api_version": "3.0.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/143252455?v=4",
+      "name": "rxdzkiee",
+      "url": "https://github.com/rxdzkiee"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/60387689?v=4",
+      "name": "NhanAZ",
+      "url": "https://github.com/NhanAZ"
+    }
+  ],
+  "categories": [],
+  "created_at": 1796007508,
+  "dependencies": [],
+  "description": "# FakeInvUI\n\nFake Inventory UI by tedo0627 ported to PowerNukkitX. A port of [InventoryUI](https://github.com/tedo0627/InventoryUI) by **tedo0627**, enabling blockless custom inventory UIs backed by a virtual entity.\n\n---\n\n## Features\n\n- **No world blocks placed** — Uses a virtual, non-persistent custom entity (`inventoryui:inventoryui`) instead of placing fake chest blocks in the world.\n- **Movement-resilient** — Links the virtual container entity to the player (`ActorLinkType.RIDING`) so the inventory does not automatically close if the player falls or is moved by water.\n- **Arbitrary slot counts** — Specify any positive number of slots (`> 0`), including layouts larger than 54 slots with automatic scroll support.\n- **Configurable vertical length** — Control the visible number of rows (`0`–`6`, or `null` for automatic sizing).\n- **Callback & subclass friendly** — Handle `open`, `close`, `click`, and `tick` via lambdas/method references or by extending `CustomInventory`.\n\n---\n\n## Requirements\n\n- **PowerNukkitX** API `3.0.0+`\n- **Java 25** (JDK 25 required to compile/run)\n- **InventoryUIResourcePack** — Download [`InventoryUIResourcePack.mcpack`](https://github.com/tedo0627/InventoryUIResourcePack/releases/) and install it in your PowerNukkitX `resource_packs` folder with forced resource packs enabled on the server so clients render the custom inventory UI layout.\n\n---\n\n## Installation\n\n### Option 1: Standalone Plugin (Library Dependency)\n\n1. Build the plugin JAR (see [Building from Source](#building-from-source)) or download `FakeInvUI.jar` from Releases.\n2. Place `FakeInvUI.jar` into your server's `plugins/` folder.\n3. Add `FakeInvUI` as a dependency in your plugin's `@PluginMeta` (or `powernukkitx.yml`):\n\n```java\nimport org.powernukkitx.plugin.PluginBase;\nimport org.powernukkitx.plugin.annotation.PluginMeta;\n\n@PluginMeta(\n        name = \"MyPlugin\",\n        version = \"1.0.0\",\n        authors = {\"YourName\"},\n        api = {\"3.0.0\"},\n        depend = {\"FakeInvUI\"}\n)\npublic class MyPlugin extends PluginBase {\n}\n```\n\nWhen loaded as a standalone plugin, `FakeInvUI` automatically calls `InventoryUI.setup(this)` during `onEnable()`.\n\n### Option 2: Shaded Library (Recommended)\n\nIf you embed/shade `FakeInvUI` directly inside your own plugin, call `InventoryUI.setup(this)` once in your plugin's `onEnable()`:\n\n```java\nimport ReinfyTeam.FakeInvUI.InventoryUI;\nimport org.powernukkitx.plugin.PluginBase;\nimport org.powernukkitx.plugin.annotation.PluginMeta;\n\n@PluginMeta(\n        name = \"MyPlugin\",\n        version = \"1.0.0\",\n        authors = {\"YourName\"},\n        api = {\"3.0.0\"}\n)\npublic class MyPlugin extends PluginBase {\n\n    @Override\n    public void onEnable() {\n        InventoryUI.setup(this);\n    }\n}\n```\n\n`InventoryUI.setup(Plugin)` is idempotent; calling it multiple times safely returns after the first initialization.\n\n#### Maven Dependency Coordinates\n\n```xml\n<dependency>\n    <groupId>io.github.reinfyteam</groupId>\n    <artifactId>FakeInvUI</artifactId>\n    <version>1.0.0</version>\n</dependency>\n```\n\n---\n\n## Quick Start\n\n### Opening a Custom Inventory with Callbacks\n\n```java\nimport ReinfyTeam.FakeInvUI.CustomInventory;\nimport org.powernukkitx.Player;\nimport org.powernukkitx.item.Item;\n\npublic void openShop(Player player) {\n    CustomInventory inventory = new CustomInventory(27, \"Item Shop\");\n\n    inventory.setItem(13, Item.get(\"minecraft:diamond\").setCustomName(\"§bBuy Diamond\"));\n\n    inventory.setOnOpen(p -> p.sendMessage(\"§aOpened the shop!\"));\n    inventory.setOnClose(p -> p.sendMessage(\"§eClosed the shop!\"));\n    inventory.setOnClick((p, slot, sourceItem, targetItem) -> {\n        if (slot == 13) {\n            p.sendMessage(\"§bYou clicked the diamond!\");\n        }\n        return true; // Return true to cancel moving the item\n    });\n\n    player.addWindow(inventory);\n}\n```\n\n### Extending `CustomInventory`\n\n```java\nimport ReinfyTeam.FakeInvUI.CustomInventory;\nimport org.powernukkitx.Player;\nimport org.powernukkitx.item.Item;\n\npublic class SampleInventory extends CustomInventory {\n\n    public SampleInventory() {\n        super(54, \"Sample Inventory\");\n        this.setItem(0, Item.get(\"minecraft:emerald\").setCustomName(\"§aConfirm\"));\n    }\n\n    @Override\n    protected void handleOpen(Player player) {\n        player.sendMessage(\"Inventory opened.\");\n    }\n\n    @Override\n    public void tick(int tick) {\n        // Called once per server tick while at least one player has this inventory open\n    }\n\n    @Override\n    public boolean click(Player player, int slot, Item sourceItem, Item targetItem) {\n        // Return true to cancel the interaction\n        return true;\n    }\n\n    @Override\n    protected void handleClose(Player player) {\n        player.sendMessage(\"Inventory closed.\");\n    }\n}\n```\n\nFor full class and method documentation, see [API.md](https://github.com/ReinfyTeam/FakeInvUI/blob/main/API.md).\n\n---\n\n## Building from Source\n\nRequires **JDK 25** and **Maven**:\n\n```bash\nmvn -B package\n```\n\nThe compiled plugin JAR will be output to `target/FakeInvUI.jar`.\n\n---\n\n## Credits & License\n\n- Original PocketMine-MP virion: [`tedo0627/InventoryUI`](https://github.com/tedo0627/InventoryUI) (MIT License)\n- Resource Pack: [`tedo0627/InventoryUIResourcePack`](https://github.com/tedo0627/InventoryUIResourcePack) (with contributions from [@yuyaprgrm](https://github.com/yuyaprgrm))\n\nMade with :heart: by **ReinfyTeam**",
+  "detection_confidence": "high",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/109064156?v=4",
+  "id": "ReinfyTeam/FakeInvUI",
+  "license": {
+    "id": "MIT",
+    "name": "MIT License",
+    "url": "https://spdx.org/licenses/MIT.html"
+  },
+  "links": {
+    "discord": "",
+    "homepage": "https://github.com/ReinfyTeam/FakeInvUI",
+    "wiki": ""
+  },
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "FakeInvUI",
+  "primary_target": "pnx",
+  "server_version": "",
+  "source": "https://github.com/ReinfyTeam/FakeInvUI",
+  "stars": 0,
+  "summary": "Fake Inventory Ui by tedo0627 ported to PowerNukkitX.",
+  "targets": [
+    "pnx"
+  ],
+  "updated_at": 1796408372,
+  "versions": [
+    {
+      "changelog": "# FakeInvUI — Nightly Build\n\nThis is an automated **development snapshot** of **FakeInvUI**, published from the `main` branch. It contains the changes available at the commit listed below and is intended for testing, development, and compatibility checks—not as a stable release.\n\nThe release always uses the same GitHub tag, `nightly-release`. Each successful nightly publication moves that tag to the newly published commit and replaces the attached JAR and release notes.\n\n## Build information\n\n| Property | Value |\n|---|---|\n| GitHub tag | [`nightly-release`](https://github.com/ReinfyTeam/FakeInvUI/releases/tag/nightly-release) |\n| Commit | [`02f54f60c0c4`](https://github.com/ReinfyTeam/FakeInvUI/commit/02f54f60c0c4a40b6ef6faed2d94849d7093a369) |\n| GitHub Actions run | [Run #9](https://github.com/ReinfyTeam/FakeInvUI/actions/runs/47395863081) |\n| Built at | 2026-12-04 18:19:31 UTC |\n| Java | 25 |\n\n## Installation with Maven\n\n### 1. Add the snapshots repository\n\nAdd this repository inside the `<repositories>` section of your project's `pom.xml`:\n\n```xml\n<repository>\n    <id>central-snapshots</id>\n    <url>https://central.sonatype.com/repository/maven-snapshots/</url>\n    <releases>\n        <enabled>false</enabled>\n    </releases>\n    <snapshots>\n        <enabled>true</enabled>\n    </snapshots>\n</repository>\n```\n\n### 2. Add the dependency\n\nAdd this dependency inside the `<dependencies>` section:\n\n```xml\n<dependency>\n    <groupId>io.github.reinfyteam</groupId>\n    <artifactId>FakeInvUI</artifactId>\n    <version>1.0.0-SNAPSHOT</version>\n</dependency>\n```\n\n## Artifact\n\n| File | Description |\n|---|---|\n| `FakeInvUI-1.0.0-SNAPSHOT.jar` | Compiled FakeInvUI library; attached to this GitHub release |\n\n## Important notes\n\n- This is a **snapshot** and may change as new commits are published to `main`.\n- For reproducible builds, record the commit hash shown above.\n- Snapshot builds are not guaranteed to be backward-compatible or production-stable.\n- Report issues with the commit hash and the GitHub Actions run linked above.\n",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "FakeInvUI-1.0.0-SNAPSHOT.jar",
+          "primary": true,
+          "sha256": "a15b1174c3f4759f909402312fcecc6ef26daace94b89bf2d0f0560eeee572cc",
+          "size": 17685,
+          "url": "https://github.com/ReinfyTeam/FakeInvUI/releases/download/nightly-release/FakeInvUI-1.0.0-SNAPSHOT.jar"
+        }
+      ],
+      "name": "FakeInvUI Nightly",
+      "prerelease": true,
+      "published_at": 1796014466,
+      "version": "nightly-release"
+    }
+  ]
+}

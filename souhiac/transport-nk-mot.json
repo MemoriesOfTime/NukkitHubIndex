@@ -1,0 +1,56 @@
+{
+  "api_version": "unknown",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/71025924?v=4",
+      "name": "Zwuiix-cmd",
+      "url": "https://github.com/Zwuiix-cmd"
+    }
+  ],
+  "categories": [],
+  "created_at": 1796379845,
+  "dependencies": [],
+  "description": "# Souhi Transport for Nukkit-MOT\n\n`transport-nk-mot` is the Nukkit-MOT backend for Souhi's shared Transport v2 protocol. It replaces the RakNet path between WaterdogPE and Nukkit-MOT with an authenticated, encrypted TCP connection and sends Bedrock batches through MOT's normal `Network.processBatch` and `Player.handleDataPacket` pipeline.\n\n> The protocol is shared with [`transport-wd`](https://github.com/souhiac/transport-wd), [`transport-pm`](https://github.com/souhiac/transport-pm), [`transport-nk`](https://github.com/souhiac/transport-nk), and [`transport-pnx`](https://github.com/souhiac/transport-pnx). Configure the same secret key on WaterdogPE and Nukkit-MOT.\n\nThis backend is separate from the Cloudburst Nukkit backend, `transport-nk`. It targets the published `com.nukkit-mot:nukkit-mot:1.26.60-R1` artifact and was checked against upstream commit [`c077b481c4c69b2e6a9974ab297583ecdfc70e87`](https://github.com/MemoriesOfTime/Nukkit-MOT/commit/c077b481c4c69b2e6a9974ab297583ecdfc70e87).\n\n## Architecture\n\n```mermaid\nflowchart LR\n    C[Bedrock client] --> W[WaterdogPE<br/>transport-wd]\n    W <-->|TCP + encrypted Transport v2| T[transport-nk-mot]\n    T --> N[MOT Network.processBatch]\n    N --> S[MOT Player session and packet handlers]\n```\n\n```mermaid\nsequenceDiagram\n    participant W as WaterdogPE\n    participant T as Transport MOT\n    participant N as MOT Network and Player session\n    W->>T: TCP connect + v2 handshake\n    T-->>W: Authenticated handshake response\n    W->>T: Encrypted forwarded login metadata\n    T->>N: Build signed login and queue it\n    W->>T: Encrypted ForwardPacket(compressed batch)\n    T->>N: Network.processBatch, then Player.handleDataPacket\n    N-->>T: Outgoing compressed Bedrock batch\n    T-->>W: Encrypted ForwardPacket\n```\n\nEach TCP connection has its own Transport encryption state and MOT player session. After the handshake, the backend creates the signed Bedrock login chain from the proxy-vouched username and XUID, and adds `Waterdog_XUID` and `Waterdog_IP` to the client claims. Decoded packets are queued in arrival order and run on the server tick.\n\nThe plugin rejects native RakNet player sessions while keeping RakNet Query active, and disables the native NetherNet player listener. WaterdogPE is the only supported player entry point.\n\n## Transport v2 protocol\n\n| ID | Packet | Direction | Payload |\n|---:|---|---|---|\n| `0x01` | `LoginPacket` | WaterdogPE → MOT | Player IP and port, protocol, XUID, username, compressed client data |\n| `0x02` | `DisconnectPacket` | Both | UTF-8 reason |\n| `0x03` | `ForwardPacket` | Both | One compressed Bedrock batch |\n| `0x04` | `HandshakePacket` | WaterdogPE → MOT | Version, capabilities, 16-byte nonce, HMAC-SHA-256 proof |\n| `0x05` | `LatencyPacket` | Both | Timestamp and latency fields |\n| `0x08` | `HandshakeResponsePacket` | MOT → WaterdogPE | Version, capabilities, both nonces, HMAC-SHA-256 proof |\n\nThe handshake authenticates both peers before login metadata is accepted. HKDF-SHA-256 derives separate keys for each direction. ChaCha20-Poly1305 protects each frame with a direction-bound sequence number. The shared secret is never sent or logged.\n\n## Compression\n\n`ForwardPacket` carries the original Bedrock compression prefix and compressed batch. The backend preserves that payload and asks MOT to decode it with the negotiated protocol and player session. Outgoing MOT packets use the session's negotiated compression and return as Transport `ForwardPacket`s.\n\nUse Zlib or no compression, and set `use-zstd: false` in WaterdogPE. This backend does not support Zstandard batches.\n\n## Configuration\n\nOn first start, edit `plugins/SouhiTransportMOT/config.yml`:\n\n```yaml\nsecret-key: \"\"\nbind-address: \"127.0.0.1\"\nport: 19140\nmax-frame-bytes: 2097152\nhandshake-timeout-seconds: 5\nlogin-timeout-seconds: 30\ntcp-no-delay: true\n```\n\nSet `secret-key` to the existing Transport key configured in WaterdogPE. The plugin refuses to start with an empty or placeholder value and does not generate or log a key.\n\n`max-frame-bytes` is the maximum Transport plaintext frame size, from 64 KiB to 16 MiB, matching WaterdogPE's supported range. The default is 2 MiB on both ends. The decoder also accounts for the AEAD tag, sequence header, and TCP length field. `login-timeout-seconds` bounds the time allowed for MOT's login and resource-pack exchange.\n\nConfigure MOT before starting the plugin:\n\n```yaml\n# nukkit-mot.yml\nnetwork-settings:\n  use-waterdog: true\n```\n\nAlso keep `xbox-auth: true` in `server.properties`. With both settings, MOT recognizes the proxy login as authenticated. The plugin fails closed if either one is disabled.\n\nAdd the backend to WaterdogPE's `servers` map:\n\n```yaml\nnukkit-mot:\n  address: 127.0.0.1:19140\n  server_type: tcp\n```\n\nThen choose `nukkit-mot` in `listener.priorities`, or use `/server nukkit-mot`.\n\n## Installation\n\n1. Build the plugin and copy `build/libs/transport-nk-mot-<version>.jar` into MOT's `plugins/` directory.\n2. Set `network-settings.use-waterdog: true` in `nukkit-mot.yml` and keep `xbox-auth: true`.\n3. Start MOT once, then set the plugin's `secret-key` to the existing WaterdogPE key.\n4. Keep the TCP listener bound to a private interface, reachable only from WaterdogPE.\n5. Add the TCP server entry and matching secret key to WaterdogPE's Transport configuration, with `use-zstd: false`.\n6. Restart MOT and WaterdogPE to load their configuration changes.\n\n## Build and tests\n\nRequirements: JDK 21. The plugin bytecode targets Java 17, matching MOT's main artifact; MOT also ships Java 21 multi-release classes. MOT is a `compileOnly` dependency from its published Maven artifact and is not bundled in the plugin JAR.\n\n```powershell\n.\\gradlew.bat --no-daemon clean test jar\n```\n\nThe tests cover framing limits and overhead, handshake agreement and rejection, directional encryption and replay checks, proxy-forwarded MOT identity claims, and MOT's normal batch decoder.\n\n## Validation\n\n- CI builds the plugin and runs the unit tests on every push and pull request to `main`.\n- Live validation against WaterdogPE has not been performed: a real login and gameplay check is still pending. Verify the backend with your WaterdogPE and MOT versions before deploying a release.\n\n## Releases\n\nGitHub Actions runs the tests and builds the plugin JAR on pushes and pull requests to `main`. Pushing a `vX.Y.Z` tag triggers a release build; the workflow checks the tag against `build.gradle.kts` and `plugin.yml`, then attaches the JAR to the GitHub release.\n",
+  "detection_confidence": "high",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/364189642?v=4",
+  "id": "souhiac/transport-nk-mot",
+  "license": {
+    "id": "LGPL-2.1",
+    "name": "GNU Lesser General Public License v2.1",
+    "url": "https://spdx.org/licenses/LGPL-2.1.html"
+  },
+  "links": null,
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "SouhiTransportMOT",
+  "primary_target": "nkx",
+  "server_version": "",
+  "source": "https://github.com/souhiac/transport-nk-mot",
+  "stars": 0,
+  "summary": "Transport v2 TCP backend for Nukkit-MOT",
+  "targets": [
+    "nkx",
+    "nkmot"
+  ],
+  "updated_at": 1796380695,
+  "versions": [
+    {
+      "changelog": "**Full Changelog**: https://github.com/souhiac/transport-nk-mot/commits/v1.0.0",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "transport-nk-mot-1.0.0.jar",
+          "primary": true,
+          "sha256": "81e2462946247308953893ce9ca0cd065c2c6100c8a2de709e509a1b2cdafbbd",
+          "size": 58751,
+          "url": "https://github.com/souhiac/transport-nk-mot/releases/download/v1.0.0/transport-nk-mot-1.0.0.jar"
+        }
+      ],
+      "name": "v1.0.0",
+      "prerelease": false,
+      "published_at": 1796380072,
+      "version": "v1.0.0"
+    }
+  ]
+}

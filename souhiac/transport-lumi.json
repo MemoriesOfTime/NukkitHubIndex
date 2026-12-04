@@ -1,0 +1,55 @@
+{
+  "api_version": "1.6.10",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/71025924?v=4",
+      "name": "Zwuiix-cmd",
+      "url": "https://github.com/Zwuiix-cmd"
+    }
+  ],
+  "categories": [],
+  "created_at": 1796379368,
+  "dependencies": [],
+  "description": "# Souhi Transport for Lumi\n\n`transport-lumi` is the Lumi backend for Souhi's shared Transport v2 protocol. It replaces the RakNet path between WaterdogPE and Lumi with an authenticated TCP connection and sends Bedrock batches through Lumi's normal network and player packet handlers.\n\n> The protocol is shared with [`transport-wd`](https://github.com/souhiac/transport-wd), [`transport-nk`](https://github.com/souhiac/transport-nk) and [`transport-pnx`](https://github.com/souhiac/transport-pnx). Configure the same secret key on WaterdogPE and Lumi.\n\n## Architecture\n\n```mermaid\nflowchart LR\n    C[Bedrock client] --> W[WaterdogPE<br/>transport-wd]\n    W <-->|TCP + encrypted Transport v2| T[transport-lumi]\n    T --> N[Lumi Network.processBatchMeasured]\n    N --> S[Lumi Player session and packet handlers]\n```\n\n```mermaid\nsequenceDiagram\n    participant W as WaterdogPE\n    participant T as Transport Lumi\n    participant N as Lumi Network and Player session\n    W->>T: TCP connect + v2 handshake\n    T-->>W: Authenticated handshake response\n    W->>T: Encrypted forwarded login metadata\n    T->>N: Construct and queue Lumi login\n    W->>T: Encrypted ForwardPacket(compressed batch)\n    T->>N: Network.processBatchMeasured, then Player.handleDataPacket on the server tick\n    N-->>T: Outgoing compressed Bedrock batch\n    T-->>W: Encrypted ForwardPacket\n```\n\nEach TCP connection has its own Transport encryption state and Lumi player session. The plugin registers a Lumi `AdvancedSourceInterface` and creates a `NetworkPlayerSession` per connection. It authenticates the proxy before accepting login metadata, builds Lumi's self-signed login from that trusted metadata, and delivers decoded packets to `Player.handleDataPacket` on the server tick. It does not reuse the Cloudburst or Nukkit-MOT network adapters, and Lumi's native interfaces are left untouched.\n\nLumi only trusts the forwarded identity because `network.xbox-auth` is `false`. The plugin refuses to enable, and refuses logins, while it is `true`. Keep the TCP listener on a private interface reachable only by WaterdogPE.\n\n## Transport v2 protocol\n\n| ID | Packet | Direction | Payload |\n|---:|---|---|---|\n| `0x01` | `LoginPacket` | WaterdogPE → Lumi | Player IP and port, protocol, XUID, username, compressed client data |\n| `0x02` | `DisconnectPacket` | Both | UTF-8 reason |\n| `0x03` | `ForwardPacket` | Both | One compressed Bedrock batch |\n| `0x04` | `HandshakePacket` | WaterdogPE → Lumi | Version, capabilities, 16-byte nonce, HMAC-SHA-256 proof |\n| `0x05` | `LatencyPacket` | Both | Timestamp and latency fields |\n| `0x08` | `HandshakeResponsePacket` | Lumi → WaterdogPE | Version, capabilities, both nonces, HMAC-SHA-256 proof |\n\nFrames are a 4-byte big-endian length (maximum 2 MiB) followed by the packet. The handshake authenticates both peers before login metadata is accepted. HKDF-SHA-256 derives separate keys for each direction. ChaCha20-Poly1305 authenticates each frame with a direction-bound sequence number; replayed, reordered, truncated or modified frames close the affected connection. The shared secret is never sent over TCP.\n\n## Compression\n\n`ForwardPacket` carries the Bedrock batch as `prefix + payload`: `00` raw zlib, `01` Snappy, `ff` none. Prefix `fe` (Zstandard) is refused: Lumi does not expose a Zstandard `CompressionProvider`, so set `use-zstd: false` in WaterdogPE's Transport configuration.\n\nThe proxy filters network-settings and resource-pack packets. The session applies Lumi's configured zlib or Snappy choice locally and answers Lumi's resource-pack exchange on the proxy's behalf, so the backend does not serve resource-pack downloads to the client.\n\n## Configuration\n\nOn first start, edit `plugins/TransportLumi/config.yml`:\n\n```yaml\nsecret-key: \"\"\nbind-address: \"127.0.0.1\"\nport: 19140\nmax-frame-bytes: 2097152\nmax-connections: 1024\nhandshake-timeout-seconds: 5\ntcp-no-delay: true\n```\n\nSet `secret-key` to the existing key configured in WaterdogPE's Transport plugin. The plugin refuses to start without it and never generates or logs one. Keep the frame limit within 1 KiB to 2 MiB, `max-connections` within 1 to 8192, and restrict the listener to WaterdogPE.\n\nOther limits: decoded input is capped at 8 MiB and 2048 queued packets per connection, at most 128 packets per player are processed per server tick, and outbound batches are capped at 1 MiB before compression.\n\nRequired Lumi settings:\n\n- `network.xbox-auth: false`\n- `general.use-waterdog: true`: the plugin refuses to enable without it, because Lumi only exposes the forwarded XUID in Waterdog mode.\n\nAdd Lumi to WaterdogPE's `servers` map as a TCP backend:\n\n```yaml\nlumi:\n  address: 127.0.0.1:19140\n  server_type: tcp\n```\n\n## Installation\n\n1. Build the plugin and copy `build/libs/transport-lumi-<version>.jar` into Lumi's `plugins/` directory.\n2. Start Lumi once, then set the plugin's `secret-key` to the existing WaterdogPE key.\n3. Set `network.xbox-auth: false` and `general.use-waterdog: true` in Lumi's configuration. Bind `bind-address` to a private interface and firewall the port so only WaterdogPE can connect.\n4. Add the TCP server entry and matching secret key to WaterdogPE's Transport configuration. Set `use-zstd: false`.\n5. Restart Lumi and WaterdogPE to load their configuration changes.\n\n## Build and tests\n\nRequirements: JDK 21. The plugin compiles against a Lumi fat JAR built from `KoshakMineDev/Lumi` commit `97a8aa808319724361bbc1521cec83f05ef0dc34` (`Lumi-1.6.10-SNAPSHOT.jar`). Lumi is a compile-time dependency and is not bundled in the plugin JAR.\n\n```powershell\n# In a Lumi checkout at the pinned commit\n.\\gradlew.bat --no-daemon shadowJar\n\n# In this repository\n.\\gradlew.bat --no-daemon clean test jar -PlumiJar=C:\\path\\to\\Lumi-1.6.10-SNAPSHOT.jar\n```\n\n`LUMI_JAR` can be set instead of `-PlumiJar`. The tests cover the Transport handshake, encrypted forwarding and frame limits, forwarded login metadata, and batch compression prefixes.\n\n## Validation\n\n- The plugin builds and its tests pass against the pinned Lumi commit.\n- An isolated live test ran the plugin on a Lumi server. It was done without a Bedrock client connected through WaterdogPE.\n- Login through WaterdogPE with a Bedrock client has not been validated live.\n\n## Releases\n\nGitHub Actions builds the pinned Lumi commit, then runs the tests and builds the plugin JAR on pushes and pull requests to `main`. Pushing a `vX.Y.Z` tag triggers a release build; the workflow checks the tag against `build.gradle.kts` and `plugin.yml`, then attaches `transport-lumi-<version>.jar` to the GitHub release.\n",
+  "detection_confidence": "high",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/364189642?v=4",
+  "id": "souhiac/transport-lumi",
+  "license": {
+    "id": "LGPL-2.1",
+    "name": "GNU Lesser General Public License v2.1",
+    "url": "https://spdx.org/licenses/LGPL-2.1.html"
+  },
+  "links": null,
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "TransportLumi",
+  "primary_target": "nkx",
+  "server_version": "",
+  "source": "https://github.com/souhiac/transport-lumi",
+  "stars": 0,
+  "summary": "Transport v2 TCP backend for Lumi",
+  "targets": [
+    "nkx"
+  ],
+  "updated_at": 1796380623,
+  "versions": [
+    {
+      "changelog": "**Full Changelog**: https://github.com/souhiac/transport-lumi/commits/v1.0.0",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "transport-lumi-1.0.0.jar",
+          "primary": true,
+          "sha256": "ed1340ac534586b71716497cc2b66fe599e96843a9a535c206263236d03b593a",
+          "size": 57541,
+          "url": "https://github.com/souhiac/transport-lumi/releases/download/v1.0.0/transport-lumi-1.0.0.jar"
+        }
+      ],
+      "name": "v1.0.0",
+      "prerelease": false,
+      "published_at": 1796379835,
+      "version": "v1.0.0"
+    }
+  ]
+}
