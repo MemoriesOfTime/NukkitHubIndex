@@ -54,7 +54,7 @@
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1796197634,
+  "updated_at": 1796466972,
   "versions": [
     {
       "changelog": "Route info, rename and status commands, status.json, routes.yml reloads itself after a hand edit",

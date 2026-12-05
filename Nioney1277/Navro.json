@@ -20,7 +20,7 @@
   "categories": [],
   "created_at": 1795089372,
   "dependencies": [],
-  "description": "# Navro\n\n[![Build](https://github.com/Nioney1277/Navro/actions/workflows/build.yml/badge.svg)](https://github.com/Nioney1277/Navro/actions/workflows/build.yml)\n[![License](https://img.shields.io/github/license/Nioney1277/Navro?style=flat-square)](https://github.com/Nioney1277/Navro/blob/main/LICENSE)\n\nNavro is a free and open-source predictive anticheat proxy for Minecraft: Bedrock Edition.\nIt simulates player movement, tracks the client-visible world and checks gameplay packets between players and the backend server.\n\n## Features\n\n- Movement simulation and collision prediction\n- Lag compensation for world, entity and inventory state\n- Movement, velocity, timer and interaction checks\n- Configurable alerts, setbacks and punishments\n- RakNet and NetherNet transports\n- Backend integrations for Geyser, Nukkit and PocketMine-MP\n\n## Getting started\n\nNavro runs on Windows and Linux with **Java 21**.\n\n1. Download a distribution ZIP from the [latest successful build](https://github.com/Nioney1277/Navro/actions/workflows/build.yml).\n2. Extract the full archive and start Navro to generate its configuration.\n3. Set your backend address in `plugins/Navro/network.yml`, then restart the proxy.\n4. Connect to the proxy's listening address.\n\n```yaml\nfrontend: raknet\nlisten: 0.0.0.0:19132\nbackend-transport: raknet\nbackend-address: 127.0.0.1:19133\nbackend-auth: auto\n```\n\nStart Navro from the extracted distribution:\n\n```sh\n# Linux\nbin/navro-proxy\n```\n\n```powershell\n# Windows\n.\\bin\\navro-proxy.bat\n```\n\nBoth `frontend` and `backend-transport` accept `raknet` or `nethernet`.\nFor a NetherNet backend, use its signaling URL as `backend-address`.\nUse `backend-type: bds` when connecting to Bedrock Dedicated Server.\nKeep the backend accessible through the proxy.\n\n## Configuration\n\nConfiguration files are generated in `plugins/Navro/`.\n\n| File | Purpose |\n| --- | --- |\n| `network.yml` | Listener, backend connection and transport settings |\n| `config.yml` | Checks, movement settings and commands |\n| `punishments.yml` | Violation thresholds and punishment actions |\n| `messages.yml` | Alerts and command messages |\n\nPlayer commands:\n\n- `/navro alert` — toggle alerts\n- `/navro reload` — reload anticheat configuration\n- `/navro debug` and `/navro debug2` — toggle diagnostic output\n- `/navro proxyping [player]` — view connection timing\n\nBackend integration sources are in [`backend/geyser`](https://github.com/Nioney1277/Navro/blob/main/backend/geyser), [`backend/nukkit`](https://github.com/Nioney1277/Navro/blob/main/backend/nukkit) and [`backend/pocketmine-mp`](https://github.com/Nioney1277/Navro/blob/main/backend/pocketmine-mp).\n\n## Building\n\nInstall **JDK 21** and **Go 1.26**, then run:\n\n```sh\n# Linux\nbash gradlew distZip\n```\n\n```powershell\n# Windows\n.\\gradlew.bat distZip\n```\n\nDistribution ZIPs are written to `build/distributions/`.\n\n## Credits\n\n- [Nioney1277](https://github.com/Nioney1277)\n- [GLOBEsg](https://github.com/globesg)\n- [GhostNgEnd](https://github.com/GhostNgEnd)\n- [huangyxHUTAO](https://github.com/huangyxHUTAO)\n- [Theu5er](https://github.com/Theu5er)\n\n## License\n\n[MIT](https://github.com/Nioney1277/Navro/blob/main/LICENSE)\n",
+  "description": "# Navro\n\n[![Build](https://github.com/Nioney1277/Navro/actions/workflows/build.yml/badge.svg)](https://github.com/Nioney1277/Navro/actions/workflows/build.yml)\n[![License](https://img.shields.io/github/license/Nioney1277/Navro?style=flat-square)](https://github.com/Nioney1277/Navro/blob/main/LICENSE)\n\nNavro is a free and open-source predictive anticheat proxy for Minecraft: Bedrock Edition.\nIt simulates player movement, tracks the client-visible world and checks gameplay packets between players and the backend server.\n\n## Features\n\n- Movement simulation and collision prediction\n- Lag compensation for world, entity and inventory state\n- Movement, velocity, timer and interaction checks\n- Configurable alerts, setbacks and punishments\n- RakNet and NetherNet transports\n- Backend integrations for Geyser, Nukkit and PocketMine-MP\n\n## Getting started\n\nNavro runs on Windows and Linux with **Java 21**.\n\n1. Download a distribution ZIP from the [latest successful build](https://github.com/Nioney1277/Navro/actions/workflows/build.yml).\n2. Extract the full archive and start Navro to generate its configuration.\n3. Set your backend address in `plugins/Navro/network.yml`, then restart the proxy.\n4. Connect to the proxy's listening address.\n\n```yaml\nfrontend: raknet\nlisten: 0.0.0.0:19132\nbackend-transport: raknet\nbackend-address: 127.0.0.1:19133\nbackend-auth: auto\n```\n\nStart Navro from the extracted distribution:\n\n```sh\n# Linux\nbin/navro-proxy\n```\n\n```powershell\n# Windows\n.\\bin\\navro-proxy.bat\n```\n\nBoth `frontend` and `backend-transport` accept `raknet` or `nethernet`.\nFor a NetherNet backend, use its signaling URL as `backend-address`.\nUse `backend-type: bds` when connecting to Bedrock Dedicated Server.\nKeep the backend accessible through the proxy.\n\n## Configuration\n\nConfiguration files are generated in `plugins/Navro/`.\n\n| File | Purpose |\n| --- | --- |\n| `network.yml` | Listener, backend connection and transport settings |\n| `config.yml` | Checks, movement settings and commands |\n| `punishments.yml` | Violation thresholds and punishment actions |\n| `messages.yml` | Alerts and command messages |\n\nPlayer commands:\n\n- `/navro alert` — toggle alerts\n- `/navro reload` — reload anticheat configuration\n- `/navro debug` and `/navro debug2` — toggle diagnostic output\n- `/navro proxyping [player]` — view connection timing\n\nBackend integration sources are in [`backend/geyser`](https://github.com/Nioney1277/Navro/blob/main/backend/geyser), [`backend/nukkit`](https://github.com/Nioney1277/Navro/blob/main/backend/nukkit) and [`backend/pocketmine-mp`](https://github.com/Nioney1277/Navro/blob/main/backend/pocketmine-mp).\n\n## Building\n\nInstall **JDK 21** and **Go 1.26**, then run:\n\n```sh\n# Linux\nbash gradlew distZip\n```\n\n```powershell\n# Windows\n.\\gradlew.bat distZip\n```\n\nDistribution ZIPs are written to `build/distributions/`.\n\n## Credits\n\n- [Nioney1277](https://github.com/Nioney1277)\n- [GLOBEsg](https://github.com/globesg)\n- [huangyxHUTAO](https://github.com/huangyxHUTAO)\n- [Theu5er](https://github.com/Theu5er)\n\n## License\n\n[MIT](https://github.com/Nioney1277/Navro/blob/main/LICENSE)\n",
   "detection_confidence": "high",
   "downloads": 0,
   "gallery": [],
@@ -33,8 +33,7 @@
   },
   "links": null,
   "manifest_path": "backend/nukkit/src/main/resources/plugin.yml",
-  "name": "NavroFireworkBridge",
-  "pending": true,
+  "name": "NavroBridge",
   "primary_target": "nkx",
   "server_version": "",
   "source": "https://github.com/Nioney1277/Navro",
@@ -43,6 +42,24 @@
   "targets": [
     "nkx"
   ],
-  "updated_at": 1796310423,
-  "versions": []
+  "updated_at": 1796466350,
+  "versions": [
+    {
+      "changelog": "Proxy and bridges built from commit `a1cd1cd`.\n\n- `NavroProxy-0.3.0-linux-x86_64.zip`: Complete proxy package for Linux.\n- `NavroProxy-0.3.0-windows-x86_64.zip`: Complete proxy package for Windows.\n- `NavroBridge-Nukkit.jar`: Nukkit bridge. Place in `plugins/`.\n- `NavroBridge-PMMP.phar`: PMMP bridge. Place in `plugins/`.\n- `NavroGeyserBridge.jar`: Geyser extension. Place in `extensions/`.\n",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "NavroBridge-Nukkit.jar",
+          "primary": true,
+          "sha256": "edafe238e381e9c5645147176d60393c40719353493ad8a524522184a1a376d4",
+          "size": 54424,
+          "url": "https://github.com/Nioney1277/Navro/releases/download/v0.3.0/NavroBridge-Nukkit.jar"
+        }
+      ],
+      "name": "Navro 0.3.0",
+      "prerelease": false,
+      "published_at": 1796466318,
+      "version": "v0.3.0"
+    }
+  ]
 }

@@ -32,7 +32,7 @@
   "primary_target": "nkmot",
   "server_version": "",
   "source": "https://github.com/MemoriesOfTime/Mukkit",
-  "stars": 0,
+  "stars": 1,
   "summary": "让 Nukkit 服务端加载 PocketMine (.phar) 插件",
   "targets": [
     "nkmot"
