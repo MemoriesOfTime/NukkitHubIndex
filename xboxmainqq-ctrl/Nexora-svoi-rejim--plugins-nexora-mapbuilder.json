@@ -14,8 +14,14 @@
   ],
   "categories": [],
   "created_at": 1795624001,
-  "dependencies": [],
-  "description": "# NEXORA — режим Minecraft Bedrock\n\nЕдиный репозиторий плагинов режима NEXORA для Nukkit-MOT.\n\n## Проекты с исходным кодом\n\n- `plugins/NEXORA_MapBuilder` — строительство мира и постоянные координаты.\n- `plugins/NEXORA_PluginManager` — управление жизненным циклом плагинов.\n- `plugins/NEXORA_RealisticWorldGen` — генерация реалистичного мира.\n\nДля этих проектов настроены GitHub Actions workflows.\n\n## Принятые плагины\n\nПроведена первичная проверка 12 загруженных JAR-архивов. Девять из них пока представлены только скомпилированными классами и конфигурациями; исходного Java-кода для воспроизводимой сборки нет. Состав, версии, зависимости и найденные замечания описаны в [аудите плагинов](https://github.com/xboxmainqq-ctrl/Nexora-svoi-rejim/blob/main/docs/PLUGIN_INTAKE_AUDIT.md).\n\nВ частности, `NEXORA_Survival` содержит команду `/kit` и зависит от `NEXORA_Donate` и `NEXORA_AdminRanks`.\n\n## Целевая серверная платформа\n\nNukkit-MOT. Известный идентификатор сборки сервера: `vgit-74e4b5c`.\n\nВ загруженных Maven metadata указаны Java 21 и `com.nukkit-mot:nukkit-mot:1.26.60-R1`. Это заявленная compile-time зависимость; запуск на целевой серверной сборке нужно проверять отдельно.\n\n## Важно\n\nНаличие JAR и успешная проверка целостности архива не доказывают, что плагин запускается без ошибок на сервере. Для девяти бинарных плагинов нужны исходники, чтобы добавить их как поддерживаемые Maven-проекты и настроить воспроизводимую CI-сборку. Текущие исходные проекты не заменяются загруженными JAR.\n",
+  "dependencies": [
+    {
+      "dependency_type": "optional",
+      "plugin_id": "NEXORA_Donate",
+      "version_range": ""
+    }
+  ],
+  "description": "# NEXORA — режим Minecraft Bedrock\n\nЕдиный репозиторий плагинов режима NEXORA для Nukkit-MOT.\n\n## Состав активной ветки\n\nВ активной ветке `feature/nexora-menus-v2` находится 13 плагинов:\n\n- `NEXORA_AdminRanks`\n- `NEXORA_Beasts`\n- `NEXORA_Donate`\n- `NEXORA_MapBuilder`\n- `NEXORA_Menus`\n- `NEXORA_PluginManager`\n- `NEXORA_PvP`\n- `NEXORA_Quests`\n- `NEXORA_RealisticWorldGen`\n- `NEXORA_Regions`\n- `NEXORA_Scoreboard`\n- `NEXORA_Seller`\n- `NEXORA_Survival`\n\nСемь проектов содержат обычные Java-исходники и Maven-сборку: Donate, MapBuilder, Menus, PluginManager, PvP, Scoreboard и RealisticWorldGen. Ещё семь представлены восстановленным декомпилированным кодом в `src-decompiled`; это не оригинальные исходники, поэтому такие проекты требуют отдельной проверки перед дальнейшей разработкой.\n\n## Сборка и CI\n\nGitHub Actions собирает исходные Maven-проекты. PvP и Scoreboard имеют отдельные workflows; серверный пакет обновления включает Menus, Survival, Donate, PvP и Scoreboard.\n\n## Целевая серверная платформа\n\nNukkit-MOT. В Maven metadata указаны Java 21 и `com.nukkit-mot:nukkit-mot:1.26.60-R1`. Это compile-time зависимость; совместимость и поведение нужно дополнительно проверять на целевой сборке сервера.\n\n## Важно\n\nУспешная компиляция не гарантирует отсутствие ошибок во время игры. Перед установкой обновлений останови сервер и сделай резервную копию JAR-файлов и папок данных плагинов. Ветку `main` изменения этой рабочей ветки не затрагивают.\n",
   "detection_confidence": "high",
   "downloads": 0,
   "gallery": [],
@@ -38,6 +44,6 @@
   "targets": [
     "nkmot"
   ],
-  "updated_at": 1796491612,
+  "updated_at": 1796582542,
   "versions": []
 }

@@ -1,0 +1,43 @@
+{
+  "api_version": "1.0.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/342906268?v=4",
+      "name": "inkrouz",
+      "url": "https://github.com/inkrouz"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+      "name": "claude",
+      "url": "https://github.com/claude"
+    }
+  ],
+  "categories": [],
+  "created_at": 1796535155,
+  "dependencies": [],
+  "description": "# Deul\n\nПлагин дуэлей для Ruppim (форк Lumi / Nukkit-MOT).\n\n## Как работает\n- Арена = мир-шаблон + две точки спавна. На **каждую дуэль** создаётся отдельная копия мира (`worlds/duel_<арена>_...`), игроки телепортируются туда.\n- После дуэли игроки возвращаются в лобби (или на прежнее место), копия выгружается и **удаляется с диска**. Остатки после краша чистятся при старте.\n- Одна карта — сколько угодно одновременных дуэлей (лимит `max-active-duels`).\n- Два режима экипировки: **готовые киты** (`/duel kit save <имя>` из своего инвентаря, с бронёй и левой рукой, NBT сохраняется) или **своя экипировка** (инвентарь возвращается как был, настраивается `restore-own-gear`).\n- Вызов игрока командой (`/duel <ник>`), только чат без форм; очередь поиска с подбором по выбранной экипировке, босс-бар с отсчётом до боя (по умолчанию 15 сек: за это время грузится копия карты, за 5 сек до боя — телепорт), лимит времени, сдача, выход = поражение. Смерть в дуэли не происходит: смертельный урон/пустота завершает дуэль.\n\n## Защита карты\nВ дуэли и в копиях арен нельзя ломать/ставить блоки, лить воду и лаву, поджигать, взрывать блоки — только PvP. Предметы с кастомным названием (трапки и т.п.) не блокируются (`protect.allow-custom-items`, доп. теги — `protect.custom-nbt-keys`).\n\n## Права\nВсе команды настройки (`/duel arena`, `kit`, `setlobby`, `stopall`, `reload`) — только для ОП (`duel.admin`).\n\n## Быстрый старт\n1. Построй карту в отдельном мире (рекомендуется держать его выгруженным, не основным).\n2. `/duel arena create <имя> <папка_мира>`, затем встань в этот мир: `/duel arena setspawn1 <имя>` и `setspawn2 <имя>`.\n3. `/duel setlobby`, `/duel kit save <имя>`.\n4. Игроки: `/duel <ник> [арена|random] [кит|own]`, затем соперник пишет `/duel accept`; или очередь `/duel queue`.\n\n## Подключение твоего PvP-режима\nРеализуй `ru.deul.DuelMode` и зарегистрируй:\n```java\nDeulPlugin.getInstance().getDuels().registerMode(new MyMode());\n```\nКолбэки `onStart(Duel)` / `onEnd(Duel, UUID winner)`; также события `DuelStartEvent` и `DuelEndEvent`. Если режимов больше одного, выбор появляется в формах.\n\nСборка: `mvn package` или GitHub Actions (jar: `Deul.jar`).\n",
+  "detection_confidence": "high",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/342906268?v=4",
+  "id": "inkrouz/Deul",
+  "license": {
+    "id": "ARR",
+    "name": "All Rights Reserved",
+    "url": ""
+  },
+  "links": null,
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "Deul",
+  "pending": true,
+  "primary_target": "nkmot",
+  "server_version": "",
+  "source": "https://github.com/inkrouz/Deul",
+  "stars": 0,
+  "summary": "Дуэли в одноразовых копиях карт, киты или своя экипировка",
+  "targets": [
+    "nkmot"
+  ],
+  "updated_at": 1796567486,
+  "versions": []
+}
