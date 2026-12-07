@@ -42,24 +42,24 @@
   "targets": [
     "nkx"
   ],
-  "updated_at": 1796466350,
+  "updated_at": 1796596609,
   "versions": [
     {
-      "changelog": "Proxy and bridges built from commit `a1cd1cd`.\n\n- `NavroProxy-0.3.0-linux-x86_64.zip`: Complete proxy package for Linux.\n- `NavroProxy-0.3.0-windows-x86_64.zip`: Complete proxy package for Windows.\n- `NavroBridge-Nukkit.jar`: Nukkit bridge. Place in `plugins/`.\n- `NavroBridge-PMMP.phar`: PMMP bridge. Place in `plugins/`.\n- `NavroGeyserBridge.jar`: Geyser extension. Place in `extensions/`.\n",
+      "changelog": "## Navro 0.3.1\n\nThis release updates the proxy and backend bridges with private bridge-channel compatibility across supported Bedrock protocols 1.7 (291) through 26.65 (2225).\n\n- The proxy registers the bridge message only on NAVRO backend codecs and keeps vanilla client codecs unchanged. Reserved bridge traffic and legacy client packets using the reserved ID are consumed at the proxy boundary.\n- Nukkit-MOT, PocketMine-MP-NG, and Geyser bridge binaries are included. The bridges retain nonce checks, permission checks, and backend trust boundaries.\n- The proxy continues to support the existing Linux and Windows x86_64 distribution layouts.\n\nThe bridge-channel range does not extend backend login support. The current PocketMine-MP-NG backend accepts clients from 1.20, and the current Geyser 2.12.1 build 1305 accepts clients from 26.40. Nukkit-MOT support depends on the selected server build.\n",
       "downloads": 0,
       "files": [
         {
           "filename": "NavroBridge-Nukkit.jar",
           "primary": true,
-          "sha256": "edafe238e381e9c5645147176d60393c40719353493ad8a524522184a1a376d4",
-          "size": 54424,
-          "url": "https://github.com/Nioney1277/Navro/releases/download/v0.3.0/NavroBridge-Nukkit.jar"
+          "sha256": "c5030f02af54f7397ed2893ff4f831d4f799077f669bdfb3a22cd5a2b2e72ea7",
+          "size": 54722,
+          "url": "https://github.com/Nioney1277/Navro/releases/download/v0.3.1/NavroBridge-Nukkit.jar"
         }
       ],
-      "name": "Navro 0.3.0",
+      "name": "Navro 0.3.1",
       "prerelease": false,
-      "published_at": 1796466318,
-      "version": "v0.3.0"
+      "published_at": 1796596609,
+      "version": "v0.3.1"
     }
   ]
 }

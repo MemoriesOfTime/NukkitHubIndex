@@ -1,0 +1,150 @@
+{
+  "api_version": "1.0.4",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/18164643?v=4",
+      "name": "zisunny104",
+      "url": "https://github.com/zisunny104"
+    }
+  ],
+  "categories": [],
+  "created_at": 1792674642,
+  "dependencies": [
+    {
+      "dependency_type": "optional",
+      "plugin_id": "BoundingBoxAPI",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "tokaProfiles",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "tokaEconomy",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "tokaLand",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "tokaSigns",
+      "version_range": ""
+    }
+  ],
+  "description": "# tokaRegions\n\n區域插件：把世界劃分成區域，設定保護模式、購地條件、稅務與公有帳戶，並管理玩家戶籍。\n\n## 保護模式\n\n| 模式 | 誰能建造與互動 |\n| --- | --- |\n| `open` | 所有人 |\n| `protect` | 管理員，以及至少擁有一塊領地的玩家；領地內由領地規則決定 |\n| `lock` | 沒有人（含管理員） |\n\n- 允許名單：在 `protect` 區域不需要領地也能動。\n- 限制名單：即使區域是 `open` 也不能動。\n- 區域外的處理由 `protection.outside` 決定，值同上。\n\n## 指令\n\n| 指令 | 說明 | 權限 |\n| --- | --- | --- |\n| `/region`、`/region info`、`/region list` | 查看區域 | `tokaregions.use` |\n| `/region household` | 查看或變更戶籍 | `tokaregions.use` |\n| `/region set`、`/region add`、`/region del` | 以選區建立、追加、刪除 | `tokaregions.admin` |\n| `/region mode`、`/region allow`、`/region restrict`、`/region unlist` | 保護模式與名單 | `tokaregions.admin` |\n| `/region land`、`/region tax`、`/region treasury` | 購地、稅率、公有帳戶 | `tokaregions.admin` |\n\n管理員的區域視窗可完成模式、名單與區域外設定。完整指令用 `/region help` 查看。\n\n## 設定 config.yml\n\n- `protection.enforce`、`protection.new-region`、`protection.outside`\n- `household.villages`、`household.player-change`\n- `selection.*`、`treasury.currency`\n\n## 依賴\n\n### 必要\n\n| 項目 | 用途 |\n| --- | --- |\n| Nukkit | 伺服器核心 |\n\n### 選用\n\n| 項目 | 用途 |\n| --- | --- |\n| tokaDisplay | 名稱標籤顯示戶籍 |\n| tokaEconomy | 區域公有帳戶 |\n| tokaLand | 把區域規則交給領地 |\n| tokaProfiles | 舊名稱戶籍對應玩家 |\n| tokaProtect | 從區域視窗設定保護旗標 |\n| tokaSigns | 戶政告示牌 |\n| BoundingBoxAPI | 顯示區域外框 |\n\njar 內已包含，不需另外安裝：tokaStorage（GPL-3.0）、tokaI18n（GPL-3.0）、Gson（Apache-2.0）、SnakeYAML（Apache-2.0）、SQLite JDBC（Apache-2.0）、SLF4J（MIT）。\n\nJava 版本見 `pom.xml`。建置：`build.ps1`。\n\n## 授權\n\n以 [GNU General Public License v3.0](https://github.com/zisunny104/tokaRegions/blob/main/LICENSE) 授權。\n\nCopyright © zisunny104 與貢獻者。\n",
+  "detection_confidence": "medium",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/18164643?v=4",
+  "id": "zisunny104/tokaRegions",
+  "license": {
+    "id": "GPL-3.0",
+    "name": "GNU General Public License v3.0",
+    "url": "https://spdx.org/licenses/GPL-3.0.html"
+  },
+  "links": null,
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "tokaRegions",
+  "primary_target": "nkx",
+  "server_version": "",
+  "source": "https://github.com/zisunny104/tokaRegions",
+  "stars": 0,
+  "summary": "世界分區與區域保護，提供戶籍、購地、稅務及公有帳戶管理，支援各區獨立規則 - Nukkit plugin",
+  "targets": [
+    "nkx",
+    "nkmot"
+  ],
+  "updated_at": 1796658819,
+  "versions": [
+    {
+      "changelog": "tokaRegions 0.1.46。jar 的 sha256：7825c35441d83ec4454c7370f1f4b87d0610cd8e7d1b24560ddc8b2516796d06",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaRegions-0.1.46.jar",
+          "primary": true,
+          "sha256": "7825c35441d83ec4454c7370f1f4b87d0610cd8e7d1b24560ddc8b2516796d06",
+          "size": 12821531,
+          "url": "https://github.com/zisunny104/tokaRegions/releases/download/v0.1.46/tokaRegions-0.1.46.jar"
+        }
+      ],
+      "name": "tokaRegions 0.1.46",
+      "prerelease": false,
+      "published_at": 1796197700,
+      "version": "v0.1.46"
+    },
+    {
+      "changelog": "查詢是否在領地內時優先使用 tokaLand 的 claimedAt，省去 JSON；區域比對改用迴圈。\n\nsha256: `d62ce80955f00b298b2809ab0ca79b5c6ef86c4a83f6e234bebc7863bab26fc1`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaRegions-0.1.45.jar",
+          "primary": true,
+          "sha256": "d62ce80955f00b298b2809ab0ca79b5c6ef86c4a83f6e234bebc7863bab26fc1",
+          "size": 12818241,
+          "url": "https://github.com/zisunny104/tokaRegions/releases/download/v0.1.45/tokaRegions-0.1.45.jar"
+        }
+      ],
+      "name": "tokaRegions 0.1.45",
+      "prerelease": false,
+      "published_at": 1796193784,
+      "version": "v0.1.45"
+    },
+    {
+      "changelog": "SHA-256: `af11b3e696b2297d7debdbb50c8e4b5ac591529ef2cf740840d6309a4f03290e`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaRegions-0.1.44.jar",
+          "primary": true,
+          "sha256": "af11b3e696b2297d7debdbb50c8e4b5ac591529ef2cf740840d6309a4f03290e",
+          "size": 12818199,
+          "url": "https://github.com/zisunny104/tokaRegions/releases/download/v0.1.44/tokaRegions-0.1.44.jar"
+        }
+      ],
+      "name": "tokaRegions 0.1.44",
+      "prerelease": false,
+      "published_at": 1796098709,
+      "version": "v0.1.44"
+    },
+    {
+      "changelog": "SHA-256: `7621189f2b7592fcfd9b9e368fd81f2742af2ed64bb34ab8aa447316709b897d`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaRegions-0.1.42.jar",
+          "primary": true,
+          "sha256": "7621189f2b7592fcfd9b9e368fd81f2742af2ed64bb34ab8aa447316709b897d",
+          "size": 12816880,
+          "url": "https://github.com/zisunny104/tokaRegions/releases/download/v0.1.42/tokaRegions-0.1.42.jar"
+        }
+      ],
+      "name": "tokaRegions 0.1.42",
+      "prerelease": false,
+      "published_at": 1795988277,
+      "version": "v0.1.42"
+    },
+    {
+      "changelog": "SHA-256: `f072a0906e81ea18093d85733dc4fada4a8ae4a9190a4da69dd5e9d7af26381c`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaRegions-0.1.41.jar",
+          "primary": true,
+          "sha256": "f072a0906e81ea18093d85733dc4fada4a8ae4a9190a4da69dd5e9d7af26381c",
+          "size": 12816050,
+          "url": "https://github.com/zisunny104/tokaRegions/releases/download/v0.1.41/tokaRegions-0.1.41.jar"
+        }
+      ],
+      "name": "tokaRegions 0.1.41",
+      "prerelease": false,
+      "published_at": 1795977733,
+      "version": "v0.1.41"
+    }
+  ]
+}

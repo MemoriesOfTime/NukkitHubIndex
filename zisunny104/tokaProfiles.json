@@ -1,0 +1,84 @@
+{
+  "api_version": "1.0.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/18164643?v=4",
+      "name": "zisunny104",
+      "url": "https://github.com/zisunny104"
+    }
+  ],
+  "categories": [],
+  "created_at": 1791938789,
+  "dependencies": [
+    {
+      "dependency_type": "optional",
+      "plugin_id": "Plan",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "tokaSigns",
+      "version_range": ""
+    }
+  ],
+  "description": "# tokaProfiles\n\n玩家資料服務：以 UUID 為準保存每位玩家的名稱、歷史名稱、偏好與稱號，玩家可從 `/profile` 開啟「城市通」查看自己的資料。\n\n## 主要功能\n\n- **城市通**：玩家輸入 `/profile`，看到自己的名稱與識別碼；尚未有資料時會提示「尚未完成玩家資料搬遷」。\n- **功能入口**：城市通依權限與已啟用的插件列出傳送、錢包、商店、領地、飛行、獎勵、Discord、告示牌教學等項目；管理員另有區域、保護、設施、告示牌、看板、公告、經濟、獎勵、商店、世界管理。沒有安裝的插件不會出現。\n- **稱號**：管理員可設定玩家稱號，支援空白與色碼，最長 255 字元。稱號只用來顯示，不代表任何權限。\n- **同名處理**：同名但 UUID 不同的玩家視為不同人；用名稱查詢時若對到多位，不會任選一位，請改用 UUID。\n\n## 玩家指令\n\n| 指令 | 說明 |\n| --- | --- |\n| `/profile` | 開啟城市通查看自己的資料 |\n| `/profile help` | 顯示說明 |\n\n## 管理指令\n\n| 指令 | 用法 | 說明 | 權限 |\n| --- | --- | --- | --- |\n| `/profile title` | `/profile title <玩家名稱或 UUID>` | 查看該玩家的稱號 | `tokaProfiles.title.admin` |\n| `/profile title` | `/profile title <玩家名稱或 UUID> <稱號>` | 設定稱號 | `tokaProfiles.title.admin` |\n| `/profile title` | `/profile title <玩家名稱或 UUID> clear` | 清除稱號 | `tokaProfiles.title.admin` |\n\n`/profile titles` 與 `/profile title` 相同。`tokaProfiles.self` 預設所有人，可開啟城市通；`tokaProfiles.title.admin` 預設 OP。\n\n\n## 設定 config.yml\n\n變更後需重新啟動。\n\n| key | 預設 | 說明 |\n| --- | --- | --- |\n| `language` | `zh-TW` | 訊息語言 |\n| `storage.backend` | `sqlite` | `sqlite`、`json`、`yaml`；切換後端不會自動搬移既有資料，不能只改這裡 |\n| `storage.queue-capacity` | `128` | 背景寫入佇列容量，滿了會拒絕寫入 |\n| `storage.active-directory` | `storage` | 目前使用的資料目錄 |\n\n## 串接\n\n以插件 `Main` 實例的 `profiles()` 取得玩家資料庫，服務尚未就緒時會丟出例外。\n\n| 方法 | 參數 | 用途 |\n| --- | --- | --- |\n| `find` | UUID | 以 UUID 取得玩家資料 |\n| `findByName` | 名稱 | 以名稱取得資料；對到多位時回傳空 |\n| `resolveName` | 名稱 | 取得符合名稱的所有 UUID |\n| `snapshot` | 無 | 取得全部玩家資料 |\n| `put` | `Profile` | 新增或更新玩家資料（非同步） |\n| `updateTitle` | UUID、稱號 | 更新稱號（非同步） |\n| `Main` 實例的 `openCityPass` | 玩家 | 對玩家開啟城市通 |\n\n### 舊名稱被帳號取回事件\n\n舊名稱被某個帳號取回（登入自動判定或管理員確認）並已存檔後，會在**主執行緒**觸發 `dev.toka.profiles.event.LegacyResolvedEvent`，每個名稱一次；只涵蓋 tokaProfiles 啟動之後發生的取回，啟動前已取回的請在自己啟動時讀 `Main.legacyResolved()`（舊名稱對 UUID 的 Map，反射呼叫）。\n\n| 欄位 | 說明 |\n| --- | --- |\n| `getOldName()` | 舊名稱 |\n| `getUuid()` | 取回的帳號 UUID |\n\n處理器只能為這一位玩家做事：不可掃描全部領地、區域或帳戶，不可阻塞磁碟或網路，儲存交給自己既有的非同步或批次流程。不依賴 tokaProfiles 編譯的插件可用反射註冊：\n\n```java\nPlugin profiles = getServer().getPluginManager().getPlugin(\"tokaProfiles\");\nClass<?> type = profiles.getClass().getClassLoader().loadClass(\"dev.toka.profiles.event.LegacyResolvedEvent\");\nMethod name = type.getMethod(\"getOldName\"), uuid = type.getMethod(\"getUuid\");\nListener listener = new Listener() {};\ngetServer().getPluginManager().registerEvent(type.asSubclass(Event.class), listener, EventPriority.NORMAL,\n        (l, e) -> onLegacy((String) name.invoke(e), (UUID) uuid.invoke(e)), this);\n// tokaProfiles 重新啟用時先 HandlerList.unregisterAll(listener) 再註冊；停用時也要移除\n```\n\n`Profile` 提供 `uuid()`、`profileId()`、`name()`、`aliases()`、`preferences()`、`legacyId()`、`title()`；`profileId()` 與 `uuid()` 相同。\n\n## 疑難排解\n\n- **用名稱設定稱號失敗？** 可能有多位玩家同名，請改用 UUID。\n\n### Plan 整合\n\n提供 `exists`（玩家資料是否存在）、`title`（稱號）、`count`（全服資料筆數），不含歷史名稱、舊 ID 或偏好。資料庫未就緒時回報未就緒，不顯示空資料。\n\n模式 `plan.mode`：`auto`（預設，偵測到可用的 Plan 即啟用）、`enable`（未就緒時提示）、`disable`（不提供資料）。欄位 `plan.fields`：`all`（預設）、`none` 或指定欄位。\n\n管理指令：`/profile plan status`、`/profile plan mode <auto|enable|disable>`、`/profile plan fields <all|none|欄位...>`，變更即時套用並寫回設定。API（主執行緒）：`planStatusJson()`、`configurePlan(String mode, String[] fields)`，null 表示沿用。\n\n停用欄位或修改欄位文字不會刪除 Plan 已保存的資料；資料保留與閱覽權限由 Plan 管理。\n\n## 依賴\n\n### 必要\n\n| 項目 | 用途 |\n| --- | --- |\n| Nukkit | 伺服器核心 |\n\n### 選用\n\n| 項目 | 用途 |\n| --- | --- |\n| tokaDiscordLink | 城市通的 Discord 入口 |\n| tokaDisplay | 名稱標籤顯示稱號 |\n| tokaEconomy | 城市通的錢包 |\n| tokaLand | 城市通的領地與飛行入口 |\n| tokaPortal | 城市通的傳送入口 |\n| tokaProtect | 城市通的保護入口 |\n| tokaRegions | 顯示戶籍、區域管理入口 |\n| tokaRewards | 顯示簽到紀錄 |\n| tokaShop | 城市通的商店入口 |\n| tokaSigns | 告示牌教學與管理入口 |\n| tokaWorlds | 世界管理入口 |\n| Plan | 統計展示 |\n\njar 內已包含，不需另外安裝：tokaStorage（GPL-3.0）、tokaI18n（GPL-3.0）、Gson（Apache-2.0）、SnakeYAML（Apache-2.0）、SQLite JDBC（Apache-2.0）、SLF4J（MIT）。\n\nJava 版本見 `pom.xml`。建置：`build.ps1`。\n\n## 授權\n\n以 [GNU General Public License v3.0](https://github.com/zisunny104/tokaProfiles/blob/main/LICENSE) 授權。\n\nCopyright © zisunny104 與貢獻者。\n\n[授權沿革與致謝](https://github.com/zisunny104/tokaProfiles/blob/main/ACKNOWLEDGMENTS.md)\n",
+  "detection_confidence": "medium",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/18164643?v=4",
+  "id": "zisunny104/tokaProfiles",
+  "license": {
+    "id": "GPL-3.0",
+    "name": "GNU General Public License v3.0",
+    "url": "https://spdx.org/licenses/GPL-3.0.html"
+  },
+  "links": null,
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "tokaProfiles",
+  "primary_target": "nkx",
+  "server_version": "",
+  "source": "https://github.com/zisunny104/tokaProfiles",
+  "stars": 0,
+  "summary": "Nukkit 玩家身分、偏好與稱號服務，並提供背景分批資料搬遷",
+  "targets": [
+    "nkx",
+    "nkmot"
+  ],
+  "updated_at": 1796660687,
+  "versions": [
+    {
+      "changelog": "SHA-256: `19c54a330f0d53b8193a3278889303715331403b5ec51345373382b3d29a51de`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaProfiles-0.5.32.jar",
+          "primary": true,
+          "sha256": "19c54a330f0d53b8193a3278889303715331403b5ec51345373382b3d29a51de",
+          "size": 12861178,
+          "url": "https://github.com/zisunny104/tokaProfiles/releases/download/v0.5.32/tokaProfiles-0.5.32.jar"
+        }
+      ],
+      "name": "tokaProfiles 0.5.32",
+      "prerelease": false,
+      "published_at": 1796098695,
+      "version": "v0.5.32"
+    },
+    {
+      "changelog": "SHA-256: `5e64e25cd3a3f8468887af12e68eb3a8616e94b71bb6bfa2c5e127a60221424d`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaProfiles-0.5.31.jar",
+          "primary": true,
+          "sha256": "5e64e25cd3a3f8468887af12e68eb3a8616e94b71bb6bfa2c5e127a60221424d",
+          "size": 12860404,
+          "url": "https://github.com/zisunny104/tokaProfiles/releases/download/v0.5.31/tokaProfiles-0.5.31.jar"
+        }
+      ],
+      "name": "tokaProfiles 0.5.31",
+      "prerelease": false,
+      "published_at": 1795977726,
+      "version": "v0.5.31"
+    }
+  ]
+}

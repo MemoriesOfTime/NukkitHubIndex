@@ -1,0 +1,123 @@
+{
+  "api_version": "1.0.4",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/18164643?v=4",
+      "name": "zisunny104",
+      "url": "https://github.com/zisunny104"
+    }
+  ],
+  "categories": [],
+  "created_at": 1791938881,
+  "dependencies": [
+    {
+      "dependency_type": "optional",
+      "plugin_id": "tokaPortal",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "tokaLand",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "tokaRegions",
+      "version_range": ""
+    }
+  ],
+  "description": "# tokaWorlds\n\n世界管理、批次更名、資料連動與舊物品轉換。操作先加入待辦，檢查後再排程執行。\n\n## 主要功能\n\n- **啟用／停用世界**：啟用時載入既有地圖，停用時關閉世界但保留地圖資料。\n- **批次更名**：一次排好多個世界的更名，一起執行；可連動相容版本 tokaPortal 的住家與 tokaLand 的領地。\n- **待辦清單**：操作加入自己的待辦，檢查後排程執行，可延遲 0–3600 秒。\n- **玩家安全**：停用或更名前，先把玩家移到安全世界。更名完成後嘗試送回原座標；停用成功後玩家留在安全世界。目標世界已存在時不會被覆蓋。\n- **舊物品轉換**：玩家上線時，把舊核心留下、現在已無法辨識的物品換成指定的新物品，並留下紀錄。\n\n## 指令\n\n輸入 `/world` 開啟管理視窗；主控台可使用下列指令。`/world help` 查看完整說明。\n\n| 指令 | 用法 | 說明 | 權限 |\n| --- | --- | --- | --- |\n| `list` | `/world list` | 列出世界與啟用狀態、線上人數 | `tokaWorlds.admin` |\n| `mount` | `/world mount <世界>` | 加入待辦：啟用 | `tokaWorlds.admin` |\n| `unmount` | `/world unmount <世界>` | 加入待辦：停用世界，保留地圖 | `tokaWorlds.admin` |\n| `rename` | `/world rename <A> <B> [--link｜--no-link]` | 加入待辦：更名；`--link` 連動 tokaPortal／tokaLand，`--no-link` 只改地圖資料夾 | `tokaWorlds.admin` |\n| `plan`、`check` | `/world plan`、`/world check` | 查看待辦／檢查全部待辦 | `tokaWorlds.admin` |\n| `confirm` | `/world confirm [秒數]` | 排程執行，延遲 0–3600 秒，預設 0 | `tokaWorlds.admin` |\n| `clear`、`cancel` | `/world clear`、`/world cancel` | 清空自己的待辦／工作開始前取消排程 | `tokaWorlds.admin` |\n| `resend` | `/world resend [半徑]` | 重送周圍連接方塊，只影響自己的畫面；半徑 1–48，預設 16 | `tokaWorlds.admin` |\n| `return` | `/world return` | 回到維護前的位置 | 所有人 |\n\n| 權限 | 說明 | 預設 |\n| --- | --- | --- |\n| `tokaWorlds.use` | 使用 `/world return` | 所有人 |\n| `tokaWorlds.admin` | 世界管理 | OP |\n\n建議流程：`rename A B` → `plan` → `check` → `confirm 30`。每位管理員有各自的待辦；伺服器預設世界不能線上停用或更名；執行中途失敗會停止，已完成的項目保留；重新啟動後待辦需重新檢查與確認。\n\n## 區塊重生\n\n限 LevelDB 世界。`/world` 視窗的「區塊重生」可以完成下列全部操作並查看進度。執行中，線上管理員的快捷欄上方每秒顯示進度；指令用 `/world regen` 查看。\n\n1. `/world maintain [世界]`：進入維護，期間新產生的區塊自動列入重生清單；再輸入一次退出。\n2. `/world mark [半徑] [--force]`（不需進入維護）：標記腳下周圍的區塊，`unmark` 取消、`marks` 查看。與領地重疊時需 `--force`，套用時整塊領地（含下級）刪除；自動列入的區塊有領地則略過。\n3. 玩家都離開該世界後，`/world regen <世界>` 預覽、`/world regen confirm [秒數]` 執行；`status`、`pause`、`resume`、`cancel` 控制進行中的工作。\n4. 刪除前會備份到 `plugins/tokaWorlds/regen/`，用 `/world restore` 列出備份、`/world restore <備份編號>` 還原；沒還原的區塊在退出維護後、有人經過時重新產生。\n\n一次最多 `regen.max-chunks` 個（預設 64）。備份超過 `regen.backup-days`（30 天）或總量超過 `regen.backup-max-mb`（1024）時自動從最舊的刪除，最新一份保留。\n\n### 網頁地圖\n\n`web.enabled` 開啟後可在網頁看各世界的俯視地圖。地圖逐步繪製已載入世界中已產生的區塊（預設世界先畫，出生點往外；地獄畫基岩頂以下），有玩家在線時放慢；之後每小時再補新的部分。\n\n瀏覽時點一下地圖，會列出該處的區域、設施、領地名稱、座標範圍與大小。地圖上可開關三個圖層：區域、設施、領地（tokaRegions、tokaLand 的範圍，約每 30 秒更新）。點選可看領地擁有者 (需新版 tokaLand)；名稱與擁有者和遊戲內一樣公開。\n\n自訂圖層：把 JSON 檔放進 `plugins/tokaWorlds/overlays/`，一個檔案一個圖層，約每 30 秒重讀，可在地圖上個別開關。看得到地圖的人都看得到。格式：`{\"world\":\"world\",\"name\":\"圖層名稱\",\"color\":\"#ff7a1a\",\"lines\":[[[x,z],[x,z]]],\"points\":[{\"x\":0,\"z\":0,\"name\":\"車站\"}]}`\n\n編輯模式 (輸入代碼後) 可按「定位點」在地圖上點選，自動編號；遊戲內 `/world point tp <編號>` 前往，站到正確位置後 `/world point set <編號>`。另有 `list`、`add [說明]`、`note`、`remove`。定位點只記座標，不公開顯示。\n\n`web.public` 開啟時任何人打開網址就能唯讀瀏覽（可看到所有建築）。框選需要代碼：管理員用 `/world web [世界] [半徑]` 產生 30 分鐘有效的代碼與連結，在網頁輸入代碼（或直接開連結）後可在該世界框選送出提案。`web.public-url` 留空時連結用伺服器 IP 加 `web.port`（預設 8805，防火牆要開放）。\n\n伺服器用 `/world proposals` 查看提案。`/world approve [編號]`（只有一個提案時可省略）同意後直接備份並刪除整批，不需進入維護；世界裡有玩家時，等全部離開才開始（`/world regen cancel` 取消，重啟後不會自動接續）。含領地的區塊略過，加 `--force` 才連領地刪除。`reject <編號>` 退回。對外開放建議設定 `web.keystore` 使用 HTTPS。像素字型為[縫合像素字型](https://github.com/TakWolf/fusion-pixel-font)（SIL OFL）。\n\n## 設定 config.yml\n\n變更後需重新啟動。\n\n| key | 預設 | 說明 |\n| --- | --- | --- |\n| `language` | `zh-TW` | 訊息與網頁地圖的語言：`zh-TW`、`en-US` |\n| `reserved-names` | help、list、set、del、edit | 不可作為世界名稱的字 |\n| `link-on-rename` | `true` | 更名時是否預設連動相容版本 tokaPortal 與 tokaLand 的資料 |\n| `storage.backend` | `sqlite` | 儲存格式：`sqlite`、`json`、`yaml`；切換前需停服並搬遷資料，不能只改設定 |\n| `evacuation-world` | 空白 | 停用或更名時，玩家被移往的世界；空白使用預設世界 |\n| `slow-operation-ms` | `200` | 世界操作耗時超過此毫秒數時，後台耗時紀錄改用警告色 |\n| `legacy-items` | 903、879 兩筆 | 舊物品編號轉換規則，`to` 為新物品（留空或 `remove` 代表移除），`per-item` 為每個舊物換幾個 |\n\n物品轉換紀錄寫在 `plugins/tokaWorlds/legacy-items.log`，可依此手動還原。\n\n## 生物群系自動修復\n\n轉換自舊版地圖的世界，生物群系常全是海洋。在 `biome-repair.worlds` 列出世界後，伺服器無人時依地表方塊逐區塊推測並寫回，原資料備份在 `plugins/tokaWorlds/biome-repair/<世界>/`。用 `/world biome status｜pause｜resume｜restore <世界>` 查看與控制。\n\n## 調色盤全面掃描\n\n在 `palette-repair.worlds` 列出世界後，逐區塊載入並把核心整理過調色盤的區塊存回。需要「讀取時整理調色盤」的核心，否則改寫數為 0。**不備份區塊內容**，要備份請先複製整個世界資料夾。用 `/world palette status｜pause｜resume` 查看與控制。\n\n## 疑難排解\n\n- **為什麼 `confirm` 說尚未檢查？** 請先執行 `/world check`，待辦有變動後需重新檢查。\n- **更名連動無法通過檢查？** 確認該次更名使用 `--link`，或 `link-on-rename` 為 `true`。住家連動只支援轉接程式認得的 tokaPortal 住家格式。遇到不支援的格式時，需更新轉接程式，或以 `--no-link` 只更名世界。\n- **更名後玩家沒有被送回原位？** 世界恢復且服務正常後，可輸入 `/world return`。停用世界成功時不會保留該世界的返回紀錄。\n\n## 依賴\n\n### 必要\n\n| 項目 | 用途 |\n| --- | --- |\n| Nukkit | 伺服器核心 |\n\n### 選用\n\n| 項目 | 用途 |\n| --- | --- |\n| tokaLand | 改名時連動領地、地圖圖層 |\n| tokaPortal | 改名時連動住家與傳送點 |\n| tokaRegions | 地圖的區域圖層 |\n| tokaTerrain | 地圖的道路與高度資料 |\n\njar 內已包含，不需另外安裝：tokaStorage（GPL-3.0）、tokaI18n（GPL-3.0）、Gson（Apache-2.0）、SnakeYAML（Apache-2.0）、SQLite JDBC（Apache-2.0）、SLF4J（MIT）。\n\nJava 版本見 `pom.xml`。建置：`build.ps1`。\n\n## 授權\n\n以 [GNU General Public License v3.0](https://github.com/zisunny104/tokaWorlds/blob/main/LICENSE) 授權。\n\nCopyright © zisunny104 與貢獻者。\n\n[授權沿革與致謝](https://github.com/zisunny104/tokaWorlds/blob/main/ACKNOWLEDGMENTS.md)\n",
+  "detection_confidence": "medium",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/18164643?v=4",
+  "id": "zisunny104/tokaWorlds",
+  "license": {
+    "id": "GPL-3.0",
+    "name": "GNU General Public License v3.0",
+    "url": "https://spdx.org/licenses/GPL-3.0.html"
+  },
+  "links": null,
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "tokaWorlds",
+  "primary_target": "nkx",
+  "server_version": "",
+  "source": "https://github.com/zisunny104/tokaWorlds",
+  "stars": 0,
+  "summary": "世界管理，提供世界啟用與停用、批次更名及區塊重新生成，支援透過網頁地圖框選區塊 - Nukkit plugin",
+  "targets": [
+    "nkx",
+    "nkmot"
+  ],
+  "updated_at": 1796658839,
+  "versions": [
+    {
+      "changelog": "SHA-256: `77d7f4360aef10b00cdb46156ebfc1ebb80d99ebdbba167fffc3058fae4e11bd`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaWorlds-1.7.2.jar",
+          "primary": true,
+          "sha256": "77d7f4360aef10b00cdb46156ebfc1ebb80d99ebdbba167fffc3058fae4e11bd",
+          "size": 12895437,
+          "url": "https://github.com/zisunny104/tokaWorlds/releases/download/v1.7.2/tokaWorlds-1.7.2.jar"
+        }
+      ],
+      "name": "tokaWorlds 1.7.2",
+      "prerelease": false,
+      "published_at": 1796098738,
+      "version": "v1.7.2"
+    },
+    {
+      "changelog": "SHA-256: `0f5fa39d2f8a253ab332906f76f73562cdf8ba7e29a3096ff1facbb098a085a8`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaWorlds-1.5.2.jar",
+          "primary": true,
+          "sha256": "0f5fa39d2f8a253ab332906f76f73562cdf8ba7e29a3096ff1facbb098a085a8",
+          "size": 12876775,
+          "url": "https://github.com/zisunny104/tokaWorlds/releases/download/v1.5.2/tokaWorlds-1.5.2.jar"
+        }
+      ],
+      "name": "tokaWorlds 1.5.2",
+      "prerelease": false,
+      "published_at": 1795990259,
+      "version": "v1.5.2"
+    },
+    {
+      "changelog": "SHA-256: `5c08a3bfb280bdc763c57d0b074c941c6052f74baade843388cc9dec54637946`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaWorlds-1.5.1.jar",
+          "primary": true,
+          "sha256": "5c08a3bfb280bdc763c57d0b074c941c6052f74baade843388cc9dec54637946",
+          "size": 12876620,
+          "url": "https://github.com/zisunny104/tokaWorlds/releases/download/v1.5.1/tokaWorlds-1.5.1.jar"
+        }
+      ],
+      "name": "tokaWorlds 1.5.1",
+      "prerelease": false,
+      "published_at": 1795988296,
+      "version": "v1.5.1"
+    },
+    {
+      "changelog": "SHA-256: `68ffd0ea095fee3bd42e8b903d7d85759037bcb9a860e102e839b41ad53a6ff2`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaWorlds-1.4.0.jar",
+          "primary": true,
+          "sha256": "68ffd0ea095fee3bd42e8b903d7d85759037bcb9a860e102e839b41ad53a6ff2",
+          "size": 12866068,
+          "url": "https://github.com/zisunny104/tokaWorlds/releases/download/v1.4.0/tokaWorlds-1.4.0.jar"
+        }
+      ],
+      "name": "tokaWorlds 1.4.0",
+      "prerelease": false,
+      "published_at": 1795977698,
+      "version": "v1.4.0"
+    }
+  ]
+}

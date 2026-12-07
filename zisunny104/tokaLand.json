@@ -1,0 +1,150 @@
+{
+  "api_version": "1.0.4",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/18164643?v=4",
+      "name": "zisunny104",
+      "url": "https://github.com/zisunny104"
+    }
+  ],
+  "categories": [],
+  "created_at": 1792609817,
+  "dependencies": [
+    {
+      "dependency_type": "optional",
+      "plugin_id": "BoundingBoxAPI",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "tokaDisplay",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "tokaProfiles",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "tokaWorlds",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "tokaEconomy",
+      "version_range": ""
+    }
+  ],
+  "description": "# tokaLand\n\n領地與設施插件：玩家圈地、分享、出租與拍賣，管理員建立道路、鐵路等公共設施範圍。\n\n## 主要功能\n\n- **領地**：用選區工具（預設木鋤）選兩點後 `/land set <名稱>` 購買；成員與訪客分享、轉讓、傳送點。\n- **下級領地與租賃**：在自己的領地內切出一塊出租，細節見 [docs/LEASING.md](https://github.com/zisunny104/tokaLand/blob/main/docs/LEASING.md)；成員見 [docs/MEMBERS.md](https://github.com/zisunny104/tokaLand/blob/main/docs/MEMBERS.md)。\n- **拍賣**：空置的下級領地可拍賣，得標價是第一期租金。\n- **設施**：`/fac` 建立公共範圍，模式有 `open`、`protect`、`private`、`use`。`use` 模式下大家可使用與耕種，但不能改建築，各項開關在 `/fac menu` 設定。\n\n## 常用指令\n\n| 指令 | 說明 | 權限 |\n| --- | --- | --- |\n| `/land menu` | 開啟領地視窗 | `tokaland.use` |\n| `/land info`、`/land show`、`/land list` | 查看領地與範圍 | `tokaland.use` |\n| `/land sub`、`/land lease`、`/land auction` | 下級領地、租賃、拍賣 | `tokaland.use` |\n| `/fac set <類型> [名稱]`、`/fac menu` | 在遊戲內建立與設定設施 | `tokaland.admin` |\n| `/fac add`、`list`、`info`、`resize`、`rename`、`mode`、`del <名稱> confirm` | 管理設施，主控台可用 | `tokaland.admin` |\n\n完整指令用 `/land help`、`/fac help` 查看。\n\n## 領地飛行\n\n| 指令 | 用途 | 權限 |\n| --- | --- | --- |\n| `/land fly [on\\|off]` | 開關腳下領地的飛行；領地視窗也可切換 | `tokaland.fly.claim`（預設 OP） |\n\n在開啟飛行的領地內，有 `tokaland.fly`（預設無人）的玩家可以飛行。管理員（`tokaland.admin`）可切換任何領地。\n\n同時安裝 tokaProtect 時由 tokaProtect 判斷，可再加上世界與區域設定；它停用時由 tokaLand 接手。\n\n## 設定 config.yml\n\n- `ownership.active`：`false` 為待命，只能檢視；確認沒有其他領地管理者後才改為 `true`。\n- `protection.*`：液體、生長、生物、雷擊與爆炸的防護。\n- `facility.types`：設施類型與上下延伸格數。\n- `lease.*`：租期、寬限天數與拍賣。\n\n## 依賴\n\n### 必要\n\n| 項目 | 用途 |\n| --- | --- |\n| Nukkit | 伺服器核心 |\n\n### 選用\n\n| 項目 | 用途 |\n| --- | --- |\n| tokaDisplay | 頂端顯示所在領地 |\n| tokaEconomy | 購地、出租、拍賣的付款 |\n| tokaPortal | 從領地視窗傳送 |\n| tokaProfiles | 舊名稱領地對應玩家 |\n| tokaProtect | 飛行與 PvP 規則交由它判斷，可加上世界與區域設定 |\n| BoundingBoxAPI | 顯示選取與領地外框 |\n\njar 內已包含，不需另外安裝：tokaStorage（GPL-3.0）、tokaI18n（GPL-3.0）、Gson（Apache-2.0）、SnakeYAML（Apache-2.0）、SQLite JDBC（Apache-2.0）、SLF4J（MIT）。\n\nJava 版本見 `pom.xml`。建置：`build.ps1`。\n\n## 授權\n\n以 [GNU General Public License v3.0](https://github.com/zisunny104/tokaLand/blob/main/LICENSE) 授權。\n\nCopyright © zisunny104 與貢獻者。\n",
+  "detection_confidence": "medium",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/18164643?v=4",
+  "id": "zisunny104/tokaLand",
+  "license": {
+    "id": "GPL-3.0",
+    "name": "GNU General Public License v3.0",
+    "url": "https://spdx.org/licenses/GPL-3.0.html"
+  },
+  "links": null,
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "tokaLand",
+  "primary_target": "nkx",
+  "server_version": "",
+  "source": "https://github.com/zisunny104/tokaLand",
+  "stars": 0,
+  "summary": "領地購買與管理，提供成員管理、出租及拍賣，支援領地內分割出租 - Nukkit plugin",
+  "targets": [
+    "nkx",
+    "nkmot"
+  ],
+  "updated_at": 1796660677,
+  "versions": [
+    {
+      "changelog": "tokaLand 0.3.36。jar 的 sha256：136af4e20f8cd2c2cc0b9e5c8ef90d3c67ae430762ee59e7b60c357647f5d3da",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaLand-0.3.36.jar",
+          "primary": true,
+          "sha256": "136af4e20f8cd2c2cc0b9e5c8ef90d3c67ae430762ee59e7b60c357647f5d3da",
+          "size": 13080169,
+          "url": "https://github.com/zisunny104/tokaLand/releases/download/v0.3.36/tokaLand-0.3.36.jar"
+        }
+      ],
+      "name": "tokaLand 0.3.36",
+      "prerelease": false,
+      "published_at": 1796197677,
+      "version": "v0.3.36"
+    },
+    {
+      "changelog": "領地查詢改用排序好的欄位陣列，監聽器不再經 JSON；新增 claimedAt、claimRowsAt 供其他插件直接查詢。\n\nsha256: `31776ca822c30c3a33dd8de83fd3ebdddcce7f45a6d901d45e4df1a5a8fa41a8`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaLand-0.3.35.jar",
+          "primary": true,
+          "sha256": "31776ca822c30c3a33dd8de83fd3ebdddcce7f45a6d901d45e4df1a5a8fa41a8",
+          "size": 13076762,
+          "url": "https://github.com/zisunny104/tokaLand/releases/download/v0.3.35/tokaLand-0.3.35.jar"
+        }
+      ],
+      "name": "tokaLand 0.3.35",
+      "prerelease": false,
+      "published_at": 1796193768,
+      "version": "v0.3.35"
+    },
+    {
+      "changelog": "SHA-256: `1248593dec5f4c2603d0c0a6f2909dfbe0e39457e242c2fecc9c9f61f636cc62`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaLand-0.3.32.jar",
+          "primary": true,
+          "sha256": "1248593dec5f4c2603d0c0a6f2909dfbe0e39457e242c2fecc9c9f61f636cc62",
+          "size": 13062565,
+          "url": "https://github.com/zisunny104/tokaLand/releases/download/v0.3.32/tokaLand-0.3.32.jar"
+        }
+      ],
+      "name": "tokaLand 0.3.32",
+      "prerelease": false,
+      "published_at": 1796098680,
+      "version": "v0.3.32"
+    },
+    {
+      "changelog": "SHA-256: `e9be32d19fbafadba24ef35386ee6b5fac769a2dacfbdd2ddfaf03009bd188bf`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaLand-0.3.28.jar",
+          "primary": true,
+          "sha256": "e9be32d19fbafadba24ef35386ee6b5fac769a2dacfbdd2ddfaf03009bd188bf",
+          "size": 13053064,
+          "url": "https://github.com/zisunny104/tokaLand/releases/download/v0.3.28/tokaLand-0.3.28.jar"
+        }
+      ],
+      "name": "tokaLand 0.3.28",
+      "prerelease": false,
+      "published_at": 1795988287,
+      "version": "v0.3.28"
+    },
+    {
+      "changelog": "SHA-256: `838b62d32132f10e6e47343369a0d4c1c9f158ea3ff0dd42eea595f08bcb8134`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaLand-0.3.27.jar",
+          "primary": true,
+          "sha256": "838b62d32132f10e6e47343369a0d4c1c9f158ea3ff0dd42eea595f08bcb8134",
+          "size": 13053004,
+          "url": "https://github.com/zisunny104/tokaLand/releases/download/v0.3.27/tokaLand-0.3.27.jar"
+        }
+      ],
+      "name": "tokaLand 0.3.27",
+      "prerelease": false,
+      "published_at": 1795977692,
+      "version": "v0.3.27"
+    }
+  ]
+}

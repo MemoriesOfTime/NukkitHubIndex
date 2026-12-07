@@ -1,0 +1,118 @@
+{
+  "api_version": "1.0.4",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/18164643?v=4",
+      "name": "zisunny104",
+      "url": "https://github.com/zisunny104"
+    }
+  ],
+  "categories": [],
+  "created_at": 1792677724,
+  "dependencies": [
+    {
+      "dependency_type": "optional",
+      "plugin_id": "tokaRegions",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "tokaLand",
+      "version_range": ""
+    }
+  ],
+  "description": "# tokaProtect\n\nNukkit 的保護與紀錄插件：用旗標設定各世界、區域、領地的規則，記錄方塊與指令，發生破壞時可查詢與還原。\n\n[English](#english)\n\n## 安裝\n\n1. 把插件 jar 放進伺服器的 `plugins` 資料夾，重新啟動伺服器。\n2. 需要區域層或領地層時，另外安裝 tokaRegions、tokaLand。\n3. 依需要修改 `plugins/tokaProtect/config.yml`，再執行 `/protect reload`。\n\n## 開始使用\n\n指令是 `/protect`，縮寫 `/ptc`。管理員直接輸入會開啟保護視窗；其他玩家看到說明。完整用法輸入 `/protect help`。\n\n### 玩家\n\n| 指令 | 用途 |\n| --- | --- |\n| `/protect info` | 查看腳下的規則，以及由哪一層決定 |\n| `/protect flags` | 列出所有旗標與預設值 |\n| `/protect fly [on\\|off]` | 在自己的領地開關飛行（需 `tokaland.fly.claim`；管理員可用於任何領地） |\n\n### 管理員\n\n| 指令 | 用途 |\n| --- | --- |\n| `/protect menu` | 開啟保護視窗：旗標、紀錄、還原、說明 |\n| `/protect set <world\\|region\\|claim> <目標> <旗標> <allow\\|deny\\|inherit> [enforce]` | 設定旗標 |\n| `/protect show <world\\|region\\|claim> <目標>` | 查看某一層的設定 |\n| `/protect status`、`/protect reload` | 查看運作狀態、重新讀取設定與語言 |\n| `/protect reset <功能>` | 重新啟用因連續出錯而停用的功能 |\n| `/protect log check` | 查詢模式：點方塊看它的歷史 |\n| `/protect log here [半徑] [時間]` | 附近的方塊變更 |\n| `/protect log player <玩家> [時間]` | 某位玩家的方塊變更 |\n| `/protect log commands [玩家\\|*] [時間]` | 指令與告示牌文字 |\n| `/protect log stats` | 紀錄筆數與檔案大小 |\n| `/protect rollback here [半徑] [時間]` | 預覽還原附近的變更 |\n| `/protect rollback player <玩家> [時間]` | 預覽還原某人的變更 |\n| `/protect rollback items <here [半徑]\\|player <玩家>> [時間]` | 只還原容器物品 |\n| `/protect rollback <confirm\\|cancel>` | 執行或取消預覽 |\n| `/protect isolate <玩家> [off]`、`/protect isolate list` | 隔離玩家：其操作不生效，僅本人畫面顯示成功 |\n\n時間寫法如 `30m`、`2h`、`7d`。\n\n## 常見操作\n\n**設定規則**：世界、區域、領地各可設 `allow`、`deny`、`inherit`，範圍越小越優先。加上 `enforce` 後，下層不能覆蓋。\n\n**開放飛行**：給玩家 `tokaland.fly` 權限（誰能飛），並在該處允許 `fly` 旗標（哪裡能飛）。世界與區域的旗標存在 tokaProtect；領地的開關存在 tokaLand，與 `/land fly` 是同一個。領地開關預設只有管理員能設定；要讓特定身分的領地擁有者自行開關，另外授予 `tokaland.fly.claim`。領地開關只在 `full` 模式生效。\n\n**處理破壞**：用 `/protect log check` 找出是誰，再用 `/protect rollback player` 預覽，確認後執行。預覽之後又被改過的位置會略過。\n\n## 權限\n\n| 權限 | 內容 | 預設 |\n| --- | --- | --- |\n| `tokaprotect.use` | 查看規則 | 所有人 |\n| `tokaprotect.admin` | 管理旗標、紀錄、還原、隔離 | OP |\n| `tokaland.fly` | 在允許處飛行 | 無 |\n| `tokaland.fly.claim` | 開關自己領地的飛行 | OP |\n| `tokaprotect.fly.bypass` | 不受飛行檢查 | OP |\n\nOP 與 `toka.identity.admin` 也視為管理員。\n\n## 紀錄範圍\n\n- **會記錄**：放置、破壞、水桶、點火、爆炸，以及玩家引發的掉落、脫落、液體沖毀、火燒、活塞、展示框取物、畫、盔甲座、船與礦車；容器物品的存取。\n- **省略**：刷石機這類液體反覆生成的方塊，同一格只記第一次生成；紅石元件與熔爐的亮滅切換。\n- **不記錄**：生物死亡。\n- **無法還原**：界伏盒、講台、唱片機的內容；遠處紅石開關觸發的活塞；畫、盔甲座、展示框先前掉出的物品不會收回。\n\n## 設定\n\n`config.yml` 內每一項都有註解，主要分為：運作模式 `mode`、各功能開關 `features`、玩家規則 `player`、紀錄保留 `log`／`items`／`audit`、還原上限 `rollback`、隔離 `isolation`。\n\n## 依賴\n\n### 必要\n\n| 項目 | 用途 |\n| --- | --- |\n| Nukkit | 伺服器核心 |\n\n### 選用\n\n| 項目 | 用途 |\n| --- | --- |\n| tokaDiscordLink | 訊息送到 Discord |\n| tokaLand | 領地層旗標、領地飛行 |\n| tokaRegions | 區域層旗標 |\n\njar 內已包含，不需另外安裝：tokaStorage、tokaI18n（GPL-3.0）、Gson、SnakeYAML、SQLite JDBC（Apache-2.0）、SLF4J（MIT）。\n\n## 建置\n\n需要 Maven 與 `pom.xml` 指定的 Java 版本。先把 Nukkit、tokaStorage、tokaI18n 安裝到本機 Maven 儲存庫，再執行 `build.ps1`。\n\n## 授權\n\n以 [GNU General Public License v3.0](https://github.com/zisunny104/tokaProtect/blob/main/LICENSE) 授權。\n\n---\n\n# English\n\nProtection and logging for Nukkit: flags per world, region and claim, block and command logs, lookup and rollback.\n\nSet `language: en-US` in `config.yml` for English in-game text.\n\nCommand `/protect` (alias `/ptc`); `/protect help` lists everything.\n\n| Command | Purpose |\n|---|---|\n| `/protect info`, `flags`, `fly [on\\|off]` | Rules here, flag list, flight in your own claim (needs `tokaland.fly.claim`; administrators in any claim) |\n| `/protect menu` | Management window |\n| `/protect set <world\\|region\\|claim> <target> <flag> <allow\\|deny\\|inherit> [enforce]` | Set a flag; smaller scopes win unless a wider one is enforced |\n| `/protect log check\\|here\\|player\\|commands\\|stats` | Lookup |\n| `/protect rollback here\\|player\\|items`, then `confirm` or `cancel` | Preview, then roll back |\n| `/protect isolate <player> [off]` | Their actions have no effect, shown as success to them only |\n\n| Permission | Default |\n|---|---|\n| `tokaprotect.use` | Everyone |\n| `tokaprotect.admin` | OP |\n| `tokaland.fly` | None |\n| `tokaland.fly.claim` | OP |\n| `tokaprotect.fly.bypass` | OP |\n\nRepeated cobblestone-generator blocks and redstone or furnace on/off switching are not logged.\n\n## Dependencies\n\n**Required**\n\n| Item | Used for |\n|---|---|\n| Nukkit | Server core |\n\n**Optional**\n\n| Item | Used for |\n|---|---|\n| tokaDiscordLink | Messages to Discord |\n| tokaLand | Claim flags and claim flight (the claim switch is stored there) |\n| tokaRegions | Region flags |\n\nBundled libraries are listed in the Chinese section above. Java version: see `pom.xml`. Build: `build.ps1`.\n\n## License\n\n[GNU General Public License v3.0](https://github.com/zisunny104/tokaProtect/blob/main/LICENSE). Copyright © zisunny104 and contributors.\n",
+  "detection_confidence": "medium",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/18164643?v=4",
+  "id": "zisunny104/tokaProtect",
+  "license": {
+    "id": "GPL-3.0",
+    "name": "GNU General Public License v3.0",
+    "url": "https://spdx.org/licenses/GPL-3.0.html"
+  },
+  "links": null,
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "tokaProtect",
+  "primary_target": "nkx",
+  "server_version": "",
+  "source": "https://github.com/zisunny104/tokaProtect",
+  "stars": 0,
+  "summary": "世界保護與方塊操作紀錄，提供保護規則、方塊還原及還原前預覽 - Nukkit plugin",
+  "targets": [
+    "nkx",
+    "nkmot"
+  ],
+  "updated_at": 1796660681,
+  "versions": [
+    {
+      "changelog": "tokaProtect 0.3.2。jar 的 sha256：2d6cf247707789f6f1182f1e2ccba4ef2d545655432183473988e2a847437a90",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaProtect-0.3.2.jar",
+          "primary": true,
+          "sha256": "2d6cf247707789f6f1182f1e2ccba4ef2d545655432183473988e2a847437a90",
+          "size": 12930076,
+          "url": "https://github.com/zisunny104/tokaProtect/releases/download/v0.3.2/tokaProtect-0.3.2.jar"
+        }
+      ],
+      "name": "tokaProtect 0.3.2",
+      "prerelease": false,
+      "published_at": 1796197688,
+      "version": "v0.3.2"
+    },
+    {
+      "changelog": "查詢領地時優先使用 tokaLand 的 claimRowsAt，省去 JSON 來回；舊版 tokaLand 自動退回原路徑。\n\nsha256: `51a2ecb761ef80973ca74c93aca6ffde488f672a6af4152d6761af8888e6593a`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaProtect-0.3.1.jar",
+          "primary": true,
+          "sha256": "51a2ecb761ef80973ca74c93aca6ffde488f672a6af4152d6761af8888e6593a",
+          "size": 12926867,
+          "url": "https://github.com/zisunny104/tokaProtect/releases/download/v0.3.1/tokaProtect-0.3.1.jar"
+        }
+      ],
+      "name": "tokaProtect 0.3.1",
+      "prerelease": false,
+      "published_at": 1796193777,
+      "version": "v0.3.1"
+    },
+    {
+      "changelog": "SHA-256: `43879a8d8ad77692ff599816ec5252128db237c17967a0a94f0a165e6b584470`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaProtect-0.2.17.jar",
+          "primary": true,
+          "sha256": "43879a8d8ad77692ff599816ec5252128db237c17967a0a94f0a165e6b584470",
+          "size": 12892367,
+          "url": "https://github.com/zisunny104/tokaProtect/releases/download/v0.2.17/tokaProtect-0.2.17.jar"
+        }
+      ],
+      "name": "tokaProtect 0.2.17",
+      "prerelease": false,
+      "published_at": 1796098702,
+      "version": "v0.2.17"
+    },
+    {
+      "changelog": "SHA-256: `4e20a4d62c44fcee288ecf59349c8568249dcc22022319b91eb8378857033a3e`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaProtect-0.2.16.jar",
+          "primary": true,
+          "sha256": "4e20a4d62c44fcee288ecf59349c8568249dcc22022319b91eb8378857033a3e",
+          "size": 12890798,
+          "url": "https://github.com/zisunny104/tokaProtect/releases/download/v0.2.16/tokaProtect-0.2.16.jar"
+        }
+      ],
+      "name": "tokaProtect 0.2.16",
+      "prerelease": false,
+      "published_at": 1795977719,
+      "version": "v0.2.16"
+    }
+  ]
+}

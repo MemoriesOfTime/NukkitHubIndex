@@ -1,0 +1,73 @@
+{
+  "api_version": "1.0.4",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/18164643?v=4",
+      "name": "zisunny104",
+      "url": "https://github.com/zisunny104"
+    }
+  ],
+  "categories": [],
+  "created_at": 1792134548,
+  "dependencies": [],
+  "description": "# tokaDisplay\n\n畫面顯示服務：管理血條 BossBar、固定與單次訊息、側邊記分板、MOTD 輪播與廣播公告。\n\n[English](#english)\n\n## 主要功能\n\n- **血條**：顯示在畫面頂部，支援七種顏色與自訂顏色別名。\n- **訊息區**：血條下方的文字。第一行是基本資訊狀態列，其下是固定訊息與單次訊息，多個插件的內容會依優先序疊在一起，不會互相覆蓋。\n- **側邊記分板**：依版面設定組合各插件的區段；插件直接送出的記分板優先顯示，多份直接送出的內容再依優先序選取。\n- **MOTD 與廣播**：伺服器名稱輪播與定時廣播，由管理員用指令增修，不必改檔。\n\n畫面配置（由上到下）：\n\n```\n        [線上]12  21:30  玩家名稱     第一行：基本資訊（置中，只有擁有者能改）\n  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓     血條（顏色、填充度可變）\n  = 傳送冷卻 12 秒                      固定訊息（= 開頭，直到被移除）\n  - 歡迎回來                            單次訊息（- 開頭，時間到消失）\n```\n\n## 管理指令\n\n| 指令 | 用法 | 說明 | 權限 |\n| --- | --- | --- | --- |\n| `/display` | `/display` | 顯示服務狀態與用法；`/display help` 查看說明 | `tokaDisplay.admin` |\n| `/display list` | `/display list [玩家]` | 列出固定與單次訊息，不指定玩家則列出全部 | `tokaDisplay.admin` |\n| `/display unpin` | `/display unpin <玩家或*> <訊息id或編號>` | 移除指定訊息，`*` 代表所有玩家 | `tokaDisplay.admin` |\n| `/display clear` | `/display clear <玩家或*>` | 清除固定與單次訊息（基本資訊不受影響） | `tokaDisplay.admin` |\n| `/display testbar` | `/display testbar [顏色] [填充度]` | 在自己的血條顯示 10 秒測試，填充度 0–100 | `tokaDisplay.admin` |\n| `/display motd` | `list`、`add <文字>`、`set <ID> <文字>`、`remove <ID>` | 管理 MOTD | `tokaDisplay.motd.manage` |\n| `/display broadcast` | 用法同 `motd` | 管理廣播 | `tokaDisplay.broadcast.manage` |\n\n以上管理權限預設都是 OP。MOTD 與廣播分別檢查各自的管理權限，其他管理操作檢查 `tokaDisplay.admin`。玩家沒有需要輸入的指令。\n\n## 設定 config.yml\n\n變更後需重新啟動。\n\n| key | 預設 | 說明 |\n| --- | --- | --- |\n| `language` | `zh-TW` | 訊息語言 |\n| `update-ticks` | `5` | 畫面更新間隔 tick |\n| `max-sources` | `32` | 每位玩家、每種顯示管道的來源上限 |\n| `storage.backend` | `sqlite` | 公告儲存格式：`sqlite`、`json`、`yaml`；切換前需搬遷資料 |\n| `announcements.enabled` | `true` | 是否發布 MOTD 與廣播 |\n| `announcements.motd-seconds` | `10` | MOTD 輪播間隔（秒） |\n| `announcements.broadcast-seconds` | `25` | 廣播間隔（秒） |\n| `bossbar.enabled`、`sidebar.enabled` | `true` | 關閉後對應畫面不會出現 |\n| `sidebar.title` | 空白標題 | 側欄標題，可用色碼 |\n| `sidebar.refresh-ticks` | `20` | 組合並更新側欄的間隔 tick，內容沒變不會重送 |\n| `sidebar.layout` | 下列版面範例 | 側欄由上而下的內容，項目是區段 id 或 `-`（空白行） |\n\n### 側欄版面\n\n側欄由 tokaDisplay 組合，各插件註冊一行文字作為區段。`sidebar.layout` 預設：\n\n```yaml\nsidebar:\n  layout: [region, position, bearing, \"-\", money, coin, \"-\", item, \"-\", score, tps, ping, area]\n```\n\n內建區段有 座標 `position`、方位 `bearing`、手持物品 `item`、`tps`、`ping`；`region`、`money`、`coin`、`score`、`area` 由其他插件註冊。沒有註冊或當下沒內容的區段會略過，連續或頭尾的空白行自動收斂，最多 15 行，超過的略過。插件用 `sidebar` 直接送出記分板時，優先於這個版面。\n\n### 血條與訊息設定\n\n| key | 預設 | 說明 |\n| --- | --- | --- |\n| `default-color` | `white` | 沒指定顏色時的血條顏色 |\n| `colors` | cooldown: red、ready: green、notice: yellow | 顏色別名 |\n| `messages.flash-seconds` | `15` | 單次訊息預設停留秒數 |\n| `messages.max-flash-lines`、`messages.max-pinned` | `4`、`8` | 單次訊息同時行數／每人固定訊息上限 |\n| `messages.pinned-max-seconds` | `0` | 固定訊息最長停留秒數，`0` 不限；需要自動清除時可設如 `21600` |\n| `messages.flash-prefix`、`messages.pinned-prefix` | `§f- `、`§f= ` | 單次／固定訊息的開頭，可用色碼 |\n| `messages.trim-blank-lines` | `true` | 清掉空白行，血條下方不留空位 |\n| `messages.bar-gap-lines` | `1` | 第一行下方有內容時，為血條預留的行數 |\n| `messages.status-min-width` | `60` | 第一行置中用的最小寬度 |\n\n## 串接\n\n請將 tokaDisplay 列為選用依賴 softdepend，以 `Main.ready()` 確認服務已啟用，再於主執行緒呼叫 `dev.toka.display.Main` 的靜態方法。\n\n| 方法 | 參數 | 用途 |\n| --- | --- | --- |\n| `baseBar` | 玩家、文字、填充度、顏色、存活 tick | 設定第一行基本資訊（僅該資訊的擁有者使用） |\n| `flash` | 玩家、文字、秒數、填充度、顏色 | 送出單次訊息，時間到自動消失 |\n| `pin` | 玩家、id、文字、秒數、優先序、填充度、顏色 | 固定訊息；同 id 再送會更新，秒數 0 代表直到移除 |\n| `unpin` | 玩家、id | 移除自己送出的固定訊息 |\n| `bossBar` | 玩家、來源、文字、進度、優先序、存活 tick | 舊版血條介面，相容用 |\n| `sidebar` | 玩家、來源、標題、行、分數、優先序、存活 tick | 顯示側邊記分板（最多 15 行，行文字不可重複） |\n| `registerSection` | id、函式（玩家 → 一行文字，null 或空字串代表不顯示）；可在前面加 owner 名稱 | 註冊側欄區段，位置由 `sidebar.layout` 決定；函式丟例外時該區段本輪略過 |\n| `unregisterSection`、`unregisterSections` | id／owner 名稱 | 移除區段；插件停用時用 owner 名稱一次移除自己註冊的區段 |\n| `remove`、`removeSource` | 玩家與來源／來源 | 移除自己建立的血條訊息與記分板 |\n| `listMessages`、`removeMessage`、`clearMessages` | 玩家（與 id 或編號） | 查看、移除、清除訊息（管理指令即用這些） |\n\n顏色可填七種顏色名稱或 `colors` 別名，留空使用預設色。\n\n## 疑難排解\n\n- **畫面沒有血條或記分板？** 確認 `bossbar.enabled`、`sidebar.enabled` 為 `true`。\n- **MOTD 與廣播沒有出現？** 確認 `announcements.enabled` 為 `true`，並用 `/display broadcast list` 確認已有內容。\n- **某則固定訊息一直留著？** 用 `/display list` 找到後以 `/display unpin` 移除。\n\n## 依賴\n\n### 必要\n\n| 項目 | 用途 |\n| --- | --- |\n| Nukkit | 伺服器核心 |\n\n### 選用\n\n| 項目 | 用途 |\n| --- | --- |\n| tokaAnchor | 判斷玩家是否閒置 |\n\njar 內已包含，不需另外安裝：tokaStorage（GPL-3.0）、tokaI18n（GPL-3.0）、Gson（Apache-2.0）、SnakeYAML（Apache-2.0）、SQLite JDBC（Apache-2.0）、SLF4J（MIT）。\n\nJava 版本見 `pom.xml`。建置：`build.ps1`。\n\n## 授權\n\n以 [GNU General Public License v3.0](https://github.com/zisunny104/tokaDisplay/blob/main/LICENSE) 授權。\n\nCopyright © zisunny104 與貢獻者。\n\n---\n\n# English\n\nShared screen display service for Nukkit: boss bar, pinned and temporary messages, sidebar scoreboard, MOTD rotation and broadcasts. Messages from several plugins stack by priority.\n\nSet `language: en-US` in `config.yml` for English in-game text.\n\n| Command | Purpose | Permission |\n|---|---|---|\n| `/display list [player]` | List messages | `tokaDisplay.admin` |\n| `/display unpin <player\\|*> <id>`, `clear <player\\|*>` | Remove messages | `tokaDisplay.admin` |\n| `/display testbar [color] [fill]` | Test the boss bar | `tokaDisplay.admin` |\n| `/display motd list\\|add\\|set\\|remove` | Manage MOTD | `tokaDisplay.motd.manage` |\n| `/display broadcast list\\|add\\|set\\|remove` | Manage broadcasts | `tokaDisplay.broadcast.manage` |\n\nPlugins call the static methods of `dev.toka.display.Main` on the main thread after `Main.ready()`: `flash`, `pin`, `unpin`, `sidebar`, `registerSection`. See the Chinese section for parameters and configuration keys.\n\n## Dependencies\n\n**Required**\n\n| Item | Used for |\n|---|---|\n| Nukkit | Server core |\n\n**Optional**\n\n| Item | Used for |\n|---|---|\n| tokaAnchor | Idle detection |\n\nBundled libraries are listed in the Chinese section above. Java version: see `pom.xml`. Build: `build.ps1`.\n\n## License\n\n[GNU General Public License v3.0](https://github.com/zisunny104/tokaDisplay/blob/main/LICENSE). Copyright © zisunny104 and contributors.\n\n[授權沿革與致謝](https://github.com/zisunny104/tokaDisplay/blob/main/ACKNOWLEDGMENTS.md)\n",
+  "detection_confidence": "medium",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/18164643?v=4",
+  "id": "zisunny104/tokaDisplay",
+  "license": {
+    "id": "GPL-3.0",
+    "name": "GNU General Public License v3.0",
+    "url": "https://spdx.org/licenses/GPL-3.0.html"
+  },
+  "links": null,
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "tokaDisplay",
+  "primary_target": "nkx",
+  "server_version": "",
+  "source": "https://github.com/zisunny104/tokaDisplay",
+  "stars": 0,
+  "summary": "共用血條（BossBar）與側邊記分板顯示服務，並提供 MOTD 與廣播公告",
+  "targets": [
+    "nkx",
+    "nkmot"
+  ],
+  "updated_at": 1796658794,
+  "versions": [
+    {
+      "changelog": "SHA-256: `ee32edb4e9b09ec493bd8a7928bc9800f28a87285371731e868cd498b2a99d4e`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaDisplay-0.5.22.jar",
+          "primary": true,
+          "sha256": "ee32edb4e9b09ec493bd8a7928bc9800f28a87285371731e868cd498b2a99d4e",
+          "size": 12762551,
+          "url": "https://github.com/zisunny104/tokaDisplay/releases/download/v0.5.22/tokaDisplay-0.5.22.jar"
+        }
+      ],
+      "name": "tokaDisplay 0.5.22",
+      "prerelease": false,
+      "published_at": 1796098666,
+      "version": "v0.5.22"
+    },
+    {
+      "changelog": "SHA-256: `b78f0a72737a79f1cdc92fa64cdf02fee9e3dfbb9c05fdcd8b6020c55d98383b`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaDisplay-0.5.21.jar",
+          "primary": true,
+          "sha256": "b78f0a72737a79f1cdc92fa64cdf02fee9e3dfbb9c05fdcd8b6020c55d98383b",
+          "size": 12761778,
+          "url": "https://github.com/zisunny104/tokaDisplay/releases/download/v0.5.21/tokaDisplay-0.5.21.jar"
+        }
+      ],
+      "name": "tokaDisplay 0.5.21",
+      "prerelease": false,
+      "published_at": 1795977741,
+      "version": "v0.5.21"
+    }
+  ]
+}

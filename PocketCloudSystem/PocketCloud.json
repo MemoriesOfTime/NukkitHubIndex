@@ -67,7 +67,7 @@
   "primary_target": "pnx",
   "server_version": "",
   "source": "https://github.com/PocketCloudSystem/PocketCloud",
-  "stars": 13,
+  "stars": 14,
   "summary": "PocketCloud CloudBridge for PNX",
   "targets": [
     "pnx"
