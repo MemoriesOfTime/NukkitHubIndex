@@ -28,7 +28,7 @@
   "primary_target": "nkx",
   "server_version": "",
   "source": "https://github.com/Creeperface01/MultiWorld",
-  "stars": 1,
+  "stars": 2,
   "summary": "MultiWorld plugin for nukkit",
   "targets": [
     "nkx"
