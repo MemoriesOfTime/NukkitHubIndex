@@ -1,0 +1,55 @@
+{
+  "api_version": "3.0.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/239018447?v=4",
+      "name": "mdafftfa",
+      "url": "https://github.com/mdafftfa"
+    }
+  ],
+  "categories": [],
+  "created_at": 1796884674,
+  "dependencies": [],
+  "description": "# BlockReplacer\n\nA lightweight **PowerNukkitX 3.x** plugin for Minecraft: Bedrock Edition that scans registered chunks from a LevelDB world and replaces blocks gradually per tick to avoid `OutOfMemoryError` on large worlds.\n\n## Features\n\n- **LevelDB Chunk Discovery:** Scans LevelDB keys (`0x2F`, `0x2C`, `0x76`) and active memory chunks to collect unique `(chunkX, chunkZ)` coordinates without loading all chunks at once.\n- **Gradual Per-Tick Execution:** Processes a small batch of chunks per server tick (`chunksPerTick = 5`) to keep server ticks stable.\n- **Periodic Saving & Chunk Unloading:** Saves level data periodically (`saveIntervalChunks = 100`) and unloads unused unmodified chunks to keep JVM heap usage predictable on large worlds (100k+ chunks).\n- **Dynamic Database Handle Lookup:** Uses reflection with safe collection guards to locate the underlying database iterator across `LevelDBProvider` implementations.\n\n## Command & Permission\n\n- **Command:** `/replaceblock <world_name> <old_block_id> <new_block_id>`\n- **Example:**\n  ```text\n  /replaceblock lobby minecraft:gray_wool minecraft:gray_concrete\n  ```\n- **Permission:** `replaceblock.command` (default: `op`)\n\n## JVM Startup Recommendations\n\nFor large Bedrock worlds on memory-constrained systems, set an explicit heap size (`-Xms` and `-Xmx`) with G1GC and enable `--add-opens` if needed for reflective access.\n\n### Linux / macOS (`start.sh`)\n\n```bash\n#!/usr/bin/env bash\njava -Xms2G -Xmx5G -XX:+UseG1GC \\\n  --add-opens java.base/java.lang=ALL-UNNAMED \\\n  --add-opens java.base/java.io=ALL-UNNAMED \\\n  -jar powernukkitx.jar\n```\n\n### Windows (`start.bat`)\n\n```bat\n@echo off\njava -Xms2G -Xmx5G -XX:+UseG1GC ^\n  --add-opens java.base/java.lang=ALL-UNNAMED ^\n  --add-opens java.base/java.io=ALL-UNNAMED ^\n  -jar powernukkitx.jar\npause\n```\n\n> **Tip:** Always back up your world directory before running large-scale block replacements, and run `save-all` followed by `stop` after completion so LevelDB flushes all changes cleanly to disk.",
+  "detection_confidence": "high",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/239018447?v=4",
+  "id": "mdafftfa/BlockReplacer",
+  "license": {
+    "id": "ARR",
+    "name": "All Rights Reserved",
+    "url": ""
+  },
+  "links": null,
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "BlockReplacer",
+  "primary_target": "pnx",
+  "server_version": "",
+  "source": "https://github.com/mdafftfa/BlockReplacer",
+  "stars": 1,
+  "summary": "A Plugin for PowerNukkitX that gradually replaces blocks across registered LevelDB chunks with periodic saving and heap-safe chunk unloading.",
+  "targets": [
+    "pnx"
+  ],
+  "updated_at": 1796884885,
+  "versions": [
+    {
+      "changelog": "",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "BlockReplacer-v1.0.0.jar",
+          "primary": true,
+          "sha256": "d137284ecbe97044a42dfe8e62fde121ca656fcfaf122ffe82fe5f22e0d56536",
+          "size": 8002,
+          "url": "https://github.com/mdafftfa/BlockReplacer/releases/download/BlockReplacerv1.0.0/BlockReplacer-v1.0.0.jar"
+        }
+      ],
+      "name": "BlockReplacer v1.0.0",
+      "prerelease": false,
+      "published_at": 1796884885,
+      "version": "BlockReplacerv1.0.0"
+    }
+  ]
+}

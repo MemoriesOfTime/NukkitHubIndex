@@ -37,7 +37,7 @@
   "primary_target": "nkx",
   "server_version": "",
   "source": "https://github.com/Nioney1277/Navro",
-  "stars": 5,
+  "stars": 6,
   "summary": "Bridges NavroProxy alerts, native state, fireworks and private authenticated RakNet on Nukkit-MOT.",
   "targets": [
     "nkx"
