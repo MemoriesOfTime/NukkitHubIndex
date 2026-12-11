@@ -53,7 +53,7 @@
   "server_version": "",
   "source": "https://github.com/mdafftfa/Flashlight",
   "stars": 3,
-  "summary": "🕯️ Flashlight plugin for PowerNukkitX Server",
+  "summary": "A Flashlight plugin for Minecraft Bedrock Server (PowerNukkitX)",
   "targets": [
     "pnx"
   ],

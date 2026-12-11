@@ -1,0 +1,43 @@
+{
+  "api_version": "1.0.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/188852918?v=4",
+      "name": "NewmoomCat",
+      "url": "https://github.com/NewmoomCat"
+    }
+  ],
+  "categories": [],
+  "created_at": 1796995404,
+  "dependencies": [],
+  "description": "# Nukkit Mob Plugin\nDevelopment: **[kniffo80](https://github.com/kniffo80)**\n             **[matt404](https://github.com/matt404)**\n             **[augesrob](https://github.com/augesrob)**\n             **[PetteriM1](https://github.com/PetteriM1)**\n\nMobPlugin is a plugin that implements the mob entities for MCPE including movement, aggression etc.\n\n## Notice\nThis plug-in is in development. Therefore, It is possible to function abnormally.\n\n[![Nukkit.io](https://img.shields.io/badge/Nukkit%20MobPlugin-Download-yellow.svg)](https://forums.nukkit.io/resources/mobplugin.155/)\n[![Discord](https://discordapp.com/api/guilds/386601650963349504/widget.png)](https://discord.gg/rBew6kc)\n\n# Credits\nCredits go to Team-SW! They have a nice plugin already made.\n\n# Plugin Example configuration\nPlace this plugin jar file to your Nukkit's home directory \"${NUKKIT_HOME}/plugin\".\n\n#### Example:\n  /usr/share/nukkit/plugins/MobPlugin.jar\n  \n  /usr/share/nukkit/plugins/MobPlugin/config.yml\n  \n## config.yml example\n\nMake Sure to include all mobs. Previous builds had few missing.\n\nThe following configuration sets mobs AI enabled and the auto spawn task will be triggered all 300 ticks.\nIt's configured to spawn only wolfes:\n\nRecommended Settings: Change the 0 to 1 and nothing higher.\n\n```yaml\nentities:\n  mob-ai: true\n  auto-spawn-tick: 300\n  worlds-spawn-disabled: \n\nmax-spawns:\n  bat: 0\n  blaze: 0\n  cave-spider: 0\n  chicken: 0\n  cow: 0\n  creeper: 0\n  donkey: 0\n  enderman: 0\n  ghast: 0\n  horse: 0\n  iron-golem: 0\n  mooshroom: 0\n  mule: 0\n  ocelot: 0\n  pig: 0\n  pig-zombie: 0\n  rabbit: 0\n  silverfish: 0\n  sheep: 0\n  skeleton: 0\n  skeleton-horse: 0\n  snow-golem: 0\n  spider: 0\n  squid: 0\n  witch: 0\n  wolf: 1\n  zombie: 0\n  zombie-horse: 0\n  zombie-villager: 0\n```\n",
+  "detection_confidence": "medium",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/268882126?v=4",
+  "id": "ONukkitS/MobPlugin",
+  "license": {
+    "id": "ARR",
+    "name": "All Rights Reserved",
+    "url": ""
+  },
+  "links": {
+    "discord": "",
+    "homepage": "https://github.com/Nukkit-coders/mob-plugin",
+    "wiki": ""
+  },
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "MobPlugin",
+  "pending": true,
+  "primary_target": "nkx",
+  "server_version": "",
+  "source": "https://github.com/ONukkitS/MobPlugin",
+  "stars": 0,
+  "summary": "Mob plugin for Nukkit and Sunday",
+  "targets": [
+    "nkx",
+    "nkmot"
+  ],
+  "updated_at": 1796995430,
+  "versions": []
+}

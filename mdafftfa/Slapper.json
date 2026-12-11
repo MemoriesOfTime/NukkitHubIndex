@@ -35,7 +35,7 @@
   "server_version": "",
   "source": "https://github.com/mdafftfa/Slapper",
   "stars": 2,
-  "summary": "Slapper is an NPC plugin for PowerNukkitX Server",
+  "summary": "An NPC plugin for Minecraft Bedrock Server (PowerNukkitX)",
   "targets": [
     "pnx"
   ],

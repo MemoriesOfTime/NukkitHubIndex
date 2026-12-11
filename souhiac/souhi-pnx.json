@@ -1,0 +1,59 @@
+{
+  "api_version": "3.0.6",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/71025924?v=4",
+      "name": "Zwuiix-cmd",
+      "url": "https://github.com/Zwuiix-cmd"
+    }
+  ],
+  "categories": [],
+  "created_at": 1796999477,
+  "dependencies": [],
+  "description": "<div align=\"center\">\n\n# SouhiPNX\n\n**PowerNukkitX backend for Souhi player actions, permissions, world transitions and state synchronization.**\n\nSouhiPNX receives validated actions from the Souhi Bedrock proxy, dispatches them through PNX's native player handlers, and synchronizes authoritative backend state back to the proxy.\n\n[![CI](https://github.com/souhiac/souhi-pnx/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/souhiac/souhi-pnx/actions/workflows/build.yml)\n[![Release](https://img.shields.io/github/v/release/souhiac/souhi-pnx?display_name=tag&color=7c5cff)](https://github.com/souhiac/souhi-pnx/releases)\n[![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)](https://openjdk.org/)\n[![PowerNukkitX](https://img.shields.io/badge/PowerNukkitX-3.0.6-31a8ff)](https://github.com/PowerNukkitX/PowerNukkitX/releases/tag/3.0.6)\n\n<br>\n\n</div>\n\n## Compatibility\n\n- PowerNukkitX 3.0.6, source commit [`c57499365737654eca32df008751ef6bca5af142`](https://github.com/PowerNukkitX/PowerNukkitX/tree/c57499365737654eca32df008751ef6bca5af142)\n- Minecraft Bedrock 1.26.60, protocol 2225\n- Java 21\n- Souhi proxy and SouhiPM packet IDs `0x1F8`–`0x1FF`\n\nThe repository's `transport-pnx` dependency resolves to the same PNX 3.0.6 source commit. The plugin extends each player's negotiated native `BedrockCodec`; it does not create a second network pool. The IDs are absent from the base codec in the pinned PNX build and fit its packet header.\n\n## Architecture\n\n- `PacketCodecRegistry` registers all eight shared packet serializers with the native Cloudburst codec.\n- `protocol/` keeps each shared packet in its own class; `protocol/action/` gives each action payload its own type and codec.\n- `PacketCodecInstaller` extends the negotiated player codec during `PlayerLoginEvent`, before PNX sends `StartGame`, and preserves that connection's existing codec helper and registries.\n- `InternalPacketHandler` is the single ingress dispatcher for Souhi packets decoded through PNX's `PacketReceiveEvent`.\n- `BackendSession` owns per-player permission attachments, action sequence, transition barrier and snapshot state.\n- `ActionProcessor` converts validated actions into native PNX packet types and submits them to `PlayerHandle`'s inbound FIFO. PNX retains its ordinary validation and gameplay handlers.\n- `ResyncProcessor` uses native inventory, attribute, block and chunk synchronization paths. Chunk responses are limited to loaded chunks already sent to that player.\n- `WorldTransitionManager` tracks level-change transitions, awaits `PlayerWorldReadyPacket`, publishes PNX position snapshots, and restores the previous level and location on timeout.\n\nSouhiPNX does not implement anticheat checks. Client supplied item stacks, player positions and predicted interaction results are not used to construct native actions: item data and player positions come from PNX state, block contact points are derived from the requested face, and PNX performs its own reach, world, inventory and gameplay checks.\n\n## Protocol\n\nAll integer and vector fields use the existing Souhi binary encoding. `Teleport` has no UUID. `PositionAck` contains only the transition ID and position. `Action` uses the shared action discriminants, fields and hand byte. Resync payloads are bounded to 16 blocks and 4 chunks; action result batches are bounded to 128 entries.\n\n| ID | Direction | Packet | Purpose |\n| --- | --- | --- | --- |\n| `0x1F8` | Proxy → PNX | Permissions | Add, update or remove proxy-managed permission attachments |\n| `0x1F9` | Proxy → PNX | Teleport | Apply an anticheat position correction through PNX teleport handling |\n| `0x1FA` | Proxy → PNX | Action | Submit a validated action through native PNX packet handlers |\n| `0x1FB` | PNX → Proxy | Change world | Publish the PNX level, position and transition ID |\n| `0x1FC` | Both | World ready | Acknowledge the transition barrier |\n| `0x1FD` | PNX → Proxy | Position snapshot | Report accepted PNX position without ground-state or input-tick claims |\n| `0x1FE` | Proxy → PNX | Resync | Request bounded inventory, attributes, player state, blocks or chunks |\n| `0x1FF` | PNX → Proxy | Action results | Return ordered action statuses |\n\n## Installation\n\n1. Build `souhi-pnx.jar` with the commands below.\n2. Copy `build/libs/souhi-pnx.jar` to the PNX server's `plugins/` directory.\n3. Install and configure Souhi's `transport-pnx` backend and proxy so client sessions reach this PNX server.\n4. Restart PNX. The plugin targets the pinned PNX API and should be upgraded alongside the server.\n\n## Build and checks\n\nUse JDK 21 and the included Gradle wrapper:\n\n```powershell\n.\\gradlew.bat spotlessApply\n.\\gradlew.bat test\n.\\gradlew.bat check\n.\\gradlew.bat jar\n```\n\nThe distributable is `build/libs/souhi-pnx.jar`. The formatter uses the four-space AOSP Java style; the PNX 3.0.6 source repository itself uses four-space Java indentation and does not configure a formatter plugin.\n\n## Known limits\n\n- PNX 3.0.6's inventory transaction handlers read the main-hand inventory even though the wire packet carries a hand. SouhiPNX rejects offhand actions instead of advertising unsupported behavior or applying a main-hand fallback.\n- PNX's native inventory handlers do not expose an action-completion callback. Results indicate whether the action was accepted into the normal PNX processing path (`PROCESSED`) or rejected before submission; they do not claim that a cancellable gameplay event applied an effect.\n- PNX reports accepted player positions only. The protocol has no `inputTick` or `onGround` field in `PositionAck`; no synthetic ground-state assertion is sent.\n- Virtual containers are not managed by a parallel inventory system. Plugins can use PNX's ordinary `Player.addWindow(FakeInventory)` and `ItemStackRequestHandler` flow; this plugin does not add a virtual container implementation of its own.\n- Live proxy/backend ordering, transition timeout recovery and interaction behavior still need an in-game integration run against the pinned server and proxy versions.\n\n## License\n\nSouhiPNX is licensed under GPL-3.0-or-later. See [LICENSE](https://github.com/souhiac/souhi-pnx/blob/main/LICENSE).\n\n## Code layout\n\n```text\nsrc/main/java/dev/souhi/pnx/\n├── protocol/       One class per internal packet, with its serializer\n│   └── action/     Typed action payloads and their codecs\n├── handler/        Packet dispatch and PNX backend processing\n└── session/        Per-player permissions, action ordering, and transition state\n```\n",
+  "detection_confidence": "high",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/364189642?v=4",
+  "id": "souhiac/souhi-pnx",
+  "license": {
+    "id": "GPL-3.0",
+    "name": "GNU General Public License v3.0",
+    "url": "https://spdx.org/licenses/GPL-3.0.html"
+  },
+  "links": {
+    "discord": "",
+    "homepage": "https://github.com/souhiac/souhi-pnx",
+    "wiki": ""
+  },
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "SouhiPNX",
+  "primary_target": "pnx",
+  "server_version": "",
+  "source": "https://github.com/souhiac/souhi-pnx",
+  "stars": 0,
+  "summary": "PowerNukkitX backend for Souhi player actions, permissions, world transitions and state synchronization.",
+  "targets": [
+    "pnx"
+  ],
+  "updated_at": 1797012728,
+  "versions": [
+    {
+      "changelog": "# SouhiPNX v0.1.0\n\nInitial release of the Souhi backend plugin for PowerNukkitX.\n\n## Compatibility\n\n- PowerNukkitX 3.0.6 (API 3.0.6)\n- Minecraft Bedrock 1.26.60 (protocol 2225)\n- Java 21\n- Compatible Souhi proxy and transport-pnx versions required\n\n## Included\n\n- Native PNX codec registration for all eight Souhi internal packets\n- Separate packet and action classes with proxy/SouhiPM frame round-trip tests\n- Proxy-validated action dispatch through PNX player handlers\n- Permission synchronization, world transition acknowledgments and rollback timeout\n- Bounded inventory, attribute, player, block and chunk resynchronization\n\n## Known limitations\n\n- Offhand actions are rejected because PNX 3.0.6 inventory transaction handlers use the main-hand inventory.\n- `PROCESSED` action results confirm submission to the native PNX processing path, not that gameplay events accepted the action.\n- Live proxy/backend gameplay and world-transition recovery still need an in-game integration run.\n\nInstall `souhi-pnx.jar` in the PNX server `plugins/` directory and run it with the matching Souhi proxy and transport-pnx setup.\r\n",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "souhi-pnx.jar",
+          "primary": true,
+          "sha256": "228d8f130d54f0b721a4d9fdb426ff746af17b0ee0b7fc07fc22f70b4cc3d5b4",
+          "size": 62014,
+          "url": "https://github.com/souhiac/souhi-pnx/releases/download/v0.1.0/souhi-pnx.jar"
+        }
+      ],
+      "name": "SouhiPNX v0.1.0",
+      "prerelease": false,
+      "published_at": 1797000946,
+      "version": "v0.1.0"
+    }
+  ]
+}
