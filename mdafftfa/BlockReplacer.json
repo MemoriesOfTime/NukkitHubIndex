@@ -32,8 +32,25 @@
   "targets": [
     "pnx"
   ],
-  "updated_at": 1796979547,
+  "updated_at": 1797067408,
   "versions": [
+    {
+      "changelog": "",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "BlockReplacer-1.0.1.jar",
+          "primary": true,
+          "sha256": "bc9a2b05ac018e897df72a8124d2cb8ed368a0b9b91f36ec859f8042a7b8d729",
+          "size": 9634,
+          "url": "https://github.com/mdafftfa/BlockReplacer/releases/download/BlockReplacerv1.0.1/BlockReplacer-1.0.1.jar"
+        }
+      ],
+      "name": "BlockReplacer v1.0.1",
+      "prerelease": false,
+      "published_at": 1797067408,
+      "version": "BlockReplacerv1.0.1"
+    },
     {
       "changelog": "",
       "downloads": 0,

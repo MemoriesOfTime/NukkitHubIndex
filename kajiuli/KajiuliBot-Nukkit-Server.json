@@ -1,0 +1,39 @@
+{
+  "api_version": "1.0.5",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/142213745?v=4",
+      "name": "kajiuli",
+      "url": "https://github.com/kajiuli"
+    }
+  ],
+  "categories": [],
+  "created_at": 1797097269,
+  "dependencies": [],
+  "description": "# KajiuliBot-Nukkit-Server\n\nKajiuliBot 的 **Nukkit 系**适配仓库（v0.1.7）。\n\n本仓库自包含，clone 下来直接能编。Bukkit 系见 [KajiuliBot-Bukkit-Server](https://github.com/kajiuli/KajiuliBot-Bukkit-Server)，代理端见 [KajiuliBot_Proxy](https://github.com/kajiuli/KajiuliBot_Proxy)。\n\n## 覆盖平台\n\n- NukkitX / Cloudburst Nukkit\n- MOT\n- PowerNukkitX（基岩版 Java 服务端，依据 `plugin.yml` 的 `api: [\"1.0.5\"]` 兼容）\n\n## 构建\n\n```bash\nexport JAVA_HOME=/path/to/jdk-17\n./gradlew :server-Nukkit:shadowJar \\\n  -Dorg.gradle.java.installations.paths=/path/to/jdk-17,/path/to/jdk-8\n```\n\n产物：`server/Nukkit/build/libs/KajiuliBot-Nukkit-0.1.7.jar`\n\n## 安装\n\njar 放进 `plugins/` 即可，命令为 `/kajiuli`（别名 `/kb`），配置目录 `plugins/kajiulibot/config.yml`。\n\n## 配置\n\n只走 Redis，key 与其它系列一致：`huhobot:config`、`huhobot:servers`、`huhobot:server:<服名>`、`huhobot:groups:main`。\n\n## 更新检查\n\n`https://github.com/kajiuli/KajiuliBot-Nukkit-Server/releases`\n\n## 许可\n\nAGPL-3.0，见 `LICENSE`。\n",
+  "detection_confidence": "medium",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/142213745?v=4",
+  "id": "kajiuli/KajiuliBot-Nukkit-Server",
+  "license": {
+    "id": "AGPL-3.0",
+    "name": "GNU Affero General Public License v3.0",
+    "url": "https://spdx.org/licenses/AGPL-3.0.html"
+  },
+  "links": null,
+  "manifest_path": "server/Nukkit/src/main/resources/plugin.yml",
+  "name": "KajiuliBot",
+  "pending": true,
+  "primary_target": "nkx",
+  "server_version": "",
+  "source": "https://github.com/kajiuli/KajiuliBot-Nukkit-Server",
+  "stars": 0,
+  "summary": "",
+  "targets": [
+    "nkx",
+    "nkmot"
+  ],
+  "updated_at": 1797101702,
+  "versions": []
+}

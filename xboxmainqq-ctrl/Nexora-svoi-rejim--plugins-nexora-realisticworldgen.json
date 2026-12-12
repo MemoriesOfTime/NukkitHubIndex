@@ -10,12 +10,17 @@
       "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
       "name": "github-actions[bot]",
       "url": "https://github.com/apps/github-actions"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+      "name": "claude",
+      "url": "https://github.com/claude"
     }
   ],
   "categories": [],
   "created_at": 1795624001,
   "dependencies": [],
-  "description": "# NEXORA — режим Minecraft Bedrock\n\nЕдиный репозиторий плагинов режима NEXORA для Nukkit-MOT.\n\n## Состав активной ветки\n\nВ активной ветке `feature/nexora-menus-v2` находится 13 плагинов:\n\n- `NEXORA_AdminRanks`\n- `NEXORA_Beasts`\n- `NEXORA_Donate`\n- `NEXORA_MapBuilder`\n- `NEXORA_Menus`\n- `NEXORA_PluginManager`\n- `NEXORA_PvP`\n- `NEXORA_Quests`\n- `NEXORA_RealisticWorldGen`\n- `NEXORA_Regions`\n- `NEXORA_Scoreboard`\n- `NEXORA_Seller`\n- `NEXORA_Survival`\n\nСемь проектов содержат обычные Java-исходники и Maven-сборку: Donate, MapBuilder, Menus, PluginManager, PvP, Scoreboard и RealisticWorldGen. Ещё семь представлены восстановленным декомпилированным кодом в `src-decompiled`; это не оригинальные исходники, поэтому такие проекты требуют отдельной проверки перед дальнейшей разработкой.\n\n## Сборка и CI\n\nGitHub Actions собирает исходные Maven-проекты. PvP и Scoreboard имеют отдельные workflows; серверный пакет обновления включает Menus, Survival, Donate, PvP и Scoreboard.\n\n## Целевая серверная платформа\n\nNukkit-MOT. В Maven metadata указаны Java 21 и `com.nukkit-mot:nukkit-mot:1.26.60-R1`. Это compile-time зависимость; совместимость и поведение нужно дополнительно проверять на целевой сборке сервера.\n\n## Важно\n\nУспешная компиляция не гарантирует отсутствие ошибок во время игры. Перед установкой обновлений останови сервер и сделай резервную копию JAR-файлов и папок данных плагинов. Ветку `main` изменения этой рабочей ветки не затрагивают.\n",
+  "description": "# NEXORA — Minecraft Bedrock\n\nЕдиный репозиторий плагинов игрового режима NEXORA для Nukkit-MOT. Основная и актуальная ветка проекта — `main`.\n\n## Плагины в main\n\n- `NEXORA_AdminPanel` — панель администрации и закрытый админ-чат.\n- `NEXORA_AdminRanks` — отдельные административные ранги сотрудников.\n- `NEXORA_Artifacts` — магазин артефактов и скинов, команда `/dshop`.\n- `NEXORA_Beasts` — существа и их способности; отдельная команда ауры — `/beastaura`.\n- `NEXORA_BloodDevourer` — босс «Кровавый пожиратель».\n- `NEXORA_Cases` — кейсы и награды.\n- `NEXORA_Cosmetics` — косметика и команда `/aura`.\n- `NEXORA_CustomEnchantments` — дополнительные зачарования.\n- `NEXORA_Disks` — энергетические диски.\n- `NEXORA_Donate` — донат-привилегии, NexCoins и единая проверка команд.\n- `NEXORA_Events` — метеоритный ивент.\n- `NEXORA_FloatingText` — плавающие надписи.\n- `NEXORA_MapBuilder` — инструменты карты и построек.\n- `NEXORA_Market` — аукцион игроков `/ah`.\n- `NEXORA_Menus` — игровые меню.\n- `NEXORA_PluginManager` — управление плагинами.\n- `NEXORA_Prefix` — префиксы.\n- `NEXORA_PvP` — PvP и наборы.\n- `NEXORA_Quests` — задания.\n- `NEXORA_Raids` — рейды.\n- `NEXORA_RealisticWorldGen` — генерация мира.\n- `NEXORA_Regions` — защита регионов.\n- `NEXORA_Scoreboard` — табло.\n- `NEXORA_Seller` — продажа предметов.\n- `NEXORA_Survival` — выживание, дома, телепортация и экономика.\n- `NEXORA_TAB` — список игроков и TAB-интерфейс.\n- `NEXORA_UI` — главное меню и игровые разделы `/nexora`.\n- `NEXORA_UtilityItems` — специальные предметы для фермерства.\n\n## Система рангов\n\nДонат-привилегии: **ВИП → ПРЕМИУМ → КРЕАТИВ → КОРОЛЬ → ФЕНИКС → ГРИФЕР → МАГИСТР → СОЗДАТЕЛЬ → ХРАНИТЕЛИ**.\n\nАдминистративные ранги сотрудников остаются отдельной системой в `NEXORA_AdminRanks`. Доступ к управленческим командам проверяется через `NEXORA_Donate`; полный доступ оставлен рангу владельца. Старые внутренние ID переносятся при входе игрока и при чтении конфигурации, чтобы не потерять выданные привилегии и кулдауны китов.\n\n## Наборы\n\nКоманды и наборы принадлежат `NEXORA_PvP`, а не `NEXORA_Survival`. При обновлении старые кулдауны наборов переносятся в хранилище PvP.\n\n## Сборка\n\nGitHub Actions собирает плагины из `main` и публикует JAR-файлы как артефакты сборок. Сгенерированные JAR-файлы не коммитятся обратно в исходники. Для установки используй артефакты успешных сборок соответствующих плагинов.\n\n## Ресурс-паки\n\n- `resource-packs/NEXORA_HUD_Icons.mcpack` — иконки HUD.\n- `resource-packs/NEXORA_Rank_Badges.mcpack` — значки рангов.\n- `resource-packs/build/GenerateHudPack.java` — генератор HUD-пака.\n\n## Целевая платформа\n\n- Сервер: Nukkit-MOT\n- Bedrock: 1.26.60\n- Java: 21\n- Maven dependency: `com.nukkit-mot:nukkit-mot:1.26.60-R1`\n\nУспешная компиляция не заменяет тест на живом сервере. Перед установкой обновлений останови сервер и сделай резервную копию JAR-файлов и папок данных плагинов.\n",
   "detection_confidence": "high",
   "downloads": 0,
   "gallery": [],
@@ -34,10 +39,10 @@
   "server_version": "",
   "source": "https://github.com/xboxmainqq-ctrl/Nexora-svoi-rejim",
   "stars": 0,
-  "summary": "Realistic terrain generator for Nukkit-MOT",
+  "summary": "Realistic terrain generator with climate zones, fungal and crystal caves, underground lakes and waterfalls for Nukkit-MOT",
   "targets": [
     "nkmot"
   ],
-  "updated_at": 1797014504,
+  "updated_at": 1797098939,
   "versions": []
 }

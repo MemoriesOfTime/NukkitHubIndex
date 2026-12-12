@@ -31,7 +31,7 @@
   "primary_target": "nkx",
   "server_version": "",
   "source": "https://github.com/wode490390/BiomeFixer",
-  "stars": 7,
+  "stars": 5,
   "summary": "Biome fixer plugin for Nukkit",
   "targets": [
     "nkx"

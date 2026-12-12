@@ -36,8 +36,25 @@
   "targets": [
     "pnx"
   ],
-  "updated_at": 1797012728,
+  "updated_at": 1797016282,
   "versions": [
+    {
+      "changelog": "**Full Changelog**: https://github.com/souhiac/souhi-pnx/compare/v0.1.0...v0.1.1",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "souhi-pnx.jar",
+          "primary": true,
+          "sha256": "a1c59405a13d9f3f8a032273e518ae36b6ee0c38d1e8f19479358c18bba64d38",
+          "size": 62021,
+          "url": "https://github.com/souhiac/souhi-pnx/releases/download/v0.1.1/souhi-pnx.jar"
+        }
+      ],
+      "name": "SouhiPNX v0.1.1",
+      "prerelease": false,
+      "published_at": 1797016282,
+      "version": "v0.1.1"
+    },
     {
       "changelog": "# SouhiPNX v0.1.0\n\nInitial release of the Souhi backend plugin for PowerNukkitX.\n\n## Compatibility\n\n- PowerNukkitX 3.0.6 (API 3.0.6)\n- Minecraft Bedrock 1.26.60 (protocol 2225)\n- Java 21\n- Compatible Souhi proxy and transport-pnx versions required\n\n## Included\n\n- Native PNX codec registration for all eight Souhi internal packets\n- Separate packet and action classes with proxy/SouhiPM frame round-trip tests\n- Proxy-validated action dispatch through PNX player handlers\n- Permission synchronization, world transition acknowledgments and rollback timeout\n- Bounded inventory, attribute, player, block and chunk resynchronization\n\n## Known limitations\n\n- Offhand actions are rejected because PNX 3.0.6 inventory transaction handlers use the main-hand inventory.\n- `PROCESSED` action results confirm submission to the native PNX processing path, not that gameplay events accepted the action.\n- Live proxy/backend gameplay and world-transition recovery still need an in-game integration run.\n\nInstall `souhi-pnx.jar` in the PNX server `plugins/` directory and run it with the matching Souhi proxy and transport-pnx setup.\r\n",
       "downloads": 0,

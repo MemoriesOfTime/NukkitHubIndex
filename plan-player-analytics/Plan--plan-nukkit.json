@@ -450,8 +450,25 @@
     "nkmot",
     "pnx"
   ],
-  "updated_at": 1797015602,
+  "updated_at": 1797093185,
   "versions": [
+    {
+      "changelog": "# 5.9 DEV build 3945\r\n\r\nThis dev build brings new APIs as well as bugfixes.\r\n\r\nSpecial thanks to **bobhenl, Minecraft0122 & RomainCabaret**\r\n\r\n# Change log\r\n\r\n## Data gathering\r\n\r\n- RomainCabaret implemented player kill tracking from falling blocks suffocating another player (sand, gravel, concrete) on Bukkit and Fabric\r\n\r\n## Website\r\n\r\n- Player calendar now shows all events in Day and Week view rather than just 3 first ones\r\n- Contributor list in Plugin info modal was changed to 4 columns to fit everyone without scrolling\r\n- /errors page is now translated\r\n\r\n## Database\r\n\r\n- bobhenl added indexes to Minecraft statistics storage that fix deadlocks for statistics storage\r\n- Fixed deadlock related to Extension groups\r\n- ZYZ666-RGB fixed statistics query erroring with value above Integer.MAX_VALUE\r\n\r\n## DataExtensions\r\n\r\n### New APIs\r\n\r\n- Added Extension Groups API (Group parameter in methods) that allows giving information about groups. You can now click group names to see information about the group, or the search icon to Query the players in the group directly.\r\n![Example group modal with datapoints, graph, tables, statistics and flags](https://github.com/user-attachments/assets/56a111bd-e75d-4fc3-8068-0f757697216e)\r\n- Added Extension Flags API (FlagsProvider) for a list of boolean statuses (Yes / No / Unknown)\r\n\r\n### More data\r\n\r\n- Added group data to Factions, FactionsUUID, Towny Extensions\r\n- Added statistics data to AdvancedAchievements Extension\r\n- Added more data to Lands Extension (Wars, group data, war statistics)\r\n- Updated AuthMe Extension\r\n\r\n### Fixes\r\n\r\n- Minecraft0122 Fixed extension updates erroring frequently on plan reload on Folia\r\n- Fixed PlaceholderCacheRefreshTask running when PlaceholderAPI was not installed",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "Plan-5.9-dev-build-3945.jar",
+          "primary": true,
+          "sha256": "326298a86cb1b945fdcb2a0a7fa058bf229fadef1ac20f64f1470e77bdd4f57a",
+          "size": 18886762,
+          "url": "https://github.com/plan-player-analytics/Plan/releases/download/5.9.3945/Plan-5.9-dev-build-3945.jar"
+        }
+      ],
+      "name": "5.9 DEV build 3945",
+      "prerelease": true,
+      "published_at": 1797062232,
+      "version": "5.9.3945"
+    },
     {
       "changelog": "# 5.9 build 3904\r\n\r\nThis build is a bugfix release for issues found in the previous release.\r\n\r\n- [Migration guide from 5.8 to 5.9](https://github.com/plan-player-analytics/Plan/wiki/Migration-guide-from-Version-5.8-to-5.9)\r\n- [Previous change log for 5.9 build 3867](https://github.com/plan-player-analytics/Plan/releases/tag/5.9.3867)\r\n\r\n# Change Log\r\n\r\n## Fixed security vulnerabilities\r\n\r\n- (CVSS 4.3) /v1/sessions, /player/uuid/raw, and /v1/extensionGraph now check for access.player.self web permission properly. Previously anyone with only access.player.self could view any other player's data from these endpoints as if they had access.player web permission. This only affected logged-in users.\r\n\r\n## Data gathering\r\n\r\n- Fixed statistics not being gathered on 1.12 servers due to old statistics format (see https://minecraft.wiki/w/The_Flattening_(Java_Edition) )\r\n  - Statistics are automatically translated from legacy format to newer one to remain comparable with newer servers running in the same network.\r\n  - Possibly fixed statistics json file read failing in some cases due to newline inserted in-memory before json parsing.\r\n- If direct CPU usage is not available, Java 17 method is used rather than deprecated method.\r\n- Fixed NPE related to PlayerGraphSampler and lastSeenColumnCount\r\n\r\n## Webserver\r\n\r\n- Fixed Jetty overwhelming ForkJoinPool (Used for command execution on some servers) with thread access when processing requests. ForkJoinPool is a common resource any non-specified execution may run on in Java.\r\n- Fixed HTTP 500 error from Jetty when X-Forwarded-For header was present and Use_X-Forwarded-For_Header setting was enabled (recommended with reverse-proxies)\r\n\r\n## Website\r\n\r\n- Fixed page clock saying undefined NaN... when refreshing the page\r\n\r\n## Export\r\n\r\n- Fixed Export printing warnings about deprecated endpoint calls\r\n\r\n## Other\r\n\r\n- Dynamic thread allocation: Reduce the amount of idle threads when idle, increase when necessary.",
       "downloads": 0,
@@ -937,22 +954,6 @@
       "prerelease": true,
       "published_at": 1713597967,
       "version": "5.6.2850"
-    },
-    {
-      "changelog": "# 5.6 build 2820\r\n\r\nThis build contains some bugfixes to things that were missed in last release. If you missed that, [here's the change log for that](https://github.com/plan-player-analytics/Plan/releases/tag/5.6.2816)\r\n\r\nSpecial thanks to **jhqwqmc** for contribution to this update\r\n\r\n# Change log\r\n\r\n- Fixed a error in extension boolean storage when using SQLite. A minor bug, but spammed the console a bit.\r\n- Fixed Join Address not appearing on the /plan ingame command due to formatting error\r\n- jhqwqmc updated Simplified Chinese Locale (CN)",
-      "downloads": 0,
-      "files": [
-        {
-          "filename": "Plan-5.6-build-2820.jar",
-          "primary": true,
-          "size": 16799843,
-          "url": "https://github.com/plan-player-analytics/Plan/releases/download/5.6.2820/Plan-5.6-build-2820.jar"
-        }
-      ],
-      "name": "5.6 build 2820",
-      "prerelease": false,
-      "published_at": 1710429382,
-      "version": "5.6.2820"
     }
   ]
 }
