@@ -122,6 +122,11 @@
       "url": "https://github.com/WolverStones"
     },
     {
+      "avatar_url": "https://avatars.githubusercontent.com/u/18662086?v=4",
+      "name": "bobhenl",
+      "url": "https://github.com/bobhenl"
+    },
+    {
       "avatar_url": "https://avatars.githubusercontent.com/u/10694593?v=4",
       "name": "PyvesB",
       "url": "https://github.com/PyvesB"
@@ -130,11 +135,6 @@
       "avatar_url": "https://avatars.githubusercontent.com/u/18164643?v=4",
       "name": "zisunny104",
       "url": "https://github.com/zisunny104"
-    },
-    {
-      "avatar_url": "https://avatars.githubusercontent.com/u/18662086?v=4",
-      "name": "bobhenl",
-      "url": "https://github.com/bobhenl"
     },
     {
       "avatar_url": "https://avatars.githubusercontent.com/u/59896907?v=4",
@@ -450,7 +450,7 @@
     "nkmot",
     "pnx"
   ],
-  "updated_at": 1797093185,
+  "updated_at": 1797156625,
   "versions": [
     {
       "changelog": "# 5.9 DEV build 3945\r\n\r\nThis dev build brings new APIs as well as bugfixes.\r\n\r\nSpecial thanks to **bobhenl, Minecraft0122 & RomainCabaret**\r\n\r\n# Change log\r\n\r\n## Data gathering\r\n\r\n- RomainCabaret implemented player kill tracking from falling blocks suffocating another player (sand, gravel, concrete) on Bukkit and Fabric\r\n\r\n## Website\r\n\r\n- Player calendar now shows all events in Day and Week view rather than just 3 first ones\r\n- Contributor list in Plugin info modal was changed to 4 columns to fit everyone without scrolling\r\n- /errors page is now translated\r\n\r\n## Database\r\n\r\n- bobhenl added indexes to Minecraft statistics storage that fix deadlocks for statistics storage\r\n- Fixed deadlock related to Extension groups\r\n- ZYZ666-RGB fixed statistics query erroring with value above Integer.MAX_VALUE\r\n\r\n## DataExtensions\r\n\r\n### New APIs\r\n\r\n- Added Extension Groups API (Group parameter in methods) that allows giving information about groups. You can now click group names to see information about the group, or the search icon to Query the players in the group directly.\r\n![Example group modal with datapoints, graph, tables, statistics and flags](https://github.com/user-attachments/assets/56a111bd-e75d-4fc3-8068-0f757697216e)\r\n- Added Extension Flags API (FlagsProvider) for a list of boolean statuses (Yes / No / Unknown)\r\n\r\n### More data\r\n\r\n- Added group data to Factions, FactionsUUID, Towny Extensions\r\n- Added statistics data to AdvancedAchievements Extension\r\n- Added more data to Lands Extension (Wars, group data, war statistics)\r\n- Updated AuthMe Extension\r\n\r\n### Fixes\r\n\r\n- Minecraft0122 Fixed extension updates erroring frequently on plan reload on Folia\r\n- Fixed PlaceholderCacheRefreshTask running when PlaceholderAPI was not installed",

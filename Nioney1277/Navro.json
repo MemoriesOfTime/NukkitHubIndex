@@ -37,7 +37,7 @@
   "targets": [
     "nkx"
   ],
-  "updated_at": 1797087348,
+  "updated_at": 1797139389,
   "versions": [
     {
       "changelog": "## Navro 0.3.2\n\nPredictive anticheat proxy for Minecraft: Bedrock Edition, supporting versions 1.6~1.26.70. Physics calculations remain experimental.\n\n- Update historical and modern protocol handling, native block data, and movement prediction.\n- Fix protocol 282 recognition in the NetherNet-to-RakNet bridge and preserve protocol 2259 connection settings.\n- Include the current Nukkit-MOT, PocketMine-MP, and Geyser backend bridges.\n- Update acknowledgement handling, item-use state tracking, slime-block behavior, and performance improvements.\n- Publish comment-free production sources with documentation and tests excluded. The project README is unchanged.\n\n### Downloads\n\n- `NavroProxy-0.3.2-linux-x86_64.zip`: complete Linux distribution.\n- `NavroProxy-0.3.2-windows-x86_64.zip`: complete Windows distribution.\n- `NavroProxy-0.3.2.jar`: proxy JAR; requires the runtime dependencies from a full distribution.\n- `NavroBridge-Nukkit.jar`: Nukkit-MOT bridge plugin.\n- `NavroBridge-PMMP.phar`: PocketMine-MP bridge plugin.\n- `NavroGeyserBridge.jar`: Geyser extension.\n\nUse Java 21 and extract the complete distribution before starting the proxy. Backend bridges require compatible server builds. Bridge-channel compatibility does not provide cross-version gameplay translation or extend a backend's native login support.\n",
