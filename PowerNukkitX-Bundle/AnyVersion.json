@@ -17,6 +17,11 @@
       "url": "https://github.com/TraxTRL"
     },
     {
+      "avatar_url": "https://avatars.githubusercontent.com/in/29110?v=4",
+      "name": "dependabot[bot]",
+      "url": "https://github.com/apps/dependabot"
+    },
+    {
       "avatar_url": "https://avatars.githubusercontent.com/u/82237910?v=4",
       "name": "AzaleeX",
       "url": "https://github.com/AzaleeX"
@@ -30,7 +35,7 @@
   "categories": [],
   "created_at": 1731598796,
   "dependencies": [],
-  "description": "<img width=\"3550\" height=\"1722\" alt=\"grafik\" src=\"https://github.com/user-attachments/assets/1e99b107-6661-41e8-a15a-f67dedfbb5fc\" />\n\n# AnyVersion - Allow your players to join with older clients down to 1.20.60\n\nAnyVersion is a plugin that allows your players to play with older clients. \nThis plugin is more than a protocol version bypass. It actually translates newer packets to older clients (vice versa).\n\nPlease be aware that this plugin has to be updated with every new minecraft version.\nAnyVersion currently allows players to join with versions down to 1.20.60.\nClients below 1.20.60 are no longer supported and are not expected to work.\n\nIf using WaterdogPE, you probably want to use [SyodogPE](https://github.com/Syodo-Development/SyodogPE).\nAnyVersion works with base WaterdogPE, but your WDPE console might get spammed with some warnings you can just ignore.\n",
+  "description": "<img width=\"3550\" height=\"1722\" alt=\"AnyVersion banner\" src=\"https://github.com/user-attachments/assets/1e99b107-6661-41e8-a15a-f67dedfbb5fc\" />\n\n# AnyVersion\n\n**Let players join your PowerNukkitX server with older Bedrock clients, down to 1.20.60.**\n\n[![Build and Release](https://github.com/PowerNukkitX-Bundle/AnyVersion/actions/workflows/build.yml/badge.svg)](https://github.com/PowerNukkitX-Bundle/AnyVersion/actions/workflows/build.yml)\n[![CodeQL](https://github.com/PowerNukkitX-Bundle/AnyVersion/actions/workflows/codeql.yml/badge.svg)](https://github.com/PowerNukkitX-Bundle/AnyVersion/actions/workflows/codeql.yml)\n[![Latest release](https://img.shields.io/github/v/release/PowerNukkitX-Bundle/AnyVersion)](https://github.com/PowerNukkitX-Bundle/AnyVersion/releases/latest)\n\nAnyVersion is more than a protocol version bypass. It translates packets between the server's\nprotocol and the client's, so older clients see blocks, items, entities, inventories, forms and\ncommands the way their own version expects them, and their packets reach the server in a form it understands.\n\n## Features\n\n* Joins from every supported client version on a single server, no proxy needed\n* Block state downgrading, including legacy palettes for old clients\n* Item downgrading with legacy damage values, so flattened items show up correctly\n* Entity, inventory, crafting, command, form and chunk translation\n* RakNet fallback listener, so clients older than 1.26.60 can still join while the server uses NetherNet\n* Lenient login for older clients whose login data the current server would reject\n\n## Supported versions\n\n| | Version |\n|---|---|\n| Server | The PowerNukkitX version the release was built against |\n| Oldest client | 1.20.60 (protocol 649) |\n| Newest client | The server's own version |\n\nClients below 1.20.60 are not supported and are not expected to work.\nAnyVersion has to be updated for every new Minecraft release, so always use the build that matches your PowerNukkitX version.\n\n## Installation\n\n1. Download AnyVersion.jar from the [latest release](https://github.com/PowerNukkitX-Bundle/AnyVersion/releases/latest).\n2. Drop it into your server's plugins folder.\n3. Start the server once to generate plugins/AnyVersion/config.yml.\n\n## Configuration\n\n```yaml\nlowestVersion: 649          # lowest protocol allowed to join, 649 is 1.20.60\nraknetFallback: true        # bind RakNet next to NetherNet for clients older than 1.26.60\nraknetFallbackPort: 0       # UDP port for that listener, 0 reuses the server port\nconfigVersion: 1.1.0        # do not change\n```\n\nWhen raknetFallbackPort is 0, the RakNet listener shares the server port. That needs query\nturned off and nethernet.udpPort set to a port of its own in the PowerNukkitX settings.\n\n## Proxies\n\nAnyVersion works behind plain WaterdogPE, though the proxy console may log warnings you can ignore.\nFor a cleaner setup, use [SyodogPE](https://github.com/Syodo-Development/SyodogPE).\n\n## Project layout\n\n| Module | What it holds |\n|---|---|\n| anyversion-api | The platform independent translation core: protocol versions, block and item tables, transformers, palettes and the packet handlers that need no server internals |\n| anyversion-pnx | The PowerNukkitX plugin: the platform adapter, login handling, RakNet fallback and the handlers that talk to PNX directly. Builds the shaded AnyVersion.jar |\n\nThe core reaches the server only through the Platform class, so supporting another server software means writing a new adapter module.\n\n## Building\n\nYou need JDK 25. The build targets Java 21 bytecode.\n\n```bash\n./gradlew build\n```\n\nThe plugin jar ends up in anyversion-pnx/build/libs/AnyVersion.jar.\n\n## Contributing\n\nBug reports, version updates and pull requests are welcome. Read [CONTRIBUTING.md](https://github.com/PowerNukkitX-Bundle/AnyVersion/blob/main/CONTRIBUTING.md) before you start,\nand follow the [Code of Conduct](https://github.com/PowerNukkitX-Bundle/AnyVersion/blob/main/CODE_OF_CONDUCT.md).\n\n## Credits\n\nCreated by [Buddelbubi](https://github.com/Buddelbubi) and maintained by the PowerNukkitX community.\nBuilt on the [CloudburstMC Bedrock protocol library](https://github.com/CloudburstMC/Protocol).\n",
   "detection_confidence": "high",
   "downloads": 0,
   "gallery": [],
@@ -42,7 +47,7 @@
     "url": ""
   },
   "links": null,
-  "manifest_path": "src/main/resources/plugin.yml",
+  "manifest_path": "anyversion-pnx/src/main/resources/plugin.yml",
   "name": "AnyVersion",
   "primary_target": "pnx",
   "server_version": "",
@@ -52,8 +57,25 @@
   "targets": [
     "pnx"
   ],
-  "updated_at": 1794820702,
+  "updated_at": 1797245162,
   "versions": [
+    {
+      "changelog": "**Full Changelog**: https://github.com/PowerNukkitX-Bundle/AnyVersion/compare/v2.9.0...v2.10.0",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "AnyVersion.jar",
+          "primary": true,
+          "sha256": "a19ad692dc940d53a55137ec4423344468e8eaf273b67f92867e485fd466cc14",
+          "size": 438833,
+          "url": "https://github.com/PowerNukkitX-Bundle/AnyVersion/releases/download/v2.10.0/AnyVersion.jar"
+        }
+      ],
+      "name": "v2.10.0",
+      "prerelease": false,
+      "published_at": 1797240712,
+      "version": "v2.10.0"
+    },
     {
       "changelog": "## What's Changed\n* feat: added 26.60 support by @Buddelbubi in https://github.com/PowerNukkitX-Bundle/AnyVersion/pull/22\n\n\n**Full Changelog**: https://github.com/PowerNukkitX-Bundle/AnyVersion/compare/v2.8.8...v2.9.0",
       "downloads": 0,
@@ -61,8 +83,8 @@
         {
           "filename": "AnyVersion.jar",
           "primary": true,
-          "sha256": "0a90d71e8b82a34ba5b7de6a342eef6bb186668210fce1eda129dbccbf834d7e",
-          "size": 485120,
+          "sha256": "dd27f3b2cac66338cdb4568f12b1df70bf9bf83bc245f27fa6714dab72b3da86",
+          "size": 434065,
           "url": "https://github.com/PowerNukkitX-Bundle/AnyVersion/releases/download/v2.9.0/AnyVersion.jar"
         }
       ],

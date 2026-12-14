@@ -50,7 +50,7 @@
   "primary_target": "nkmot",
   "server_version": "",
   "source": "https://github.com/hutuyee/ShitBot",
-  "stars": 7,
+  "stars": 8,
   "summary": "ShitBot for Nukkit-MOT",
   "targets": [
     "nkmot"

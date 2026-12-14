@@ -1,0 +1,44 @@
+{
+  "api_version": "1.0.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/146718520?v=4",
+      "name": "indra87g",
+      "url": "https://github.com/indra87g"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/in/842251?v=4",
+      "name": "google-labs-jules[bot]",
+      "url": "https://github.com/apps/google-labs-jules"
+    }
+  ],
+  "categories": [],
+  "created_at": 1764676981,
+  "dependencies": [],
+  "description": "# Waffle REST API\n\nThis plugin provides a RESTful API to interact with your Nukkit server. You can get server information, see online players, and upload files.\n\n## Installation\n\n1.  Download the latest release from the [releases page](https://github.com/your-repo/ContohPlugin/releases).\n2.  Place the downloaded `.jar` file into the `plugins` folder of your Nukkit server.\n3.  Restart the server to load the plugin.\n\n## API Endpoints\n\nAll endpoints are available under the base URL `http://<your-server-ip>:<port>/`. The default port is `8080`, but you can change this in the `config.yml` file.\n\n*   **`GET /`**\n    *   **Description:** A simple hello world endpoint.\n    *   **Response:** `<h1>Hello World!</h1>`\n\n*   **`GET /players`**\n    *   **Description:** Get a list of online players.\n    *   **Response:**\n        ```json\n        {\n          \"players\": [\n            {\n              \"uuid\": 1234567890123456789,\n              \"name\": \"Player1\"\n            }\n          ],\n          \"op\": [\n            {\n              \"uuid\": 9876543210987654321,\n              \"name\": \"AdminPlayer\"\n            }\n          ]\n        }\n        ```\n\n*   **`GET /server`**\n    *   **Description:** Get detailed information about the server, including RAM, CPU, storage, and online player count.\n    *   **Response:**\n        ```json\n        {\n          \"ram\": {\n            \"total\": \"512MB\",\n            \"free\": \"256MB\",\n            \"used\": \"256MB\"\n          },\n          \"cpu\": {\n            \"processCpuLoad\": 0.1,\n            \"systemCpuLoad\": 0.5,\n            \"availableProcessors\": 4\n          },\n          \"storage\": {\n            \"total\": \"100000MB\",\n            \"free\": \"50000MB\",\n            \"used\": \"50000MB\"\n          },\n          \"players\": 2,\n          \"motd\": \"A Nukkit Server\",\n          \"serverTime\": \"2023-10-27 10:00:00\"\n        }\n        ```\n\n*   **`POST /drop`**\n    *   **Description:** Upload a file to the server. This is a `multipart/form-data` endpoint.\n    *   **Form Data:**\n        *   `file`: The file you want to upload.\n    *   **Response:**\n        ```json\n        {\n          \"message\": \"File uploaded successfully to uploads/your-file.txt\"\n        }\n        ```\n\n## API Key System\n\nYou can protect your endpoints with an API key to prevent unauthorized access.\n\n### Configuration\n\n1.  Open the `config.yml` file located in the plugin's configuration folder.\n2.  Find the `api-key` section:\n    ```yaml\n    api-key:\n      enabled: false\n      key: \"your-secret-api-key\"\n      protected-endpoints:\n        - \"/players\"\n        - \"/server\"\n        - \"/drop\"\n    ```\n3.  To enable the API key system, set `enabled` to `true`.\n4.  Change the `key` to a strong, secret key of your choice.\n5.  The `protected-endpoints` list contains all the endpoints that will require an API key. You can add or remove endpoints from this list.\n\n### Usage\n\nOnce the API key system is enabled, you must include your API key in the `X-API-KEY` header for all requests to protected endpoints.\n\n**Example using cURL:**\n\n```bash\ncurl -X GET \\\n  http://<your-server-ip>:8080/players \\\n  -H 'X-API-KEY: your-secret-api-key'\n```\n\nIf you do not provide a valid API key, you will receive a `401 Unauthorized` error.\n",
+  "detection_confidence": "medium",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/146718520?v=4",
+  "id": "indra87g/waffle-restapi",
+  "license": {
+    "id": "MIT",
+    "name": "MIT License",
+    "url": "https://spdx.org/licenses/MIT.html"
+  },
+  "links": null,
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "Waffle Rest API",
+  "pending": true,
+  "primary_target": "nkx",
+  "server_version": "",
+  "source": "https://github.com/indra87g/waffle-restapi",
+  "stars": 0,
+  "summary": "A Nukkit plugin that provides a REST API for server information.",
+  "targets": [
+    "nkx",
+    "nkmot"
+  ],
+  "updated_at": 1797207486,
+  "versions": []
+}

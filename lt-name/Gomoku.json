@@ -40,23 +40,23 @@
     "nkmot",
     "pnx"
   ],
-  "updated_at": 1751550088,
+  "updated_at": 1797253821,
   "versions": [
     {
       "changelog": "",
       "downloads": 0,
       "files": [
         {
-          "filename": "Gomoku-0.1.0.jar",
+          "filename": "Gomoku-0.2.0-SNAPSHOT.jar",
           "primary": true,
           "size": 0,
-          "url": "https://motci.cn/job/Gomoku/3/artifact/target/Gomoku-0.1.0.jar"
+          "url": "https://motci.cn/job/Gomoku/7/artifact/target/Gomoku-0.2.0-SNAPSHOT.jar"
         }
       ],
-      "name": "0.1.0",
+      "name": "0.2.0-SNAPSHOT",
       "prerelease": true,
-      "published_at": 1751550100,
-      "version": "ci-3"
+      "published_at": 1797253830,
+      "version": "ci-7"
     }
   ]
 }

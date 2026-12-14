@@ -33,8 +33,25 @@
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1796474347,
+  "updated_at": 1797260282,
   "versions": [
+    {
+      "changelog": "ResourcePackCache\r\n\r\n· Refactored this dimension to significantly improve speed\r\n· No longer need the Expire mechanism\r\n· Fixed some minor bugs\r\n\r\nSkinId\r\n\r\n· Added a detection dimension based on SkinId as well as spoof detection, used to detect some defective Alt Managers\r\n\r\nDeviceId,SelfSignedId,ClientRandomId\r\n\r\n· Now stores all historical values instead of only the last value\r\n· Fixed the issue where an empty SelfSignedId was not skipped for association\r\n\r\nNetworkID\r\n\r\n· Added spoof detection: detects spoof behavior where NetworkID remains unchanged but DID/CID/SSID change\r\n\r\nMisc\r\n\r\n· Removed the strict-mode configuration option\r\n· Fixed skipping punishment when the name contains spaces\r\n· IdFormat no longer checks the ClientRandomId format\r\n\r\nResourcePackCache\r\n\r\n· 重构该维度，大幅提升速度\r\n· 不再需要Expire机制\r\n· 修复一些小bug\r\n\r\nSkinId\r\n\r\n· 新增基于SkinId的检测维度以及spoof检测，用于检测部分有缺陷的Alt Manager\r\n\r\nDeviceId,SelfSignedId,ClientRandomId\r\n\r\n· 现在存储历史所有值，而不只是最后一次的值\r\n· 修复空SelfSignedId未跳过关联\r\n\r\nNetworkID\r\n\r\n· 新增spoof检测：检测NetworkID未改变，但DID/CID/SSID改变的Spoof行为\r\n\r\nMisc\r\n\r\n· 删除strict-mode配置选项\r\n· 修复名字里带空格跳过惩罚\r\n· IdFormat不再检查ClientRandomId格式",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "AliasPlus-1.1.4.jar",
+          "primary": true,
+          "sha256": "276b8a8829b9484173082f7a68f6a54f52b98c42a7667d6f8706333cb48bc05d",
+          "size": 2740682,
+          "url": "https://github.com/Theu5er/AliasPlus/releases/download/v1.1.4-preview/AliasPlus-1.1.4.jar"
+        }
+      ],
+      "name": "v1.1.4-preview",
+      "prerelease": true,
+      "published_at": 1797260282,
+      "version": "v1.1.4-preview"
+    },
     {
       "changelog": "v1.1.3\r\nResourcePackCache\r\n-  Fixed the issue where resource packs couldn't be deleted in-game\r\n\r\nResourcePackCache\r\n- 修复在游戏里无法删除资源包问题",
       "downloads": 0,
