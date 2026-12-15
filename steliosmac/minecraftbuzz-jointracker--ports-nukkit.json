@@ -1,0 +1,43 @@
+{
+  "api_version": "2.0.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/64637057?v=4",
+      "name": "steliosmac",
+      "url": "https://github.com/steliosmac"
+    }
+  ],
+  "categories": [],
+  "created_at": 1797341743,
+  "dependencies": [],
+  "description": "# MinecraftBuzz — join tracking plugin\n\nConfirms when a visitor who found your server on [minecraft.buzz](https://minecraft.buzz)\ngoes on to join it for the first time, so your listing shows real new players instead of\nan estimate.\n\n- **No open ports.** The plugin only makes outgoing HTTPS calls to minecraft.buzz.\n- **No player data leaves your server.** Not names, not IDs, not IP addresses. A join is\n  confirmed by comparing one-way codes on your server (see [docs/API.md](https://github.com/steliosmac/minecraftbuzz-jointracker/blob/main/docs/API.md)).\n- **No effect on gameplay or tick rate.** All work runs on the plugin's own thread.\n- **No auto-update, no remote commands.** What you install is what runs.\n\n## Supported servers\n\n| Server | Where to install | File |\n|---|---|---|\n| Spigot, Paper, Purpur, Folia (1.13+; Java 8+) | `plugins/` | `MinecraftBuzz-x.y.z.jar` |\n| BungeeCord, Waterfall | the proxy's `plugins/` only | same jar |\n| Velocity | the proxy's `plugins/` only | same jar |\n| Fabric, NeoForge, Forge, Nukkit, PocketMine-MP | see `ports/` | one per platform |\n\nOn a network, install it **on the proxy and nowhere else**. A server behind a proxy sees\nthe proxy's address for every player unless IP forwarding is on, and the plugin warns in\nthe console when it notices that.\n\nAnything else (custom server software, a gateway of your own): the plugin is a small client\nfor four HTTP calls, documented with test vectors in [docs/API.md](https://github.com/steliosmac/minecraftbuzz-jointracker/blob/main/docs/API.md).\n\n## Setup\n\n1. On minecraft.buzz open your server, press **Join Tracking**, and create a token.\n2. Put the jar in the plugins folder and start the server once.\n3. Paste the token into `plugins/MinecraftBuzz/config.yml` (Velocity:\n   `plugins/minecraftbuzz/config.yml`; other platforms: see the README in `ports/`) and\n   restart.\n4. The Join Tracking page shows \"Connected\" within a few minutes.\n\n`/buzztrack status` (console or operators) shows what the plugin is doing.\n\n## Who counts as a new player\n\nOnly a player's first join is checked. Spigot/Paper know who has played before. A proxy\ndoes not, so for the first 72 hours after installation (`warmup-hours`) the plugin counts\nnobody while it learns who your regulars are. Set `new-after-days: 90` to also count\nplayers returning after 90 days away.\n\n## Shop spend (optional)\n\nWith `track-purchases: true`, a confirmed player's ID and name are shared as one-way codes\nso purchases can be credited to your listing. Report purchases with a Tebex webhook (set up\non the Join Tracking page), with the HTTP API, or from any shop plugin that can run a\nconsole command when something is bought:\n\n    buzztrack purchase <player> <amount> <currency> <transaction-id>\n    buzztrack refund <transaction-id>\n\nOnly the amount and currency are sent, never what was bought. Tell your players before you\nswitch this on; the Join Tracking page has wording you can use.\n\n## Building\n\n    mvn package\n\nNeeds JDK 17 or newer to build (the Velocity API requires it); the jar itself targets\nJava 8. The tests check the hashing against vectors produced by the site's own code.\n\n## Downloads\n\nReady-built files for every supported platform are on your server's **Join Tracking**\npage on minecraft.buzz.\n\n## Licence\n\nMIT, see [LICENSE](https://github.com/steliosmac/minecraftbuzz-jointracker/blob/main/LICENSE).\n\n## Terms\n\nUse of the plugin and API is covered by the\n[Join Tracking terms](https://minecraft.buzz/join-tracking-terms).\n",
+  "detection_confidence": "medium",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/64637057?v=4",
+  "id": "steliosmac/minecraftbuzz-jointracker--ports-nukkit",
+  "license": {
+    "id": "MIT",
+    "name": "MIT License",
+    "url": "https://spdx.org/licenses/MIT.html"
+  },
+  "links": {
+    "discord": "",
+    "homepage": "https://minecraft.buzz",
+    "wiki": ""
+  },
+  "manifest_path": "ports/nukkit/src/main/resources/plugin.yml",
+  "name": "MinecraftBuzz",
+  "pending": true,
+  "primary_target": "nkx",
+  "server_version": "",
+  "source": "https://github.com/steliosmac/minecraftbuzz-jointracker",
+  "stars": 0,
+  "summary": "Join tracking for servers listed on Minecraft.Buzz",
+  "targets": [
+    "nkx",
+    "nkmot"
+  ],
+  "updated_at": 1797342515,
+  "versions": []
+}
