@@ -415,6 +415,11 @@
       "avatar_url": "https://avatars.githubusercontent.com/u/9787438?v=4",
       "name": "OLEGSHA",
       "url": "https://github.com/OLEGSHA"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/136602369?v=4",
+      "name": "OutHimic",
+      "url": "https://github.com/OutHimic"
     }
   ],
   "categories": [],
@@ -628,7 +633,7 @@
   "primary_target": "nkx",
   "server_version": "",
   "source": "https://github.com/plan-player-analytics/Plan",
-  "stars": 1042,
+  "stars": 1043,
   "summary": "Player Analytics plugin for Minecraft Server platforms - View player activity of your server with ease. :calendar:",
   "targets": [
     "nkx",

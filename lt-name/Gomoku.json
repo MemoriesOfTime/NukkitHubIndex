@@ -16,10 +16,17 @@
       "version_range": ""
     }
   ],
-  "description": "# Gomoku - Nukkit 五子棋插件\n\n## 项目概述\nGomoku 是一个为 Nukkit 服务器开发的五子棋插件，它为玩家提供了玩家对战和人机对战两种游戏模式。玩家可以通过命令管理棋盘，选择不同难度的 AI 进行对战。插件包含丰富的实体模型资源，用于展示棋盘、棋子等游戏元素。\n\n## 功能特性\n- **玩家对战**：支持两名玩家在棋盘上进行五子棋对战。\n- **人机对战**：提供简单和困难两种难度的 AI 供玩家选择。\n- **操作简便**：通过视角移动棋子，右键放置棋子。\n- **丰富模型**：使用自定义实体模型展示棋盘、棋子和放置点，增强游戏体验。",
+  "description": "<div align=\"center\">\n  <img src=\"https://raw.githubusercontent.com/lt-name/Gomoku/master/docs/images/hero.jpg\" alt=\"Gomoku plugin preview\" width=\"100%\">\n  <h1>Gomoku</h1>\n  <p>A Gomoku mini-game plugin for Nukkit-MOT: native custom-entity chessboard, three AI difficulty levels, Chinese/English localization, and ready-to-use admin forms.</p>\n</div>\n\n[中文](https://github.com/lt-name/Gomoku/blob/master/docs/README_zh.md) | **English**\n\n## About\n\nGomoku is a Gomoku (Five in a Row) mini-game plugin running on the [Nukkit-MOT](https://github.com/MemoriesOfTime/Nukkit-MOT) server. The board, black and white stones, stone baskets, and placement indicator are all built with Bedrock custom-entity models rather than simple particles or block assemblies. Players play directly on the board in the world, supporting both PvP and three levels of PvE.\n\n## Features\n\n- **PvP**: Two players take turns placing stones on the same board; Black moves first.\n- **PvE**: The player plays Black and can choose from Easy, Medium, and Hard AI.\n- **Immersive controls**: Right-click a stone in a basket to pick it up; the stone follows your view across board intersections, and right-clicking again places it.\n- **Native entity models**: Custom entities implement the board, black/white stones, stone baskets, and placement indicator, with name tags showing the current player and game result.\n- **Rich match feedback**: Placement highlight, winning-stone markers, board status hints, victory/defeat titles, and automatic reset.\n- **Admin form**: Sneak and right-click the board to open the settings UI for resetting the board, switching game modes, and adjusting AI difficulty.\n- **Chinese/English localization**: Automatically switches between Chinese and English based on the player's client language; other languages fall back to Chinese.\n\n## Quick Start\n\n### Requirements\n\n- **Server**: [Nukkit-MOT](https://github.com/MemoriesOfTime/Nukkit-MOT) (`api: Nukkit-MOT`, must support custom entities)\n- **Dependency**: `MemoriesOfTime-GameCore` (required for form UIs)\n\n### Installation\n\n1. Place the compiled `Gomoku-<version>.jar` into the server's `plugins/` directory.\n2. Restart the server.\n\n### Placing the First Board\n\nJoin the game as an OP and run the following command where you want the board to be:\n\n```text\n/gomokuadmin PlaceChessboard\n```\n\nThe board and the black/white stone baskets will be spawned at your current position. Right-click a stone in a basket to start playing.\n\n## Gameplay\n\n### Placing Stones\n\n1. **Pick up a stone**: Right-click the visible stone in the basket of the side whose turn it is (Black moves first).\n   - Each player can control only one stone at a time and cannot manipulate stones of the opponent's color.\n   - If a stone of that color is already controlled by another player, you are prompted to wait for the next game.\n2. **Choose an intersection**: Move your view; the stone aligns with the board plane and snaps to the nearest empty intersection, while a placement marker is shown on the board.\n3. **Confirm placement**: Right-click the stone again to place it; nothing happens if the target intersection is already occupied.\n\n### Rules\n\n- The board is **15 × 15**; the first side to connect **five or more stones** in any direction wins.\n- On a win, the stones in the winning line are shrunk as markers, and the result is shown on both the board name tag and the player's title bar.\n- The board resets automatically about 8 seconds after a game ends; a player who disconnects or moves more than 20 blocks away from the board loses and the board resets.\n- In PvE mode the player plays Black, no stones are spawned in the white basket, and the AI moves automatically after a short random delay.\n- Text shown on the board uses the client language of the Black player (the human player in PvE mode).\n\n### Board Settings\n\nSneak and right-click the board, or have an admin run `/gomokuadmin ConfigChessboard` within 2 blocks, to open the settings form:\n\n- **Reset board**: Clear the current game and stones.\n- **PvP**: Switch to two-player mode and reset the board.\n- **PvE**: Choose an AI difficulty, save, and enter PvE mode.\n\n## AI Difficulty\n\n| ID | Name | Characteristics |\n| --- | --- | --- |\n| `easy` | Easy | Scores shapes around nearby empty points with weighted offense/defense and a bit of randomness; suited to beginners. |\n| `medium` | Medium | Uses a shape evaluation table to score offense/defense for candidate points, prioritizing making fives, blocking fives, and open fours. |\n| `hard` | Hard | Builds on shape evaluation with rush-four / forced-reply search and Alpha-Beta search (transposition table, move ordering, node budget); strongest play. |\n\nAI type IDs are stored in board data; Chinese names saved by older versions are migrated automatically to stable IDs. Adding a new AI only requires registering it in `Main#registerAI` and adding `gomoku.ai.<id>` to the language files.\n\n## Commands and Permissions\n\nMain command: `/gomokuadmin`; permission node: `gomoku.admin`. Every subcommand also requires the executor to have OP.\n\n| Command | Description | Restrictions |\n| --- | --- | --- |\n| `/gomokuadmin PlaceChessboard` | Spawn a board with black/white stone baskets at the current position | OP, in-game |\n| `/gomokuadmin ConfigChessboard` | Open the settings form for the nearest board within 2 blocks | OP, in-game |\n| `/gomokuadmin ClearChessboard` | Remove all board entities within 5 blocks | OP, in-game |\n",
   "detection_confidence": "high",
   "downloads": 0,
-  "gallery": [],
+  "gallery": [
+    {
+      "created": "2026-12-16",
+      "description": "",
+      "title": "Gomoku plugin preview",
+      "url": "https://raw.githubusercontent.com/lt-name/Gomoku/master/docs/images/hero.jpg"
+    }
+  ],
   "icon_url": "https://avatars.githubusercontent.com/u/45508179?v=4",
   "id": "lt-name/Gomoku",
   "license": {
@@ -40,23 +47,23 @@
     "nkmot",
     "pnx"
   ],
-  "updated_at": 1797253821,
+  "updated_at": 1797410794,
   "versions": [
     {
       "changelog": "",
       "downloads": 0,
       "files": [
         {
-          "filename": "Gomoku-0.2.0-SNAPSHOT.jar",
+          "filename": "Gomoku-0.2.0.jar",
           "primary": true,
           "size": 0,
-          "url": "https://motci.cn/job/Gomoku/7/artifact/target/Gomoku-0.2.0-SNAPSHOT.jar"
+          "url": "https://motci.cn/job/Gomoku/9/artifact/target/Gomoku-0.2.0.jar"
         }
       ],
-      "name": "0.2.0-SNAPSHOT",
+      "name": "0.2.0",
       "prerelease": true,
-      "published_at": 1797253830,
-      "version": "ci-7"
+      "published_at": 1797410805,
+      "version": "ci-9"
     }
   ]
 }
