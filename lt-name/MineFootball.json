@@ -1,0 +1,62 @@
+{
+  "api_version": "1.1.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/45508179?v=4",
+      "name": "lt-name",
+      "url": "https://github.com/lt-name"
+    }
+  ],
+  "categories": [],
+  "created_at": 1797508037,
+  "dependencies": [],
+  "description": "# MineFootball\n\nMineFootball 是一个面向 [Nukkit-MOT](https://github.com/MemoriesOfTime/Nukkit-MOT) 的多人足球小游戏插件，支持红蓝两队对抗、机器人补位、踢球/手打两种玩法、主动技能和游戏内可视化球场设置。\n\n## 特性\n\n- 支持在同一世界配置多个球场，默认配置附带 `football_park` 地图中的 4 个球场（主球场 5v5 规格）。\n- 两种玩法模式：`kick` 踢球模式（触碰足球踢球）与 `hand` 手打模式（左键攻击大足球击球）。\n- 红蓝两队自动匹配，满员后自动倒计时开局；支持添加三档难度（`easy` / `normal` / `hard`）的机器人。\n- 玩家技能：疾跑、滑铲、劲射、挑射，均带独立冷却。\n- 足球由服务端权威物理模拟，球门框架和球场围墙会阻挡/反弹。\n- 管理员可在游戏内通过 `/football setup <球场ID>` 可视化放置标记，创建或编辑球场范围、球门、球门尺寸和出生点。\n- 玩家加入球场前的背包、护甲、副手、游戏模式和位置会自动保存，退出或重连后恢复。\n\n## 环境要求\n\n- Nukkit-MOT 服务端\n- Java 17\n\n## 安装\n\n1. 将 `map/football_park/` 整个目录复制到服务端 `worlds/` 下（目录名保持 `football_park`），或使用已有世界并自行修改配置中的世界与坐标。\n2. 将构建出的 `MineFootball-1.0.0.jar` 放入服务端 `plugins/` 目录并启动服务器。\n3. 首次启动会生成 `plugins/MineFootball/config.yml`，其中默认包含 4 个球场配置。\n4. 进入服务器后使用 `/football arenas` 查看球场，使用 `/football join <球场ID> <red|blue>` 加入比赛。\n\n> 世界出生点与地图说明见 [map/README.md](https://github.com/lt-name/MineFootball/blob/main/map/README.md)。地图预览：![football_park](https://raw.githubusercontent.com/lt-name/MineFootball/main/map/football_park_preview.png)\n\n## 默认球场\n\n默认配置对应 `map/football_park` 世界中的 4 个球场（地面高度 `Y=64`，球门默认 `7×3`）：\n\n| 球场 ID | 名称 | 中心坐标 | 长轴 | 长 × 宽 |\n| --- | --- | --- | --- | --- |\n| `main` | 主球场 | `0.5, 64.0, 0.5` | X | 160 × 104 |\n| `park` | 公园球场 | `158.5, 64.0, 0.5` | Z | 120 × 76 |\n| `training` | 训练球场 | `0.5, 64.0, 126.5` | X | 100 × 60 |\n| `court` | 街角球场 | `158.5, 64.0, 126.5` | Z | 80 × 48 |\n\n## 命令与权限\n\n主命令为 `/football`，别名 `/fb`。\n\n| 命令 | 说明 | 权限 |\n| --- | --- | --- |\n| `/football help` | 查看帮助 | `minefootball.command` |\n| `/football join [球场] [red\\|blue]` | 加入球场队伍（省略参数时自动选择） | `minefootball.command` |\n| `/football leave` | 离开当前队伍并恢复加入前状态 | `minefootball.command` |\n| `/football arenas` | 查看所有球场与状态 | `minefootball.command` |\n| `/football list <球场>` | 查看球场两队成员 | `minefootball.command` |\n| `/football status <球场>` | 查看球场状态与比分 | `minefootball.command` |\n| `/football start <球场>` | 开始比赛 | `minefootball.admin` |\n| `/football stop <球场>` | 终止比赛 | `minefootball.admin` |\n| `/football bot add <球场> <red\\|blue> [easy\\|normal\\|hard] [数量]` | 添加机器人 | `minefootball.admin` |\n| `/football bot remove <球场> <red\\|blue> [数量]` | 移除机器人 | `minefootball.admin` |\n| `/football bot clear <球场>` | 清除球场所有机器人 | `minefootball.admin` |\n| `/football setup <球场ID>` | 可视化创建/编辑球场 | `minefootball.admin` |\n| `/football setcenter <球场ID>` | 将球场中心设为当前位置 | `minefootball.admin` |\n| `/football mode <球场> <kick\\|hand>` | 切换玩法模式 | `minefootball.admin` |\n| `/football test <球场> [秒数]` | 管理员诊断：机器人对打测试 | `minefootball.admin` |\n| `/football reload` | 重载配置 | `minefootball.admin` |\n\n权限节点：\n\n- `minefootball.command`：默认所有玩家拥有。\n- `minefootball.admin`：默认 OP 拥有；同时拥有绕过球场范围内方块保护的能力。\n\n## 配置\n\n- `plugins/MineFootball/config.yml`：球场列表（`arenas.<ID>.*`）与通用比赛规则（`match.*`）。每个球场可配置 `name`、`world`、`center`、`axis`、`length`、`width`、`goal-width`、`goal-height`、`mode`，以及可选的 `goals` 和 `spawns`。\n- `mode: kick`（默认）：普通大小足球，玩家触碰足球即踢球。\n- `mode: hand`：足球放大到约 3.6 格直径，左键攻击击球，撞墙反弹；不提供劲射/挑射技能物品。\n- 加入队伍时玩家原背包、护甲、副手、游戏模式与位置保存在 `plugins/MineFootball/playerdata/<UUID>.json`，退出、重连或插件卸载时恢复并删除存档文件。请确保插件数据目录可写。\n- 球场范围内的非管理员玩家禁止放置/破坏方块。\n\n## 资源包\n\n插件 jar 内置了足球与球门的服务端资源包（`src/main/resources/assets/resource_pack`），包含实体定义、模型、动画、渲染控制器和贴图。若客户端未正常显示模型/动画，请确认服务端已向客户端发送该资源包且客户端版本满足资源包 `min_engine_version` 要求。\n\n## 许可\n\nCopyright 2026 LT_Name\n\n本项目代码及随附的地图与资源包（`map/`、`src/main/resources/assets/`）采用 [Apache License 2.0](https://github.com/lt-name/MineFootball/blob/main/LICENSE) 授权，你可以自由使用、修改、分发和商用，需保留版权与许可声明并标注修改。\n\nNukkit-MOT 服务端本身采用 LGPL-3.0 授权，不属于本项目许可范围。\n",
+  "detection_confidence": "medium",
+  "downloads": 0,
+  "gallery": [
+    {
+      "created": "2026-12-17",
+      "description": "",
+      "title": "football_park",
+      "url": "https://raw.githubusercontent.com/lt-name/MineFootball/main/map/football_park_preview.png"
+    }
+  ],
+  "icon_url": "https://avatars.githubusercontent.com/u/45508179?v=4",
+  "id": "lt-name/MineFootball",
+  "license": {
+    "id": "Apache-2.0",
+    "name": "Apache License 2.0",
+    "url": "https://spdx.org/licenses/Apache-2.0.html"
+  },
+  "links": null,
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "MineFootball",
+  "primary_target": "nkx",
+  "server_version": "",
+  "source": "https://github.com/lt-name/MineFootball",
+  "stars": 0,
+  "summary": "MineFootball plugin",
+  "targets": [
+    "nkx",
+    "nkmot"
+  ],
+  "updated_at": 1797511852,
+  "versions": [
+    {
+      "changelog": "",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "MineFootball-1.0.0-SNAPSHOT.jar",
+          "primary": true,
+          "size": 0,
+          "url": "https://motci.cn/job/MineFootball/2/artifact/target/MineFootball-1.0.0-SNAPSHOT.jar"
+        }
+      ],
+      "name": "1.0.0-SNAPSHOT",
+      "prerelease": true,
+      "published_at": 1797511863,
+      "version": "ci-2"
+    }
+  ]
+}

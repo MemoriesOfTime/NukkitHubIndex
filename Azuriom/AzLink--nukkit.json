@@ -1,0 +1,502 @@
+{
+  "api_version": "1.0.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/30863452?v=4",
+      "name": "MrMicky-FR",
+      "url": "https://github.com/MrMicky-FR"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/14856114?v=4",
+      "name": "MaximeMichaud",
+      "url": "https://github.com/MaximeMichaud"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/41928812?v=4",
+      "name": "nickuc",
+      "url": "https://github.com/nickuc"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/71191102?v=4",
+      "name": "RealBauHD",
+      "url": "https://github.com/RealBauHD"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/47866030?v=4",
+      "name": "DenisMihnuk",
+      "url": "https://github.com/DenisMihnuk"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/51682613?v=4",
+      "name": "hanaemercier",
+      "url": "https://github.com/hanaemercier"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/44037970?v=4",
+      "name": "hugoocoding",
+      "url": "https://github.com/hugoocoding"
+    }
+  ],
+  "categories": [],
+  "created_at": 1573953901,
+  "dependencies": [],
+  "description": "# AzLink\n\n[![Tests](https://img.shields.io/github/actions/workflow/status/Azuriom/AzLink/build.yml?branch=master&style=flat-square)](https://github.com/Azuriom/AzLink/actions/workflows/build.yml)\n[![Chat](https://img.shields.io/discord/625774284823986183?color=5865f2&label=Discord&logo=discord&logoColor=fff&style=flat-square)](https://azuriom.com/discord)\n\nAzLink is a plugin to link a Minecraft or Hytale server or proxy with [Azuriom](https://azuriom.com/).\n\nThis plugin currently supports the following platforms:\n* [Bukkit/Spigot/Paper/Folia](https://papermc.io/)\n* [BungeeCord](https://github.com/SpigotMC/BungeeCord)\n* [Sponge](https://www.spongepowered.org/)\n* [Velocity](https://velocitypowered.com/)\n* [Nukkit](https://cloudburstmc.org/articles/)\n* [Hytale](https://hytale.com/)\n* [Fabric](https://fabricmc.net/)\n* [Forge](https://files.minecraftforge.net/)\n* [NeoForge](https://neoforged.net/)\n\n> [!NOTE]\n> Code for Fabric, Forge and NeoForge versions of AzLink is available in the [dev/mods branch](https://github.com/Azuriom/AzLink/tree/dev/mods).\n\n## Setup\n\n### Download\n\nThe latest version of AzLink can be downloaded from [AzLink download page](https://azuriom.com/en/azlink).\n\n## Installation\n\nDownload AzLink, add it to the `plugins` or `mods` folder of your server, and restart your server.\n\n## Building\n\nAzLink uses [Gradle](https://gradle.org/) for dependency management and builds.\n\nJava **25** JDK or newer is required.\n\n### Compiling from source\n\n```sh\n./gradlew build\n```\n\nThe output JAR files are located in `universal/build/libs` and `universal-legacy/build/libs`.\n\n## PlaceholderAPI Placeholders\n\nOn Bukkit-based servers (Spigot, Paper, Folia, ...), AzLink supports [PlaceholderAPI](https://placeholderapi.com/).\n\nBy default, the available placeholders are:\n* `%azlink_money%`: the amount of money the player has on the Azuriom website\n\nWhen the shop and/or vote plugins are installed on your Azuriom website, the integration can be enabled in the `config.yml` of the plugin.\n\n### Vote Placeholders\n* `%azlink_vote_can_total%`: number of vote sites the player can currently vote on\n* `%azlink_vote_can_[id]%`: whether the player can vote on vote site with given ID\n* `%azlink_vote_can_[id]_delay%`: delay before player can vote on vote site with given ID\n* `%azlink_vote_can_[id]_timestamp%`: date and time when player can vote on vote site with given ID\n* `%azlink_vote_user_votes%`: number of votes the player has made this month\n* `%azlink_vote_user_position%`: player's position in current month vote ranking\n* `%azlink_vote_sites_count%`: number of vote sites enabled on the website\n* `%azlink_vote_sites_[id]_name%`: name of vote site with given ID\n* `%azlink_vote_sites_[id]_url%`: URL of vote site with given ID\n* `%azlink_vote_top_[position]_name%`: name of player at given position in vote ranking\n* `%azlink_vote_top_[position]_votes%`: vote count of player at given position in ranking\n* `%azlink_vote_goal_progress%`: number of votes currently counted toward the monthly vote goal\n* `%azlink_vote_goal_target%`: total number of votes required to reach the monthly vote goal\n* `%azlink_vote_goal_percentage%`: percentage progress toward the monthly vote goal\n* `%azlink_vote_goal_progressbar%`: progress bar of recent votes toward the monthly vote goal\n\n### Shop Placeholders\n* `%azlink_shop_goal_progress%`: current progress of the shop goal this month\n* `%azlink_shop_goal_total%`: total amount of the shop goal this month\n* `%azlink_shop_goal_percentage%`: percentage progress of the shop goal this month\n* `%azlink_shop_goal_progressbar%`: progress bar of the shop goal this month\n* `%azlink_shop_top_[position]_name%`: name of top customer at given position this month\n* `%azlink_shop_top_[position]_amount%`: amount spent by top customer at given position\n* `%azlink_shop_top_[position]_currency%`: currency of top customer at given position\n* `%azlink_shop_recent_[position]_name%`: name of recent purchase at given position\n* `%azlink_shop_recent_[position]_amount%`: amount of recent purchase at given position\n* `%azlink_shop_recent_[position]_currency%`: currency of recent purchase at given position\n* `%azlink_shop_recent_[position]_timestamp%`: date and time of recent purchase at given position\n",
+  "detection_confidence": "medium",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/54335565?v=4",
+  "id": "Azuriom/AzLink--nukkit",
+  "license": {
+    "id": "MIT",
+    "name": "MIT License",
+    "url": "https://spdx.org/licenses/MIT.html"
+  },
+  "links": {
+    "discord": "",
+    "homepage": "https://azuriom.com",
+    "wiki": ""
+  },
+  "manifest_path": "nukkit/src/main/resources/nukkit.yml",
+  "name": "AzLink",
+  "primary_target": "nkx",
+  "server_version": "",
+  "source": "https://github.com/Azuriom/AzLink",
+  "stars": 31,
+  "summary": "The plugin to link your Azuriom website with your server",
+  "targets": [
+    "nkx",
+    "nkmot",
+    "pnx"
+  ],
+  "updated_at": 1790794343,
+  "versions": [
+    {
+      "changelog": "## Changelog\r\n\r\n- Update Hytale version\r\n- Fix nLogin error on unregister",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "AzLink-1.3.13.jar",
+          "primary": true,
+          "sha256": "4d51f7fbcfaa0b9e61c2caf8ee2be193cb93c80fb1f4b4a01052b4841f3381de",
+          "size": 185055,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.13/AzLink-1.3.13.jar"
+        },
+        {
+          "filename": "AzLink-Legacy-1.3.13.jar",
+          "primary": false,
+          "sha256": "aedb62506fe9c5eed7151c2bb2e70c62a775bec68c652e1d4ebcdbf7279fb295",
+          "size": 3946884,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.13/AzLink-Legacy-1.3.13.jar"
+        }
+      ],
+      "name": "AzLink 1.3.13",
+      "prerelease": false,
+      "published_at": 1780161857,
+      "version": "v1.3.13"
+    },
+    {
+      "changelog": "## Changelog\r\n\r\n* Add vote goal placeholders (#61 by @hugoocoding)\r\n* Update Hytale server version (f50e425a44c2eaa98803a8bf8a493fb6e7487351)",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "AzLink-1.3.12.jar",
+          "primary": true,
+          "sha256": "97efcbaf3a0b3f092f028fce381846df37e58442470be1066a1bdabe7d928020",
+          "size": 185104,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.12/AzLink-1.3.12.jar"
+        },
+        {
+          "filename": "AzLink-Legacy-1.3.12.jar",
+          "primary": false,
+          "sha256": "d1baf2945ae1c8d794cac91102b007cd3a2355dc5020379293cdd245e1fcc522",
+          "size": 3946933,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.12/AzLink-Legacy-1.3.12.jar"
+        }
+      ],
+      "name": "AzLink 1.3.12",
+      "prerelease": false,
+      "published_at": 1776101927,
+      "version": "v1.3.12"
+    },
+    {
+      "changelog": "## Changelog\r\n\r\n* Removed warning about `IncludesAssetPack` on Hytale",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "AzLink.jar",
+          "primary": true,
+          "sha256": "17a3c20645fcbf29fe24d3ce2f5ec58fd9e8a3b10455c6b478443ba6c55a680a",
+          "size": 182729,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.11/AzLink.jar"
+        },
+        {
+          "filename": "AzLink-Legacy.jar",
+          "primary": false,
+          "sha256": "0620a596f4ee724bd83207760ce98f3cec5940187f1698a24bcbd445afa0b8ff",
+          "size": 3944557,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.11/AzLink-Legacy.jar"
+        }
+      ],
+      "name": "AzLink 1.3.11",
+      "prerelease": false,
+      "published_at": 1774825782,
+      "version": "v1.3.11"
+    },
+    {
+      "changelog": "## Changelog\r\n\r\n* Add Hytale support",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "AzLink.jar",
+          "primary": true,
+          "sha256": "d434134ea2b0a9e7bc0d832e50e7f5182602d4b1617d31026f972e498dda0c51",
+          "size": 182757,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.10/AzLink.jar"
+        },
+        {
+          "filename": "AzLink-Legacy.jar",
+          "primary": false,
+          "sha256": "f2f8ac06226f6fa8dcb9bff3ed0a69daa97cab41b11204789a7c3128bbfbbc7e",
+          "size": 3944585,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.10/AzLink-Legacy.jar"
+        }
+      ],
+      "name": "AzLink 1.3.10",
+      "prerelease": false,
+      "published_at": 1768926120,
+      "version": "v1.3.10"
+    },
+    {
+      "changelog": "## Changelog\r\n\r\n* PlaceholderAPI placeholders for shop and vote\r\n\r\nNew section in `config.yml` for Bukkit-based servers:\r\n```yaml\r\n# When PlaceholderAPI is installed, AzLink will register some placeholders\r\n# that can be used in the server.\r\nplaceholders:\r\n  # By default, %azlink_money% is registered and can be used to get the player's money.\r\n  # If the Shop plugin is installed on the website, you can enable the shop placeholders.\r\n  # The available placeholders are listed on https://github.com/Azuriom/AzLink#shop-placeholders\r\n  shop: false\r\n\r\n  # If the vote plugin is installed on the website, you can enable the vote placeholders.\r\n  # The available placeholders are listed on https://github.com/Azuriom/AzLink#vote-placeholders\r\n  vote: false\r\n\r\n  # Duration format with placeholders for hours, minutes, and seconds.\r\n  # Use %H/%M/%S for zero-padded (e.g. 03, 12) and %h/%m/%s for non-padded (e.g. 3, 12).\r\n  # Example: \"%H:%M:%S\" for \"01:30:05\", and \"%h h %m m %s s\" for \"1 h 30 m 5 s\".\r\n  duration-format: \"%H:%M:%S\"\r\n```",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "AzLink.jar",
+          "primary": true,
+          "sha256": "b32b55d7080e28767e47027ab8b62c88d32104ba3d4a63a210fffe82e8a93444",
+          "size": 154186,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.9/AzLink.jar"
+        },
+        {
+          "filename": "AzLink-Legacy.jar",
+          "primary": false,
+          "sha256": "4063e3ae8256cf49f571e7b6d3d3f166467f8ff83eb42f801e180260460dd8a8",
+          "size": 3876364,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.9/AzLink-Legacy.jar"
+        }
+      ],
+      "name": "AzLink 1.3.9",
+      "prerelease": false,
+      "published_at": 1756401043,
+      "version": "v1.3.9"
+    },
+    {
+      "changelog": "## Changelog\r\n\r\n* Fixed `FileAlreadyExistsException` after server upgrade",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "AzLink.jar",
+          "primary": true,
+          "size": 133099,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.8/AzLink.jar"
+        },
+        {
+          "filename": "AzLink-Legacy.jar",
+          "primary": false,
+          "size": 3586372,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.8/AzLink-Legacy.jar"
+        }
+      ],
+      "name": "AzLink 1.3.8",
+      "prerelease": false,
+      "published_at": 1739603960,
+      "version": "v1.3.8"
+    },
+    {
+      "changelog": "## Changelog\r\n\r\n* Fix `IllegalStateException: Accessing entity state off owning region's thread` on Folia servers\r\n* Specify `Accept` header to `application/json` for HTTP requests",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "AzLink.jar",
+          "primary": true,
+          "size": 133099,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.7/AzLink.jar"
+        },
+        {
+          "filename": "AzLink-Legacy.jar",
+          "primary": false,
+          "size": 3586369,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.7/AzLink-Legacy.jar"
+        }
+      ],
+      "name": "AzLink 1.3.7",
+      "prerelease": false,
+      "published_at": 1726401223,
+      "version": "v1.3.7"
+    },
+    {
+      "changelog": "## Changelog\r\n* Fix error during first AzLink initialization on modern Paper servers\r\n* Avoid remapping on Paper 1.20.6/1.21 servers\r\n* Automatically update passwords with nLogin (#44)",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "AzLink.jar",
+          "primary": true,
+          "size": 133019,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.6/AzLink.jar"
+        },
+        {
+          "filename": "AzLink-Legacy.jar",
+          "primary": false,
+          "size": 3586291,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.6/AzLink-Legacy.jar"
+        }
+      ],
+      "name": "AzLink 1.3.6",
+      "prerelease": false,
+      "published_at": 1722279298,
+      "version": "v1.3.6"
+    },
+    {
+      "changelog": "## Changelog\r\n\r\n* Correct HTTP redirects behavior\r\n* Add nLogin integration (#37)\r\n* Async requests for SkinsRestorer",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "AzLink.jar",
+          "primary": true,
+          "size": 132197,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.5/AzLink.jar"
+        },
+        {
+          "filename": "AzLink-Legacy.jar",
+          "primary": false,
+          "size": 3585489,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.5/AzLink-Legacy.jar"
+        }
+      ],
+      "name": "AzLink 1.3.5",
+      "prerelease": false,
+      "published_at": 1711660166,
+      "version": "v1.3.5"
+    },
+    {
+      "changelog": "## Changelog\r\n\r\n* SkinsRestorer integration for BungeeCord, Sponge and Velocity\r\n* Fabric 1.20.4 support",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "AzLink.jar",
+          "primary": true,
+          "size": 125350,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.4/AzLink.jar"
+        },
+        {
+          "filename": "AzLink-Legacy.jar",
+          "primary": false,
+          "size": 3578676,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.4/AzLink-Legacy.jar"
+        }
+      ],
+      "name": "AzLink 1.3.4",
+      "prerelease": false,
+      "published_at": 1703500936,
+      "version": "v1.3.4"
+    },
+    {
+      "changelog": "## Changelog\r\n* SkinRestorer v15 support\r\n* Updated `UserManager#editMoney` method signature\r\n* Increased HTTP read timeout from 1 second to 5 seconds",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "AzLink.jar",
+          "primary": true,
+          "size": 118240,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.3/AzLink.jar"
+        },
+        {
+          "filename": "AzLink-Legacy.jar",
+          "primary": false,
+          "size": 3571557,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.3/AzLink-Legacy.jar"
+        }
+      ],
+      "name": "AzLink 1.3.3",
+      "prerelease": false,
+      "published_at": 1701420642,
+      "version": "v1.3.3"
+    },
+    {
+      "changelog": "## Changelog\r\n* Fixed instant commands on Minecraft 1.20.2 (78f717fb480e468e37aa65773519b34822817e03)",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "AzLink.jar",
+          "primary": true,
+          "size": 116697,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.2/AzLink.jar"
+        },
+        {
+          "filename": "AzLink-Legacy.jar",
+          "primary": false,
+          "size": 3570018,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.2/AzLink-Legacy.jar"
+        }
+      ],
+      "name": "AzLink 1.3.2",
+      "prerelease": false,
+      "published_at": 1697910000,
+      "version": "v1.3.2"
+    },
+    {
+      "changelog": "## Changelog\r\n* SkinRestorer integration on Bukkit\r\n* LimboAuth integration on Velocity\r\n* Automatic password update with AuthMe on Bukkit",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "AzLink.jar",
+          "primary": true,
+          "size": 114520,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.1/AzLink.jar"
+        },
+        {
+          "filename": "AzLink-Legacy.jar",
+          "primary": false,
+          "size": 3515966,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.1/AzLink-Legacy.jar"
+        }
+      ],
+      "name": "AzLink 1.3.1",
+      "prerelease": false,
+      "published_at": 1689686609,
+      "version": "v1.3.1"
+    },
+    {
+      "changelog": "* Add support for [FabricMC](https://fabricmc.net/) 1.20",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "AzLink.jar",
+          "primary": true,
+          "size": 108527,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.0/AzLink.jar"
+        },
+        {
+          "filename": "AzLink-Legacy.jar",
+          "primary": false,
+          "size": 3510009,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.3.0/AzLink-Legacy.jar"
+        }
+      ],
+      "name": "AzLink 1.3.0",
+      "prerelease": false,
+      "published_at": 1686169574,
+      "version": "v1.3.0"
+    },
+    {
+      "changelog": "## Changelog\r\n* Added in-game money management (da1b6ab2f44995915518f596ba888223f489bfed)",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "AzLink.jar",
+          "primary": true,
+          "size": 107297,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.2.1/AzLink.jar"
+        },
+        {
+          "filename": "AzLink-Legacy.jar",
+          "primary": false,
+          "size": 3509802,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.2.1/AzLink-Legacy.jar"
+        }
+      ],
+      "name": "AzLink 1.2.1",
+      "prerelease": false,
+      "published_at": 1677417426,
+      "version": "v1.2.1"
+    },
+    {
+      "changelog": "## Changelog\r\n\r\n### Improved\r\n* Added random start delay to prevent high load on shared hosts\r\n* Refactored HTTP client and removed OkHttp dependency",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "AzLink.jar",
+          "primary": true,
+          "size": 103694,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.2.0/AzLink.jar"
+        },
+        {
+          "filename": "AzLink-Legacy.jar",
+          "primary": false,
+          "size": 3506155,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.2.0/AzLink-Legacy.jar"
+        }
+      ],
+      "name": "AzLink 1.2.0",
+      "prerelease": false,
+      "published_at": 1672425359,
+      "version": "v1.2.0"
+    },
+    {
+      "changelog": "Improve compatibility information for instant commands on Spigot 1.19",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "AzLink.jar",
+          "primary": true,
+          "size": 647056,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.1.2/AzLink.jar"
+        },
+        {
+          "filename": "AzLink-Legacy.jar",
+          "primary": false,
+          "size": 3990237,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.1.2/AzLink-Legacy.jar"
+        }
+      ],
+      "name": "AzLink 1.1.2",
+      "prerelease": false,
+      "published_at": 1657999349,
+      "version": "v1.1.2"
+    },
+    {
+      "changelog": "* Added `%azlink_money%` placeholder for [PlaceholderAPI](https://placeholderapi.com/) on Bukkit - **requires Azuriom v1.0.1 or higher** (231fb68807bcfdb322c3ed07cd620d55346cc435)\r\n* Improved vanish detection on Bukkit (41a53361e8c24c95493538e1fd2b6de23d712a00)",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "AzLink.jar",
+          "primary": true,
+          "size": 646828,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.0.1/AzLink.jar"
+        },
+        {
+          "filename": "AzLink-Legacy.jar",
+          "primary": false,
+          "size": 3989990,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.0.1/AzLink-Legacy.jar"
+        }
+      ],
+      "name": "AzLink 1.0.1",
+      "prerelease": false,
+      "published_at": 1648239332,
+      "version": "v1.0.1"
+    },
+    {
+      "changelog": "This version is compatible with both Azuriom v0.x and Azuriom v1.x",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "AzLink.jar",
+          "primary": true,
+          "size": 645578,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.1.O/AzLink.jar"
+        },
+        {
+          "filename": "AzLink-Legacy.jar",
+          "primary": false,
+          "size": 3988738,
+          "url": "https://github.com/Azuriom/AzLink/releases/download/v1.1.O/AzLink-Legacy.jar"
+        }
+      ],
+      "name": "AzLink 1.1.0",
+      "prerelease": false,
+      "published_at": 1647185883,
+      "version": "v1.1.O"
+    }
+  ]
+}
