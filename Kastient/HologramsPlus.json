@@ -1,0 +1,68 @@
+{
+  "api_version": "1.0.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/263225633?v=4",
+      "name": "Kastient",
+      "url": "https://github.com/Kastient"
+    }
+  ],
+  "categories": [],
+  "created_at": 1797578816,
+  "dependencies": [
+    {
+      "dependency_type": "optional",
+      "plugin_id": "EconomyAPI",
+      "version_range": ""
+    }
+  ],
+  "description": "# HologramsPlus\n\n[Русский](https://github.com/Kastient/HologramsPlus/blob/main/README.ru.md) · [Download plugin 1.0.0](https://github.com/Kastient/HologramsPlus/releases/download/v1.0.0/HologramsPlus-1.0.0.jar) · [Download resource pack](https://github.com/Kastient/HologramsPlus/releases/download/v1.0.0/HologramsPlus.mcpack)\n\nCreate floating signs and custom tables on Lumi and Nukkit-MOT. Set column widths, text alignment, background color and opacity for each table. Mount it on a wall or let it turn to face each player.\n\n![A table with translucent columns on the left and a purple balance leaderboard without a background on the right](https://raw.githubusercontent.com/Kastient/HologramsPlus/main/docs/images/holograms.png)\n\n[Build the red table on the left](#red-table-from-the-screenshot) · [Get the YAML](https://raw.githubusercontent.com/Kastient/HologramsPlus/main/docs/examples/en/red-table.yml) · [Download the background resource pack](https://github.com/Kastient/HologramsPlus/releases/download/v1.0.0/HologramsPlus.mcpack)\n\n## Install\n\n1. Use Java 21. Put `HologramsPlus-1.0.0.jar` in `plugins/`.\n2. **For translucent backgrounds, download [HologramsPlus.mcpack](https://github.com/Kastient/HologramsPlus/releases/download/v1.0.0/HologramsPlus.mcpack) separately** and put it in `resource_packs/`. Text, HEX colors and gradients work without the pack.\n3. Install EconomyAPI for balance data. Restart the server and accept the resource pack when you join.\n\n## Your first hologram\n\nAs an in-game operator, run `/holo create welcome` where you want the center of the sign. Step back a few blocks. In `plugins/HologramsPlus/holograms/welcome.yml`, replace the `lines` section.\n\n```yaml\nlines:\n  - '<gradient:#B183FF:#F1DDFF:#B183FF>Welcome</gradient>'\n  - '&fYour balance  &#FFD572%player_balance_short%'\n```\n\nEach hologram has its own YAML file. Saving updates the display automatically. To apply changes manually, set `auto-reload: false` in `config.yml` and use `/holo reload`.\n\n## Rotation and size\n\n| `rotation` | How the sign moves |\n| --- | --- |\n| `fixed` | Keeps the angles you set. Use this for wall signs. |\n| `horizontal` | Turns toward each viewer and stays upright even when they fly above it. |\n| `full` | Turns and tilts toward each viewer at eye level. |\n\nEdit the existing settings in the same file. Only `fixed` uses `yaw` and `pitch`.\n\n```yaml\nrotation: fixed\nyaw: 90            # Turn in degrees\npitch: 0           # Tilt in degrees\nscale: 1.0         # Text size multiplier\nview-distance: 32  # Visible range in blocks\nline-spacing: 1.35 # Space between lines\nshadow: true       # Text shadow\n```\n\nFor a straight wall, try 0°, 90°, 180° or 270° for `yaw`. If the sign faces the wall, add 180°. Run `/holo move welcome` to bring the sign to you. Adjust `x`, `y` and `z` to position its center precisely.\n\n## Red table from the screenshot\n\n**Translucent columns require [HologramsPlus.mcpack](https://github.com/Kastient/HologramsPlus/releases/download/v1.0.0/HologramsPlus.mcpack).** Download it separately, put it in the server’s `resource_packs/` folder, restart the server and accept the pack when you join.\n\nChoose one of these ready-to-use files.\n\n| File | What players see |\n| --- | --- |\n| [red-table.yml](https://github.com/Kastient/HologramsPlus/blob/main/docs/examples/en/red-table.yml) | The layout on the left with English headings. Names, scores and the footer are static. Version 1.0.0 does not track kills. [Use the original Russian labels](https://github.com/Kastient/HologramsPlus/blob/main/docs/examples/ru/red-table.yml) to match the screenshot exactly. |\n| [red-balance.yml](https://github.com/Kastient/HologramsPlus/blob/main/docs/examples/en/red-balance.yml) | The same red table with live EconomyAPI data. Each viewer sees their own rank and balance in the footer. |\n\n1. Create `plugins/HologramsPlus/holograms/red-table.yml` and paste the complete example below. For live balances, download `red-balance.yml` from the table above into the same folder instead. Run `/holo reload`. The file already defines the hologram ID, so skip `/holo create`.\n2. Stand where you want the center of the table. Run `/holo move red-table` or `/holo move red-balance` to match the file you chose.\n3. Change the first `enabled: false` to `enabled: true`. The move command sets the angle, so set `yaw: 90` and `pitch: 0` after moving to match the screenshot’s orientation. Adjust `yaw` for your wall and save. Run `/holo reload` again if automatic reload is disabled.\n\n### Complete red-table.yml\n\n```yaml\n# Static sample from the screenshot. This table does not track kills.\n# Translucent backgrounds require HologramsPlus.mcpack.\n# Run /holo move red-table, then set the first enabled below to true.\nid: 'red-table'\nenabled: false\nworld: 'world'\nx: 0\ny: 80\nz: 0\nrotation: fixed\nyaw: 90.0\npitch: 0.0\nscale: 0.75\nview-distance: 32\nline-spacing: 1.35\nshadow: true\n\nbackground:\n  enabled: true\n  mode: columns\n  color: '#000000'\n  opacity: 100\n  corners: square\n\nno-background: [1, 2]\ncolumns: [24, 102, 122]\ntable:\n  align: [center, center, left]\n  gap: 2\n  title-scale: 2\n  header: true\n  header-opacity: 60\n  body-opacity: 35\n  padding: 0\n\nlines:\n  - '&#EA353BTop Kills'\n  - '&#A8A4A4All time'\n  - '&#F4F4F4# | &#F4F4F4Player | &#F4F4F4Kills'\n  - '&#E33A41#1 | &#DE343ASnowDrift | &#FF747B☠ 65'\n  - '&#E33A41#2 | &#DE343AJunoLite | &#FF747B☠ 62'\n  - '&#E33A41#3 | &#DE343AWindrush | &#FF747B☠ 58'\n  - '&#E33A41#4 | &#DE343AKirimo | &#FF747B☠ 41'\n  - '&#E33A41#5 | &#DE343AFrostVale | &#FF747B☠ 21'\n  - '&#E33A41#6 | &#DE343AMistByte | &#FF747B☠ 18'\n  - '&#E33A41#7 | &#DE343ALunarTide | &#FF747B☠ 14'\n  - '&#E33A41#8 | &#DE343ALumaSky | &#FF747B☠ 4'\n  - '&#E33A41#9 | &#DE343AKAST1ENT | &#FF747B☠ 2'\n  - '&#E33A41#10 | &#DE343AMiraSolo | &#FF747B☠ 1'\n  - ''\n  - '&#E33A41#9 | &#FAFAFAKAST1ENT | &#FF747B☠ 2'\n```\n\n### How the layout works\n\n`columns: [24, 102, 122]` sets the minimum column widths in pixels. The rank and name are centered, and the score is left-aligned. Set `gap: 2` for a two-pixel gap and `title-scale: 2` to double the title size. Use `no-background: [1, 2]` to leave the first two lines clear.\n\nFor the look in the screenshot, use `mode: columns`, `color: '#000000'`, `opacity: 100` and `corners: square` under `background`. Under `table`, set `header-opacity: 60` and `body-opacity: 35` for a darker header and lighter rows. The wood behind the text is an in-game wall.\n\nEach item under `lines` is one row. Two `|` separators split a row into rank, name and score. The first row with separators becomes the header. The blank line `- ''` leaves a gap before the footer.\n\n### Hide backgrounds while keeping the text\n\n**An entire row.** Count items under `lines` from 1, including blank rows. The title and subtitle are 1 and 2, the header is 3, first place is 4, the blank row is 14 and the footer is 15. To clear the first-place row as well, replace the existing `no-background` setting.\n\n```yaml\nno-background: [1, 2, 4]\n```\n\nTo clear the title, subtitle and footer instead, use `no-background: [1, 2, 15]`.\n\n**Just one name.** Restore `no-background: [1, 2]` and replace the first-place row. Put `<no-bg>` at the start of the cell before the color code. The rank and score keep their backgrounds.\n\n```yaml\n  - '&#E33A41#1 | <no-bg>&#DE343ASnowDrift | &#FF747B☠ 65'\n```\n\n**The whole table.** Set `enabled: false` under `background`. Keep the top-level `enabled: true` so the hologram stays visible.\n\n## Balance leaderboard\n\nStand where you want the table and run `/holo move balance`. Open `plugins/HologramsPlus/holograms/balance.yml` and set the top-level `enabled: true`. The [top 10 example](https://github.com/Kastient/HologramsPlus/blob/main/src/main/resources/holograms/balance.yml) starts disabled.\n\nUnder `background`, set `enabled: true` and choose a `mode`. Use `columns` for continuous columns, `lines` for separate rows or `full` for one panel. For the column layout, adjust opacity in the same file.\n\n| Setting | Default | Controls |\n| --- | --- | --- |\n| `table.header-opacity` | 60% | Column headings |\n| `table.body-opacity` | 35% | Top 10 rows and the viewer’s own row |\n| `background.opacity` | 100% | Overall opacity. Set it to `50` to halve both values. |\n\nLower values let more of the wall show through.\n\n[All six placeholders](https://github.com/Kastient/HologramsPlus/blob/main/src/main/resources/placeholders.txt) use EconomyAPI. Replace the final number in `%bal_top_name_1%` and `%bal_top_short_1%` with the rank you want. Amounts already include the currency symbol.\n\n## Operator commands\n\n| Command | Action |\n| --- | --- |\n| `/holo create <id>` | Create a sign at eye level |\n| `/holo move <id>` | Bring a sign to you |\n| `/holo tp <id>` | Teleport near a sign |\n| `/holo delete <id>` | Move its file to `archive/` |\n| `/holo list` | Show all IDs |\n| `/holo reload` | Reload YAML and font glyphs |\n\n## Build and contribute\n\nRun `./gradlew clean build` or `gradlew.bat clean build` on Windows. The JAR goes to `build/libs/` and the pack to `build/packs/`. The build runs configuration and rendering tests. `PacketTest.run()` needs a running server with the pack registered.\n\nServer tests used Lumi 1.6.11, [Nukkit-MOT 3e0bb5e](https://github.com/MemoriesOfTime/Nukkit-MOT/commit/3e0bb5e8a656d2dbcea0ed7ed1d2abf74e4408dd) and EconomyAPI 2.0.7. Packet tests do not verify graphics on every Bedrock client.\n\nFor new placeholders, edit [PlaceholderEngine.java](https://github.com/Kastient/HologramsPlus/blob/main/src/main/java/io/github/kastient/hologramsplus/text/PlaceholderEngine.java), update the placeholder list and add a test. Pull requests are welcome.\n\nGNU Unifont 17.0.01 and its license are bundled in [unifont.zip](https://github.com/Kastient/HologramsPlus/blob/main/src/main/resources/unifont.zip).\n",
+  "detection_confidence": "high",
+  "downloads": 0,
+  "gallery": [
+    {
+      "created": "2026-12-18",
+      "description": "",
+      "title": "A table with translucent columns on the left and a purple balance leaderboard without a background on the right",
+      "url": "https://raw.githubusercontent.com/Kastient/HologramsPlus/main/docs/images/holograms.png"
+    }
+  ],
+  "icon_url": "https://avatars.githubusercontent.com/u/263225633?v=4",
+  "id": "Kastient/HologramsPlus",
+  "license": {
+    "id": "ARR",
+    "name": "All Rights Reserved",
+    "url": ""
+  },
+  "links": null,
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "HologramsPlus",
+  "primary_target": "nkmot",
+  "server_version": "",
+  "source": "https://github.com/Kastient/HologramsPlus",
+  "stars": 0,
+  "summary": "Holograms for Lumi and Nukkit-MOT",
+  "targets": [
+    "nkmot"
+  ],
+  "updated_at": 1797599974,
+  "versions": [
+    {
+      "changelog": "## English\nHolograms for Lumi and Nukkit-MOT with editable YAML, HEX colors, gradients and an EconomyAPI top 10. Players see their own rank and balance in the footer.\n\nPut `HologramsPlus-1.0.0.jar` in `plugins/` and [HologramsPlus.mcpack](https://github.com/Kastient/HologramsPlus/releases/download/v1.0.0/HologramsPlus.mcpack) in `resource_packs/` for translucent backgrounds. Restart, then run `/holo create welcome` as OP. [Setup and commands](https://github.com/Kastient/HologramsPlus/blob/main/README.md)\n\n## Русский\nГолограммы для Lumi и Nukkit-MOT с настройкой через YAML, HEX-цветами, градиентами и топом баланса EconomyAPI. Внизу таблицы каждый видит своё место и баланс.\n\nПоложи `HologramsPlus-1.0.0.jar` в `plugins/`, а [HologramsPlus.mcpack](https://github.com/Kastient/HologramsPlus/releases/download/v1.0.0/HologramsPlus.mcpack) в `resource_packs/` для полупрозрачного фона. Перезапусти сервер и введи `/holo create welcome` с правами OP. [Настройка и команды](https://github.com/Kastient/HologramsPlus/blob/main/README.ru.md)\n",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "HologramsPlus-1.0.0.jar",
+          "primary": true,
+          "sha256": "9099f71bb390000dc9edd3dc197c9b17da4ebe87576fc35f1b9be598c727f271",
+          "size": 1583255,
+          "url": "https://github.com/Kastient/HologramsPlus/releases/download/v1.0.0/HologramsPlus-1.0.0.jar"
+        }
+      ],
+      "name": "HologramsPlus 1.0.0",
+      "prerelease": false,
+      "published_at": 1797579687,
+      "version": "v1.0.0"
+    }
+  ]
+}

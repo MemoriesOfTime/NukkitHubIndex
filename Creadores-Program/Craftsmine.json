@@ -33,17 +33,17 @@
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1797536074,
+  "updated_at": 1797624690,
   "versions": [
     {
-      "changelog": "Latest build from main; the assets below are overwritten on every push.\n\n- Commit: `53df148`\n- Built: 2026/12/17-13:34:01 (America/Mexico_City)\n- Subject: Add build time output and snapshot publishing job\n- Run: https://github.com/Creadores-Program/Craftsmine/actions/runs/50139604227\n\n- `CraftsmineNKM.jar` — latest Craftsmine plugin build for Nukkit-MOT.",
+      "changelog": "Latest build from main; the assets below are overwritten on every push.\n\n- Commit: `8567fa0`\n- Built: 2026/12/17-21:27:32 (America/Mexico_City)\n- Subject: Merge pull request #40 from Creadores-Program:fix/equine-metadata-80-84\n- Run: https://github.com/Creadores-Program/Craftsmine/actions/runs/50217306192\n\n- `CraftsmineNKM.jar` — latest Craftsmine plugin build for Nukkit-MOT.",
       "downloads": 0,
       "files": [
         {
           "filename": "CraftsmineNKM.jar",
           "primary": true,
-          "sha256": "ffa71c5b16646f013c79c3cc5fbab5cc7392596a72c9270f8c006dfd25f1df8c",
-          "size": 164998,
+          "sha256": "2a0c038d136fd0ca8160cc6457731aea2efc7bf2bbb81a32e663b88db022e8d5",
+          "size": 165229,
           "url": "https://github.com/Creadores-Program/Craftsmine/releases/download/snapshot/CraftsmineNKM.jar"
         }
       ],
