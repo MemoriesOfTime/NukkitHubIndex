@@ -55,8 +55,39 @@
   "targets": [
     "nkmot"
   ],
-  "updated_at": 1797059316,
+  "updated_at": 1797651747,
   "versions": [
+    {
+      "changelog": "# ShitBot v1.3.0\r\n\r\n**本次更新：支持 QQ 官方机器人，OneBot 与官方机器人可以同时运行。**\r\n\r\n> [!IMPORTANT]\r\n> **使用官方机器人前，请先在群里的机器人设置中开启以下两项（见下图）：**\r\n>\r\n> 1. **机器人可获取的群聊消息范围** → 选择「**获取群内全部消息**」\r\n> 2. **机器人主动在群聊内发言** → **打开开关**\r\n>\r\n> 并在 `config.yml` 中对应开启：\r\n>\r\n> ```yaml\r\n> qq-official:\r\n>   receive-all-group-messages: true   # 对应「获取群内全部消息」\r\n>   allow-proactive-messages: true     # 对应「机器人主动在群聊内发言」\r\n> ```\r\n>\r\n> - 不开启「获取群内全部消息」：机器人只能收到 @它 的消息，无法使用无 @ 的指令，群消息转发到游戏也不可用，双平台的\"按绑定回退\"同样不生效。\r\n> - 不开启「主动发言」或 `allow-proactive-messages`：游戏聊天转发到群、开服通知等主动消息发不出去（还需把群列入 `allowed-group-openids`）。\r\n\r\n<img width=\"864\" height=\"1920\" alt=\"7eedf4d8e07538bc5156af031643964a\" src=\"https://github.com/user-attachments/assets/be623045-d5f8-496d-8f2e-064661ca9c95\" />\r\n\r\n## ✨ 新功能\r\n\r\n- **支持 QQ 官方机器人**\r\n  - 可以单独使用，也可以和 OneBot 同时运行（`bot.platform: both`）。\r\n  - 官方机器人可以用 `@机器人 allowshitbot` 登记群白名单，由群主在群内发送即可。\r\n  - 官方机器人的指令菜单会自动在指令前加 `/`，现在 `/绑定`、`/背包` 这类写法也能直接匹配，不用再额外配置别名。\r\n- **双平台优先级与分工**（`bot.priority` / `bot.coordination`）\r\n  - 游戏转发到群、群转发到游戏、开服通知，都可以选 `priority`、`onebot`、`qq-official` 或 `both`。\r\n  - 选 `priority` 时，优先级高的平台掉线后会自动切换到另一个平台。\r\n  - 账号绑定默认用 `silent-secondary`：由优先级最高的在线平台回复绑定结果，另一个平台用同一个验证码（15 秒内）静默完成绑定，不会重复回复。\r\n  - OneBot 现在会保留消息开头对其他用户或机器人的 @，所以 `@官方机器人 服务器状态` 只会让官方机器人回答。\r\n- **按绑定回退**（`commands: priority` + `qq-official.receive-all-group-messages: true`）\r\n  - 以前只看高优先级平台有没有绑定。现在如果 OneBot 没绑定，会再让官方机器人查一遍。\r\n  - 官方机器人绑定了就由它回复；两个平台都没绑定，才由高优先级平台回复\"未绑定\"。\r\n  - 覆盖 `背包`、`个人资料`，以及需要绑定的 `tps`、快捷命令和图片模板。\r\n  - 高优先级平台未绑定时，会等低优先级平台最多约 3 秒，所以\"未绑定\"的回复可能慢一点。绑定过的用户会立即得到回复。\r\n\r\n## 🐛 修复\r\n\r\n- 官方机器人的主动发送目标和接收群白名单分开处理，不再互相影响。\r\n- 官方机器人的 `debug` 开关现在生效，并会记录官方机器人的收发日志。\r\n- 修复 JDK WebSocket 在 `lost-timeout` 为 0 时仍启动 ping 循环的问题，并加固了网关心跳和消息解码。\r\n- 官方机器人的生命周期事件现在单独记录日志，不再和 OneBot 的通知混在一起。\r\n\r\n## ⚠️ 升级须知\r\n\r\n- 默认配置下行为和以前一致：`bot.platform` 默认还是 `onebot`，已有用户不用改配置。\r\n- 想用双平台，请对照 `config.yml` 里新增的 `bot.priority` 和 `bot.coordination`，具体说明见 `docs/qq-official.md`。\r\n- 官方机器人没有共同的用户 ID，两个平台的消息是按相同的指令文本和时间窗口配对的。极少数情况下，两个人在 3 秒内发出完全相同的指令，回复可能对不上。\r\n\r\n**完整更新日志**：[1.2.5...1.3.0](https://github.com/hutuyee/ShitBot/compare/1.2.5...1.3.0)\r\n",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "ShitBotNukkit-1.3.0.jar",
+          "primary": true,
+          "sha256": "690b97b334808cdea8fbc9c3552fad493bbd9d3ce37a1fcbe0386407757e05e3",
+          "size": 1080872,
+          "url": "https://github.com/hutuyee/ShitBot/releases/download/1.3.0/ShitBotNukkit-1.3.0.jar"
+        },
+        {
+          "filename": "ShitBotApi-1.3.0.jar",
+          "primary": false,
+          "sha256": "d29020afcafcb7ec440a89d90366db001179ae4703915ba2f379078321294abf",
+          "size": 18593,
+          "url": "https://github.com/hutuyee/ShitBot/releases/download/1.3.0/ShitBotApi-1.3.0.jar"
+        },
+        {
+          "filename": "ShitBotRenderer-1.3.0.jar",
+          "primary": false,
+          "sha256": "022d527d47324c14afdf8971cccf82a9b30cd238f4dd28aa3f29f74f194c7936",
+          "size": 501185,
+          "url": "https://github.com/hutuyee/ShitBot/releases/download/1.3.0/ShitBotRenderer-1.3.0.jar"
+        }
+      ],
+      "name": "ShitBot v1.3.0",
+      "prerelease": false,
+      "published_at": 1797651747,
+      "version": "1.3.0"
+    },
     {
       "changelog": "## What's Changed\r\n\r\n本次重点修复插件更新时无法替换正在运行的 JAR 的问题，并新增更新提示和自动更新开关。\r\n\r\n### Fixed Bug\r\n\r\n- 修复 Spigot / Paper / Folia 更新时因 JAR 文件占用而失败的问题：校验完成后，按 Release 文件名将新版下载到 `plugins`，避免覆盖正在运行的插件。Fixes [#5](https://github.com/hutuyee/ShitBot/issues/5)。\r\n- 新版本加载后自动识别并删除旧版 ShitBot JAR，通过插件名称、主类和版本确认清理对象；保留当前运行文件、同版本或更新版本、无法识别版本的文件及备份。删除失败会记录日志，不中断插件启动。\r\n- 完善更新失败信息：后台记录完整异常堆栈，Spigot 命令及后端联动回复包含异常类型，方便定位文件占用、权限和下载问题。\r\n- 修复 BungeeCord 解析长整数配置时，首尾空白导致读取失败的问题。\r\n- 修复 Spigot 占位符缓存中的 `Entry` 类型歧义。\r\n\r\n### Feat\r\n\r\n新增两个独立配置开关：\r\n\r\n```yaml\r\nupdate:\r\n  notify: true\r\n  auto-update: false\r\n```\r\n\r\n- `update.notify`：控制控制台和管理员上线时的新版提示，默认开启；关闭后也不会显示缓存中的版本提醒。\r\n- `update.auto-update`：控制启动或 `/shitbot reload` 成功后，是否自动下载检查到的可用更新，默认关闭。沿用现有 SHA-256、签名、JAR 校验及配置和 JAR 备份流程，仍需正常重启生效。\r\n- 两个开关可分别设置；两项都关闭时，不会在启动或 reload 后自动检查更新，手动 `/shitbot update` 仍可使用。检查不定时轮询，实际更新结果和错误日志不受提示开关影响。\r\n- Spigot、BungeeCord、Velocity、Nukkit 均接入上述开关。BungeeCord 自动更新会联动已配置的 Spigot 后端；后端模式继续由代理负责更新，本地自动更新开关不阻止代理下发的更新请求。\r\n\r\n### 其他改进\r\n\r\n- Velocity 与 Nukkit 的 OneBot 连接改用 JDK WebSocket，Spigot 与 BungeeCord 保留兼容 Java 8 的传输实现。\r\n- 缩小编辑器图标，裁剪未使用的依赖扩展和图表实现，并精简局部变量调试信息、保留源码行号，减小打包体积。\r\n- 各平台默认配置改由共享模板生成，统一 Maven 父工程和发布 POM 管理。\r\n- 按职责整理 `modules/` 目录，将 PictureBridge 客户端集成和文档资源分别归入 `integrations/` 与 `docs/assets/`，同步中英文开发和更新文档。\r\n\r\n### 升级说明\r\n\r\n- 如果旧版本的更新命令已因文件占用失败，请先停服，手动安装 1.2.5。\r\n- 新配置项会在启动或 reload 时自动补齐，默认保留更新提示、关闭自动更新，无需删除现有配置。\r\n- 新版下载完成后仍需正常重启服务器或代理。Bukkit 不保证在同名插件中自动选择最高版本；若重启后仍加载旧版，请停服移除旧版 JAR 后再启动。\r\n- 群组服建议同步升级代理和各后端；启用高级图片模板时使用同版本的 ShitBotRenderer。\r\n\r\n**Full Changelog**: [1.2.0...1.2.5](https://github.com/hutuyee/ShitBot/compare/1.2.0...1.2.5)",
       "downloads": 0,
