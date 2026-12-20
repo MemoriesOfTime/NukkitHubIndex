@@ -36,7 +36,7 @@
   "targets": [
     "pnx"
   ],
-  "updated_at": 1796803951,
+  "updated_at": 1797707975,
   "versions": [
     {
       "changelog": "\n- **Fix: PowerNukkitX 3.x did not load the plugin** (\"The major version is not compatible\"). PowerNukkitX 3 renamed\n  its packages (`cn.nukkit` to `org.powernukkitx`), needs Java 21 and checks the plugin's `api` list per major\n  version, so the Cloudburst Nukkit jar cannot work there. New jar `crafter-connect-pnx-<version>.jar` for\n  PowerNukkitX 3.x (`api: [\"3.0.0\"]`, built against 3.0.6). `crafter-connect-nukkit-<version>.jar` stays the jar for\n  Nukkit 1.x. Same features in both; the in-game store and chest use PowerNukkitX's form API in the new jar.\n- Releases now ship five jars; building from source needs JDK 21 (only the `pnx` module targets Java 21).\n\n",

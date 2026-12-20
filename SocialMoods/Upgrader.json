@@ -1,0 +1,75 @@
+{
+  "api_version": "1.0.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/181246913?v=4",
+      "name": "SocialMoods",
+      "url": "https://github.com/SocialMoods"
+    }
+  ],
+  "categories": [],
+  "created_at": 1797781496,
+  "dependencies": [
+    {
+      "dependency_type": "required",
+      "plugin_id": "FormConstructor",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "required",
+      "plugin_id": "EconomyAPI",
+      "version_range": ""
+    }
+  ],
+  "description": "# Upgrader\n\n**Русский** / [English](https://github.com/SocialMoods/Upgrader/blob/master/readme.en.md)\n\n**Колесо апгрейда монет для Minecraft Bedrock.** Выберите ставку, задайте шанс выигрыша и запустите колесо.\n\n<p align=\"center\">\n  <img src=\"https://raw.githubusercontent.com/SocialMoods/Upgrader/master/img/img.png\" alt=\"Колесо апгрейда монет\" width=\"560\">\n</p>\n\n## Быстрый старт\n\n1. Установите Upgrader, EconomyAPI и FormConstructor на сервер Nukkit-MOT, Lumi или другой MOT-совместимый форк.\n2. Запустите сервер и примите ресурспак при подключении.\n3. В режиме выживания или приключения введите `/upgrader`.\n\n> В творческом режиме Bedrock открывает редактор NPC, поэтому меню апгрейдера недоступно.\n\n## Настройки\n\nОсновные параметры в `plugins/Upgrader/config.yml`.\n\n```yaml\n# Язык меню. rus - русский, eng - английский.\nlanguage: \"rus\"\n\n# Пауза между открытиями меню в секундах.\ncommand-cooldown: 2\n\n# Минимальная и максимальная ставка.\nmin-bet: 10\nmax-bet: 1000000\n\n# Суммы на кнопках быстрой ставки и доступные множители.\nbets: [100, 1000, 5000, 10000, 50000]\nmultipliers: [1.2, 1.5, 2.0, 3.0, 6.0, 18.0]\n\n# Комиссия апгрейдера в процентах.\nhouse-edge: 10\n\nanimation:\n  # Длительность обычной и быстрой прокрутки в секундах.\n  spin-seconds: 5.6\n  fast-spin-seconds: 1.2\n  # Число полных оборотов стрелки.\n  spin-turns: 2\n```\n\nЧтобы применить изменения, администратор выполняет `/upgrader reload`.\n\n## Автор\n\n**SocialMoods** · [Telegram @socialmoods](https://t.me/socialmoods) · Discord `socialmoods`\n",
+  "detection_confidence": "medium",
+  "downloads": 0,
+  "gallery": [
+    {
+      "created": "2026-12-20",
+      "description": "",
+      "title": "Колесо апгрейда монет",
+      "url": "https://raw.githubusercontent.com/SocialMoods/Upgrader/master/img/img.png"
+    }
+  ],
+  "icon_url": "https://avatars.githubusercontent.com/u/181246913?v=4",
+  "id": "SocialMoods/Upgrader",
+  "license": {
+    "id": "ARR",
+    "name": "All Rights Reserved",
+    "url": ""
+  },
+  "links": null,
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "Upgrader",
+  "primary_target": "nkx",
+  "server_version": "",
+  "source": "https://github.com/SocialMoods/Upgrader",
+  "stars": 0,
+  "summary": "Upgrader plugin for Nukkit-MOT",
+  "targets": [
+    "nkx",
+    "nkmot",
+    "lumi"
+  ],
+  "updated_at": 1797782045,
+  "versions": [
+    {
+      "changelog": "Built from latest sources, resource-pack included",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "Upgrader-1.0-SNAPSHOT.jar",
+          "primary": true,
+          "sha256": "0765b51000919c9d0975913889aae6cdd5552a5d28fe7cd9dbcca48697c89830",
+          "size": 2457662,
+          "url": "https://github.com/SocialMoods/Upgrader/releases/download/1.0.0/Upgrader-1.0-SNAPSHOT.jar"
+        }
+      ],
+      "name": "Release",
+      "prerelease": false,
+      "published_at": 1797782045,
+      "version": "1.0.0"
+    }
+  ]
+}

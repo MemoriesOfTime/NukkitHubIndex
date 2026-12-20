@@ -36,7 +36,7 @@
       "version_range": ""
     }
   ],
-  "description": "# tokaShop\n\nNukkit 商店插件：圖示視窗、告示牌（購買 31、回收 32、物品管理 33）、消費稅，以及舊商店條碼的相容。\n\n`tokashop.use` 控制查價與交易，`tokashop.stall` 控制自己的攤位，`tokashop.admin` 控制商品管理。選單依權限顯示；管理權限不會自動開放交易。確認後若商品規格、價格或購買稅率已變更，會取消交易並要求重新選擇。\n\n- 商品目錄 `src/main/resources/catalogue.json`：6 類別、14 區段，同一物品的顏色、木種、氧化程度合為一個家族；每個品項有層級、每組數量與每組的買賣價。價格 -1 表示該方向關閉。\n- 內建定價以整數計算，個位數只用 0、3、7、9。買入按比例無條件進位，回收無條件捨去。回收價上限以零稅率檢查，涵蓋核心配方中的合成、切石、燒製、鍛造、釀造，以及稽核程式列出的方塊轉換。生物掉落、農作、其他插件的自訂配方和伺服器自行覆寫的價格須另行核對。\n- 商品代碼只有字母與數字，例如 `A1001`（A 類別、1 區段、流水號 001），由匯出工具固定，新增品項只會接在後面，舊代碼不變。\n- 目錄只開放核心認得的物品：啟動時逐一檢查每個品項，核心不認得的會被關閉（買賣價都視為 -1），數量記在後台，品項代碼一行一個列在資料夾的 `unknown-items.txt`；全部都認得時該檔案不存在。\n- 個別調整寫在資料夾的 `overrides.yml`（價格、名稱、停用）；名稱預設取伺服器語言的原版名稱。\n- 消費稅：視窗購買預設 5%，告示牌 0%，稅金存入 tokaRegions 的主公有帳戶。\n- 個人商店（攤位）：玩家從背包存貨、定每個價格，庫存存在插件的資料庫（tokaStorage），貨款直接進店主帳戶，店主可離線。用告示牌（第一行 `[stall]`、第二行攤位名稱，有 tokaLand 時只能放在自己擁有或承租的領地）或 `/shop visit <攤位>` 進入，店主用 `/shop my` 管理，管理員用 `/shop stall list|close|open|remove`。設定在 `config.yml` 的 `stall`，說明見 [個人商店說明](https://github.com/zisunny104/tokaShop/blob/main/docs/PLAYER-SHOPS.md)。\n\n可用 `python tools/audit_prices.py Nukkit.jar src/main/resources/catalogue.json` 重跑配方稽核。若有用核心查出的物品別名對照，可用 `--probe` 納入稽核，格式為每列 `SHOP_ITEM<Tab>物品 ID<Tab>metadata<Tab>核心 ID:metadata<Tab>最大堆疊量`。\n\n## 權限與確認\n\n| 權限 | 可用功能 |\n| --- | --- |\n| `tokashop.use` | 查價、系統商店買賣及購買攤位商品 |\n| `tokashop.stall` | 建立、管理自己的攤位與庫存 |\n| `tokashop.admin` | 管理商品、價格及攤位狀態 |\n\n僅有管理或攤位權限時，主選單只顯示相應入口。提交時重新確認權限；商品管理資料已變更時，需重新開啟編輯。\n\n## 指令\n\n| 指令 | 說明 |\n| --- | --- |\n| `/shop` | 開啟商店視窗 |\n| `/shop buy\\|sell <代碼> [個數]` | 購買、賣出，不寫個數就是一組 |\n| `/shop price <代碼>` | 查詢價格 |\n| `/shop my`、`/shop visit <攤位>` | 管理自己的攤位、逛攤位 |\n| `/shop admin` | 價格管理視窗（管理員） |\n| `/shop set <代碼> <買價> <賣價>` | 設定每組價格，-1 為關閉那一邊（管理員） |\n| `/shop enable\\|disable <代碼>` | 開放、停用品項（管理員） |\n| `/shop status`、`/shop reload` | 查看狀態、重讀設定（管理員） |\n\n## 設定與資料\n\n`config.yml` 管理貨幣、稅率、視窗與攤位儲存；品項覆寫放在 `overrides.yml`。攤位資料位於 `storage.directory`，預設為 `stalls/`，更新前請連同設定與價格覆寫一起備份。切換儲存後端需另外搬遷資料。\n\n交易由 tokaEconomy 處理；個人攤位儲存無法開啟時，只停用攤位功能。商品目錄無法載入時才會停止整個插件。\n\n## 依賴\n\n### 必要\n\n| 項目 | 用途 |\n| --- | --- |\n| Nukkit | 伺服器核心 |\n\n### 選用\n\n| 項目 | 用途 |\n| --- | --- |\n| tokaEconomy | 交易付款與貨款結算；服務未就緒時拒絕交易 |\n| tokaDisplay | 交易的頂端提示 |\n| tokaLand | 攤位只能放在自己的領地 |\n| tokaRegions | 消費稅存入公有帳戶 |\n| tokaSigns | 商店告示牌 |\n\njar 內已包含，不需另外安裝：tokaStorage（GPL-3.0）、tokaI18n（GPL-3.0）、Gson（Apache-2.0）、SnakeYAML（Apache-2.0）、SQLite JDBC（Apache-2.0）、SLF4J（MIT）。\n\nJava 版本見 `pom.xml`。建置：`build.ps1`。\n\n## 授權\n\n以 [GNU General Public License v3.0](https://github.com/zisunny104/tokaShop/blob/main/LICENSE) 授權。\n\nCopyright © zisunny104 與貢獻者。\n",
+  "description": "# tokaShop\n\nNukkit 商店插件：圖示視窗、告示牌（購買 31、回收 32、物品管理 33）、消費稅，以及舊商店條碼的相容。\n\n`tokashop.use` 控制查價與交易，`tokashop.stall` 控制自己的攤位，`tokashop.admin` 控制商品管理。選單依權限顯示；管理權限不會自動開放交易。確認後若商品規格、價格或購買稅率已變更，會取消交易並要求重新選擇。\n\n- 商品目錄 `src/main/resources/catalogue.json`：6 類別、14 區段，同一物品的顏色、木種、氧化程度合為一個家族；每個品項有層級、每組數量與每組的買賣價。價格 -1 表示該方向關閉。\n- 內建定價以整數計算，個位數只用 0、3、7、9。買入按比例無條件進位，回收無條件捨去。回收價上限以零稅率檢查，涵蓋核心配方中的合成、切石、燒製、鍛造、釀造，以及稽核程式列出的方塊轉換。生物掉落、農作、其他插件的自訂配方和伺服器自行覆寫的價格須另行核對。\n- 商品代碼只有字母與數字，例如 `A1001`（A 類別、1 區段、流水號 001），由匯出工具固定，新增品項只會接在後面，舊代碼不變。\n- 目錄只開放核心認得的物品：啟動時逐一檢查每個品項，核心不認得的會被關閉（買賣價都視為 -1），數量記在後台，品項代碼一行一個列在資料夾的 `unknown-items.txt`；全部都認得時該檔案不存在。\n- 個別調整寫在資料夾的 `overrides.yml`（價格、名稱、停用）；名稱預設取伺服器語言的原版名稱。\n- 消費稅：視窗購買預設 5%，告示牌 0%，稅金存入 tokaRegions 的主公有帳戶。\n- 個人商店（攤位）：玩家從背包存貨、定每個價格，庫存存在插件的資料庫（tokaStorage），貨款直接進店主帳戶，店主可離線。用告示牌（第一行 `[stall]`、第二行攤位名稱，有 tokaLand 時只能放在自己擁有或承租的領地）或 `/shop visit <攤位>` 進入，店主用 `/shop my` 管理，管理員用 `/shop stall list|close|open|remove`。設定在 `config.yml` 的 `stall`，說明見 [個人商店說明](https://github.com/zisunny104/tokaShop/blob/main/docs/PLAYER-SHOPS.md)。\n\n可用 `python tools/audit_prices.py Nukkit.jar src/main/resources/catalogue.json` 重跑配方稽核。若有用核心查出的物品別名對照，可用 `--probe` 納入稽核，格式為每列 `SHOP_ITEM<Tab>物品 ID<Tab>metadata<Tab>核心 ID:metadata<Tab>最大堆疊量`。\n\n## 權限與確認\n\n| 權限 | 可用功能 |\n| --- | --- |\n| `tokashop.use` | 查價、系統商店買賣及購買攤位商品 |\n| `tokashop.stall` | 建立、管理自己的攤位與庫存 |\n| `tokashop.admin` | 管理商品、價格及攤位狀態 |\n\n僅有管理或攤位權限時，主選單只顯示相應入口。提交時重新確認權限；商品管理資料已變更時，需重新開啟編輯。\n\n## 指令\n\n| 指令 | 說明 |\n| --- | --- |\n| `/shop` | 顯示插件簡介與入口 |\n| `/shop menu` | 開啟商店視窗 |\n| `/shop buy\\|sell <代碼> [個數]` | 購買、賣出，不寫個數就是一組 |\n| `/shop price <代碼>` | 查詢價格 |\n| `/shop my`、`/shop visit <攤位>` | 管理自己的攤位、逛攤位 |\n| `/shop admin` | 開啟商店管理視窗 |\n| `/shop set <代碼> <買價> <賣價>` | 設定每組價格，-1 為關閉那一邊（管理員） |\n| `/shop enable\\|disable <代碼>` | 開放、停用品項（管理員） |\n| `/shop status`、`/shop reload` | 查看狀態、重讀設定（管理員） |\n\n## 設定與資料\n\n`config.yml` 管理貨幣、稅率、視窗與攤位儲存；品項覆寫放在 `overrides.yml`。攤位資料位於 `storage.directory`，預設為 `stalls/`，更新前請連同設定與價格覆寫一起備份。切換儲存後端需另外搬遷資料。\n\n交易由 tokaEconomy 處理；個人攤位儲存無法開啟時，只停用攤位功能。商品目錄無法載入時才會停止整個插件。\n\n## 依賴\n\n### 必要\n\n| 項目 | 用途 |\n| --- | --- |\n| Nukkit | 伺服器核心 |\n\n### 選用\n\n| 項目 | 用途 |\n| --- | --- |\n| tokaEconomy | 交易付款與貨款結算；服務未就緒時拒絕交易 |\n| tokaDisplay | 交易的頂端提示 |\n| tokaLand | 攤位只能放在自己的領地 |\n| tokaRegions | 消費稅存入公有帳戶 |\n| tokaSigns | 商店告示牌 |\n\njar 內已包含，不需另外安裝：tokaStorage（GPL-3.0）、tokaI18n（GPL-3.0）、Gson（Apache-2.0）、SnakeYAML（Apache-2.0）、SQLite JDBC（Apache-2.0）、SLF4J（MIT）。\n\nJava 版本見 `pom.xml`。建置：`build.ps1`。\n\n## 授權\n\n以 [GNU General Public License v3.0](https://github.com/zisunny104/tokaShop/blob/main/LICENSE) 授權。\n\nCopyright © zisunny104 與貢獻者。\n\n`/shop admin` 開啟管理選單，可進入「商品與價格」或「攤位管理」。攤位清單可搜尋名稱與店主、分頁查看，並提供停用、解除停用及移除空攤位。移除需確認，送出時會再次檢查庫存與待結算款項；介面不提供強制移除。\n\n\n## 指令入口\n\n`/shop` 顯示插件簡介與可用入口，`/shop help` 查看完整指令說明。\n`/shop menu` 開啟一般視窗，依原有功能權限提供操作。\n`/shop admin` 開啟管理視窗，需具備對應管理權限。\n後台使用文字指令；視窗需在遊戲內開啟。\n",
   "detection_confidence": "medium",
   "downloads": 0,
   "gallery": [],
@@ -59,8 +59,25 @@
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1797698029,
+  "updated_at": 1797780609,
   "versions": [
+    {
+      "changelog": "- `/shop menu` 開啟商店，`/shop admin` 管理商品價格與攤位。\n- 攤位管理提供搜尋與分頁。\n- 交易確認重新核對商品、價格、稅率與權限。\n\n已通過 34 項自動測試，使用 JDK 21 編譯。\n\n升級時替換 JAR，保留原設定與資料目錄。\n\n[使用說明](https://github.com/zisunny104/tokaShop/blob/v0.1.29/README.md)\n[完整變更](https://github.com/zisunny104/tokaShop/compare/v0.1.24...v0.1.29)",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaShop-0.1.29.jar",
+          "primary": true,
+          "sha256": "3841779014b1e0edf8231038af8a8ec88b31c381176c603326b2d23fff850efd",
+          "size": 12862654,
+          "url": "https://github.com/zisunny104/tokaShop/releases/download/v0.1.29/tokaShop-0.1.29.jar"
+        }
+      ],
+      "name": "tokaShop 0.1.29",
+      "prerelease": false,
+      "published_at": 1797780609,
+      "version": "v0.1.29"
+    },
     {
       "changelog": "Shop status command and status.json",
       "downloads": 0,
