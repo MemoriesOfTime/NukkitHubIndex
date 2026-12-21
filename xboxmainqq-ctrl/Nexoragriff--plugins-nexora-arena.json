@@ -1,0 +1,43 @@
+{
+  "api_version": "1.0.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/357809802?v=4",
+      "name": "xboxmainqq-ctrl",
+      "url": "https://github.com/xboxmainqq-ctrl"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+      "name": "claude",
+      "url": "https://github.com/claude"
+    }
+  ],
+  "categories": [],
+  "created_at": 1797136876,
+  "dependencies": [],
+  "description": "# NEXORA — Minecraft Bedrock 1.26.60\n\nЕдиная сборка плагинов для **Nukkit-MOT**. Ветка `main` содержит исходники и готовый комплект JAR-файлов в `dist/plugins/`.\n\n## Платформа\n\n- Minecraft Bedrock: **1.26.60**\n- Ядро: **Nukkit-MOT**\n- Runtime: **Java 21**\n- Maven dependency: `com.nukkit-mot:nukkit-mot:1.26.60-R1`\n\n## Ядро сервисов\n\n| Модуль | Версия | Назначение |\n|---|---:|---|\n| `NEXORA_API` | 3.0.0 | Общие сервисы и API |\n| `NEXORA_DATA` | 1.0.1 | SQLite, профили, экономика, ранги, идемпотентные транзакции |\n| `NEXORA_ECONOMY` | 1.0.0 | Команды и управление экономикой |\n| `NEXORA_Permissions` | 1.0.0 | Единая система разрешений |\n| `NEXORA_AdminRanks` | 2.0.0 | Ранги персонала |\n| `NEXORA_Donate` | 2.3.1 | Донат-привилегии, NexCoins и команды |\n\n## Привилегии\n\n**Донат-ранги:** ВИП → ПРЕМИУМ → КРЕАТИВ → КОРОЛЬ → ФЕНИКС → ГРИФЕР → МАГИСТР → СОЗДАТЕЛЬ → ХРАНИТЕЛИ.\n\n**Ранги персонала:** младший хелпер, хелпер, старший хелпер, младший модератор, модератор, старший модератор, администратор и владелец.\n\nПрава команд централизованы через `NEXORA_Permissions`; назначения донат- и staff-рангов остаются в соответствующих плагинах. Команды удалённых Beasts/Raids/Dungeons больше не входят в списки доступа.\n\n## Актуальные игровые модули\n\n| Плагин | Версия | Обновление |\n|---|---:|---|\n| `NEXORA_Survival` | 1.2.4 | Совместимость с API 3, Economy и Permissions |\n| `NEXORA_PvP` | 1.0.2 | Наборы под актуальные донат-ранги и боевые механики |\n| `NEXORA_Market` | 1.3.0 | История покупок/продаж и защита доставки предметов от повторной выдачи |\n| `NEXORA_Artifacts` | 1.1.1 | Безопасная выдача предметов и интеграция с кейсами |\n| `NEXORA_Scoreboard` | 2.1.0 | Облегчённое sidebar-табло |\n| `NEXORA_Regions` | 1.0.5 | Защита взаимодействий и спавна |\n| `NEXORA_UtilityItems` | 1.0.1 | Фермерские и полезные предметы |\n| `NEXORA_Orbs` | 1.0.1 | Сферы и перенос предметов |\n| `NEXORA_Seller` | 2.1.1 | Транзакционная продажа предметов |\n| `NEXORA_Events` | 2.0.0 | Ивенты, включая поиск поверхности для метеорита |\n| `NEXORA_Profile` | 1.0.0 | Профили и статистика |\n| `NEXORA_Diagnostics` | 1.0.0 | Сбор диагностики тиков, памяти и GC |\n\nВ сборке также остаются Arena, Cases, Cosmetics, CustomEnchantments, Disks, Farmer, FloatingText, MapBuilder, Menus, NPC, PluginManager, Prefix, Quests, RealisticWorldGen, Sphere, TAB и UI.\n\n## Установка\n\n1. Останови сервер и сделай резервную копию папок `plugins/` и `worlds/`.\n2. Скопируй **все** JAR-файлы из `dist/plugins/` в серверную папку `plugins/`.\n3. Сохрани нужные ресурс-паки из `resource-packs/`.\n4. Запусти сервер. Зависимости и порядок загрузки задаются в `plugin.yml`.\n\nСтарый отдельный `NEXORA_Auction` заменён актуальным `NEXORA_Market`. Beasts, Raids и Dungeons в сборку не входят.\n\n## Сборка\n\nGitHub Actions собирает API, DATA, Economy и обновляемые плагины на Java 21. Результирующие JAR складываются в `dist/plugins/`. Успешная компиляция не заменяет тест на живом Nukkit-MOT сервере.\n",
+  "detection_confidence": "high",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/357809802?v=4",
+  "id": "xboxmainqq-ctrl/Nexoragriff--plugins-nexora-arena",
+  "license": {
+    "id": "Apache-2.0",
+    "name": "Apache License 2.0",
+    "url": "https://spdx.org/licenses/Apache-2.0.html"
+  },
+  "links": null,
+  "manifest_path": "plugins/NEXORA_Arena/src/main/resources/plugin.yml",
+  "name": "NEXORA_Arena",
+  "pending": true,
+  "primary_target": "nkmot",
+  "server_version": "",
+  "source": "https://github.com/xboxmainqq-ctrl/Nexoragriff",
+  "stars": 0,
+  "summary": "Big round arena with an invisible barrier: /arena build|setspawn|join|leave|info|on|off",
+  "targets": [
+    "nkmot"
+  ],
+  "updated_at": 1797864254,
+  "versions": []
+}

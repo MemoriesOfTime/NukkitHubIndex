@@ -5,12 +5,17 @@
       "avatar_url": "https://avatars.githubusercontent.com/u/91704943?v=4",
       "name": "Trollhunters501",
       "url": "https://github.com/Trollhunters501"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/62834438?v=4",
+      "name": "208109916",
+      "url": "https://github.com/208109916"
     }
   ],
   "categories": [],
   "created_at": 1716433738,
   "dependencies": [],
-  "description": "# CraftsMineNKM (Beta)\n\n![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white)\n![YAML](https://img.shields.io/badge/yaml-%23ffffff.svg?style=for-the-badge&logo=yaml&logoColor=151515)\n\nExtends the compatibility of [Nukkit-MOT](https://github.com/MemoriesOfTime/Nukkit-MOT) to Minecraft Pocket 0.14.x (protocol 41)\n\nExtiende la compatibilidad de [Nukkit-MOT](https://github.com/MemoriesOfTime/Nukkit-MOT) a Minecraft Pocket 0.14.x (protocolo 41)\n\n## Selecciona tu Idioma/Select your language:\n  - [Español](https://github.com/Creadores-Program/Craftsmine/blob/main/Espa%C3%B1ol/LEAME.md)\n  - [English](https://github.com/Creadores-Program/Craftsmine/blob/main/English/README.md)\n  - [Português](https://github.com/Creadores-Program/Craftsmine/blob/main/Português/LEIA-ME.md)\n  - [Italiano](https://github.com/Creadores-Program/Craftsmine/blob/main/Italiano/LEGGIMI.md)\n  - [Français](https://github.com/Creadores-Program/Craftsmine/blob/main/Français/LISEZ-MOI.md)\n  - [中国人](https://github.com/Creadores-Program/Craftsmine/blob/main/%E4%B8%AD%E5%9B%BD%E4%BA%BA/%E8%AF%BB%E6%88%91.md)\n  - [Русский](https://github.com/Creadores-Program/Craftsmine/blob/main/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9/%D0%9F%D0%A0%D0%9E%D0%A7%D0%A2%D0%98%20%D0%9C%D0%95%D0%9D%D0%AF.md)\n\n# Credits/Créditos\n- [Dr1xyDev/MySoft-0.15.x-1.21.x](https://github.com/Dr1xyDev/MySoft-0.15.x-1.21.x) — Referencia de protocolos y compatibilidad MCPE / MCPE protocol & compatibility reference\n- [Google IA Studio](https://aistudio.google.com/apps) — Entorno de experimentación y pruebas / Experimentation & testing environment\n- **[Google Gemini](https://gemini.google.com/)** — Asistencia en ingeniería de protocolos y depuración / Protocol engineering & debugging assistance\n- **[Z.ai](https://z.ai/)** — Asistencia en generación de parches y compilación / Patch generation & build assistance\n- **[Multiversion API](https://github.com/VeoZaxOfficial/Multiversion-API-0.14.x-0.15.10-1.1.x-VeoZax-API-Build-2.0)** — Referencia de protocolos legacy MCPE / Legacy MCPE protocol reference\n- **[Nukkit-Retro](https://github.com/MemoriesOfTime/Nukkit-Retro)** — Referencia de estructura binaria e inventarios MCPE 0.14.x / MCPE 0.14.x binary & inventory reference\n- **[Nukkit-MOT](https://github.com/MemoriesOfTime/Nukkit-MOT)** — Núcleo base del servidor (Protocolo 113) / Base server core (Protocol 113)\n\nHecho en México.\n\nMade in Mexico.\n\n\nCreadores Program ©2026\n",
+  "description": "# CraftsMineNKM (Beta)\n\n![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white)\n![YAML](https://img.shields.io/badge/yaml-%23ffffff.svg?style=for-the-badge&logo=yaml&logoColor=151515)\n\nExtends the compatibility of [Nukkit-MOT](https://github.com/MemoriesOfTime/Nukkit-MOT) to Minecraft Pocket 0.9.x-1.1.x (protocols 17-113), including the 0.9/0.10 wire format ported from [NostalgiaCore 0.9-0.10](https://github.com/oldminecraftcommunity/NostalgiaCore-0.9-0.10)\n\nExtiende la compatibilidad de [Nukkit-MOT](https://github.com/MemoriesOfTime/Nukkit-MOT) a Minecraft Pocket 0.9.x-1.1.x (protocolos 17-113), incluido el formato 0.9/0.10 portado de [NostalgiaCore 0.9-0.10](https://github.com/oldminecraftcommunity/NostalgiaCore-0.9-0.10)\n\n## Selecciona tu Idioma/Select your language:\n  - [Español](https://github.com/Creadores-Program/Craftsmine/blob/main/Espa%C3%B1ol/LEAME.md)\n  - [English](https://github.com/Creadores-Program/Craftsmine/blob/main/English/README.md)\n  - [Português](https://github.com/Creadores-Program/Craftsmine/blob/main/Português/LEIA-ME.md)\n  - [Italiano](https://github.com/Creadores-Program/Craftsmine/blob/main/Italiano/LEGGIMI.md)\n  - [Français](https://github.com/Creadores-Program/Craftsmine/blob/main/Français/LISEZ-MOI.md)\n  - [中国人](https://github.com/Creadores-Program/Craftsmine/blob/main/%E4%B8%AD%E5%9B%BD%E4%BA%BA/%E8%AF%BB%E6%88%91.md)\n  - [Русский](https://github.com/Creadores-Program/Craftsmine/blob/main/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9/%D0%9F%D0%A0%D0%9E%D0%A7%D0%A2%D0%98%20%D0%9C%D0%95%D0%9D%D0%AF.md)\n\n# Credits/Créditos\n- **[NostalgiaCore 0.9-0.10](https://github.com/oldminecraftcommunity/NostalgiaCore-0.9-0.10)** — Referencia de protocolos MCPE 0.9.x/0.10.x / MCPE 0.9.x/0.10.x protocol reference\n- **[Nukkit-MOT-Retro](https://github.com/iOSArchiveMC/Nukkit-MOT-Retro)** — Referencia de protocolos MCPE 0.11.x+ / MCPE 0.11.x+ protocol reference\n- [Dr1xyDev/MySoft-0.15.x-1.21.x](https://github.com/Dr1xyDev/MySoft-0.15.x-1.21.x) — Referencia de protocolos y compatibilidad MCPE / MCPE protocol & compatibility reference\n- [Google IA Studio](https://aistudio.google.com/apps) — Entorno de experimentación y pruebas / Experimentation & testing environment\n- **[Google Gemini](https://gemini.google.com/)** — Asistencia en ingeniería de protocolos y depuración / Protocol engineering & debugging assistance\n- **[Z.ai](https://z.ai/)** — Asistencia en generación de parches y compilación / Patch generation & build assistance\n- **[Multiversion API](https://github.com/VeoZaxOfficial/Multiversion-API-0.14.x-0.15.10-1.1.x-VeoZax-API-Build-2.0)** — Referencia de protocolos legacy MCPE / Legacy MCPE protocol reference\n- **[Nukkit-Retro](https://github.com/MemoriesOfTime/Nukkit-Retro)** — Referencia de estructura binaria e inventarios MCPE 0.14.x / MCPE 0.14.x binary & inventory reference\n- **[Nukkit-MOT](https://github.com/MemoriesOfTime/Nukkit-MOT)** — Núcleo base del servidor (Protocolo 113) / Base server core (Protocol 113)\n\nHecho en México.\n\nMade in Mexico.\n\n\nCreadores Program ©2026\n",
   "detection_confidence": "high",
   "downloads": 0,
   "gallery": [],
@@ -28,22 +33,22 @@
   "server_version": "",
   "source": "https://github.com/Creadores-Program/Craftsmine",
   "stars": 9,
-  "summary": "Multiversion legacy protocol bridge for Nukkit-MOT supporting MCPE 0.14.0 (Protocol 41) through 1.1.x (Protocol 113).",
+  "summary": "Multiversion legacy protocol bridge for Nukkit-MOT supporting MCPE 0.9.x (Protocol 17) through 1.1.x (Protocol 113).",
   "targets": [
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1797775360,
+  "updated_at": 1797880320,
   "versions": [
     {
-      "changelog": "Latest build from main; the assets below are overwritten on every push.\n\n- Commit: `51f2498`\n- Built: 2026/12/20-08:02:36 (America/Mexico_City)\n- Subject: Merge pull request #44 from Creadores-Program/fix/creative-crash-41-84\n- Run: https://github.com/Creadores-Program/Craftsmine/actions/runs/50634789270\n\n- `CraftsmineNKM.jar` — latest Craftsmine plugin build for Nukkit-MOT.",
+      "changelog": "Latest build from main; the assets below are overwritten on every push.\n\n- Commit: `37d9952`\n- Built: 2026/12/20-21:34:08 (America/Mexico_City)\n- Subject: Merge pull request #43 from yefengeeeeeeeeeee:main\n- Run: https://github.com/Creadores-Program/Craftsmine/actions/runs/50722058146\n\n- `CraftsmineNKM.jar` — latest Craftsmine plugin build for Nukkit-MOT.",
       "downloads": 0,
       "files": [
         {
           "filename": "CraftsmineNKM.jar",
           "primary": true,
-          "sha256": "b705bcbc7bcdc99a5ec98d6ba73e8d029399844870da246d872292bbee28fb31",
-          "size": 166060,
+          "sha256": "3aa13ff1673aafa0cbd9c93049b8b1cdccf36eed15da0962ce367fc4981e1575",
+          "size": 195726,
           "url": "https://github.com/Creadores-Program/Craftsmine/releases/download/snapshot/CraftsmineNKM.jar"
         }
       ],
