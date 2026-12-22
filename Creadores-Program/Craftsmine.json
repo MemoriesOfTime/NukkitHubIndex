@@ -10,6 +10,11 @@
       "avatar_url": "https://avatars.githubusercontent.com/u/62834438?v=4",
       "name": "208109916",
       "url": "https://github.com/208109916"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/121912649?v=4",
+      "name": "yefengeeeeeeeeeee",
+      "url": "https://github.com/yefengeeeeeeeeeee"
     }
   ],
   "categories": [],
@@ -38,18 +43,25 @@
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1797880320,
+  "updated_at": 1797969745,
   "versions": [
     {
-      "changelog": "Latest build from main; the assets below are overwritten on every push.\n\n- Commit: `37d9952`\n- Built: 2026/12/20-21:34:08 (America/Mexico_City)\n- Subject: Merge pull request #43 from yefengeeeeeeeeeee:main\n- Run: https://github.com/Creadores-Program/Craftsmine/actions/runs/50722058146\n\n- `CraftsmineNKM.jar` — latest Craftsmine plugin build for Nukkit-MOT.",
+      "changelog": "Latest build from main; the assets below are overwritten on every push.\n\n- Commit: `a849de3`\n- Built: 2026/12/22-14:02:16 (America/Mexico_City)\n- Subject: Merge pull request #48 from Creadores-Program/optimize/config-proguard\n- Run: https://github.com/Creadores-Program/Craftsmine/actions/runs/51156381977\n\n- `CraftsmineNKM.jar` — latest Craftsmine plugin build for Nukkit-MOT.\n- `CraftsmineNKM-min.jar` — minified/optimized ProGuard build for Nukkit-MOT.",
       "downloads": 0,
       "files": [
         {
           "filename": "CraftsmineNKM.jar",
           "primary": true,
-          "sha256": "3aa13ff1673aafa0cbd9c93049b8b1cdccf36eed15da0962ce367fc4981e1575",
-          "size": 195726,
+          "sha256": "1623afabe7a03d2d3fe15a82a520200803181a5037d44fd98a3ed508b58ae5ec",
+          "size": 197992,
           "url": "https://github.com/Creadores-Program/Craftsmine/releases/download/snapshot/CraftsmineNKM.jar"
+        },
+        {
+          "filename": "CraftsmineNKM-min.jar",
+          "primary": false,
+          "sha256": "e813168fd04fc3a976da0ba1c7530432e4ec4dfd5c834df626c6707be3a208a0",
+          "size": 160791,
+          "url": "https://github.com/Creadores-Program/Craftsmine/releases/download/snapshot/CraftsmineNKM-min.jar"
         }
       ],
       "name": "Snapshot",

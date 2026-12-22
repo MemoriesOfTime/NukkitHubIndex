@@ -31,7 +31,7 @@
   "primary_target": "pnx",
   "server_version": "",
   "source": "https://github.com/bragadzz/nevermiss-minecraft",
-  "stars": 0,
+  "stars": 1,
   "summary": "Entrega no servidor o que foi vendido pela NeverMiss.",
   "targets": [
     "pnx"
