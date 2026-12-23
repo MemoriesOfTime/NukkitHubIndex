@@ -24,7 +24,6 @@
   "links": null,
   "manifest_path": "PNXRTP/src/main/resources/plugin.yml",
   "name": "PNXRTP",
-  "pending": true,
   "primary_target": "pnx",
   "server_version": "",
   "source": "https://github.com/fjdjkd619-source/PNXRTP",
@@ -33,6 +32,31 @@
   "targets": [
     "pnx"
   ],
-  "updated_at": 1797889973,
-  "versions": []
+  "updated_at": 1798041181,
+  "versions": [
+    {
+      "changelog": "",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "PNX-Terra-1.0.0.jar",
+          "primary": true,
+          "sha256": "170a0e6a4dacd9000813fd4236d222454720f082672909113061fbfe1068e55a",
+          "size": 11359699,
+          "url": "https://github.com/fjdjkd619-source/PNXRTP/releases/download/PNX-Terra-ConfigPack/PNX-Terra-1.0.0.jar"
+        },
+        {
+          "filename": "powernukkitx.jar",
+          "primary": false,
+          "sha256": "10822d818c1f2c7d423092a235f3f04bd0eb915b2298b204ed1697d7a0dd9539",
+          "size": 93876523,
+          "url": "https://github.com/fjdjkd619-source/PNXRTP/releases/download/PNX-Terra-ConfigPack/powernukkitx.jar"
+        }
+      ],
+      "name": "Config-pack-r16",
+      "prerelease": false,
+      "published_at": 1798041181,
+      "version": "PNX-Terra-ConfigPack"
+    }
+  ]
 }

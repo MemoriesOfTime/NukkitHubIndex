@@ -15,6 +15,11 @@
       "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
       "name": "claude",
       "url": "https://github.com/claude"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/in/29110?v=4",
+      "name": "dependabot[bot]",
+      "url": "https://github.com/apps/dependabot"
     }
   ],
   "categories": [],
@@ -49,6 +54,6 @@
     "nkmot",
     "pnx"
   ],
-  "updated_at": 1797902871,
+  "updated_at": 1797982800,
   "versions": []
 }

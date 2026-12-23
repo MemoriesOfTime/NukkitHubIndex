@@ -33,7 +33,7 @@
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1797740719,
+  "updated_at": 1798038193,
   "versions": [
     {
       "changelog": "v1.1.5\r\nResourcePackCache\r\n- 修复spoof选项误判\r\n\r\nSkinId\r\n- 增加punish选项，自动惩罚关联的账号\r\n- 为了避免误判，只支持版本v1.13.0以上的玩家\r\n\r\nBlobCache\r\n- 修复一些bug\r\n\r\nMisc\r\n- 删除/alias -stats指令\r\n- 修复有时封禁原因变成generic的问题",

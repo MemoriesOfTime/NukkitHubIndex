@@ -292,9 +292,9 @@
       "url": "https://github.com/Warriorrrr"
     },
     {
-      "avatar_url": "https://avatars.githubusercontent.com/u/11252574?v=4",
-      "name": "mja00",
-      "url": "https://github.com/mja00"
+      "avatar_url": "https://avatars.githubusercontent.com/u/12481684?v=4",
+      "name": "EduardWayland",
+      "url": "https://github.com/EduardWayland"
     },
     {
       "avatar_url": "https://avatars.githubusercontent.com/u/43303963?v=4",
@@ -387,6 +387,11 @@
       "url": "https://github.com/3TUSK"
     },
     {
+      "avatar_url": "https://avatars.githubusercontent.com/u/11252574?v=4",
+      "name": "mja00",
+      "url": "https://github.com/mja00"
+    },
+    {
       "avatar_url": "https://avatars.githubusercontent.com/u/3490861?v=4",
       "name": "mikroskeem",
       "url": "https://github.com/mikroskeem"
@@ -462,6 +467,11 @@
       "url": "https://github.com/FixedDev"
     },
     {
+      "avatar_url": "https://avatars.githubusercontent.com/u/49253425?v=4",
+      "name": "espimarisa",
+      "url": "https://github.com/espimarisa"
+    },
+    {
       "avatar_url": "https://avatars.githubusercontent.com/u/224248969?v=4",
       "name": "Smorki",
       "url": "https://github.com/Smorki"
@@ -470,11 +480,6 @@
       "avatar_url": "https://avatars.githubusercontent.com/u/53803019?v=4",
       "name": "rymiel",
       "url": "https://github.com/rymiel"
-    },
-    {
-      "avatar_url": "https://avatars.githubusercontent.com/u/12481684?v=4",
-      "name": "EduardWayland",
-      "url": "https://github.com/EduardWayland"
     }
   ],
   "categories": [
@@ -504,12 +509,12 @@
   "primary_target": "nkx",
   "server_version": "",
   "source": "https://github.com/LuckPerms/LuckPerms",
-  "stars": 2332,
+  "stars": 2333,
   "summary": "A permissions plugin",
   "targets": [
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1796937265,
+  "updated_at": 1798055024,
   "versions": []
 }
