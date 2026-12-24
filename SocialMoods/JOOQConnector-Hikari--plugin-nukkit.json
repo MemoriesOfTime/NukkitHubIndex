@@ -1,0 +1,75 @@
+{
+  "api_version": "1.0.13",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/83061703?v=4",
+      "name": "MEFRREEX",
+      "url": "https://github.com/MEFRREEX"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/181246913?v=4",
+      "name": "SocialMoods",
+      "url": "https://github.com/SocialMoods"
+    }
+  ],
+  "categories": [],
+  "created_at": 1798093754,
+  "dependencies": [],
+  "description": "# JOOQConnector\nA library for working with databases using JOOQ ORM for Java.\n\n[![License: GNU GPLv3](https://img.shields.io/badge/License-GNU%20GPLv3-yellow)](https://github.com/SocialMoods/JOOQConnector-Hikari/blob/main/LICENSE)\n[![Version](https://img.shields.io/badge/Version-1.0.1-brightgreen)](https://github.com/MEFRREEX/JOOQConnector/releases/tag/1.0.1)\n[![Jitpack](https://jitpack.io/v/MEFRREEX/JOOQConnector.svg)](https://jitpack.io/#MEFRREEX/JOOQConnector)\n\n## 📖 Overview\n**JOOQConnector** is a Java library designed for easy interaction with databases using the JOOQ ORM. It includes built-in support for SQLite and MySQL databases and is designed to work with various server software like Bukkit, Nukkit, PowerNukkitX, JukeboxMC, and WaterdogPE.\n\n### ✨ Features\n- **SQLite3 and MySQL Support**: Seamless integration with SQLite and MySQL databases.\n- **No Unnecessary Logs**: Disable JOOQ logo and tips from appearing in the logs.\n- **Bundled Drivers**: Includes SQLite, and MySQL drivers in the JAR.\n- **Cross-Platform Support**: Compatible with different Minecraft server software.\n\n## 🛠 Code Examples\n\n### Disable JOOQ Logs\nYou can disable the printing of the JOOQ logo and tips:\n```java\nJOOQConnector.setJOOQMessagesEnabled(false);\n```\n\n### SQLite3 Example\n```java\nTable<?> table = DSL.table(\"test\");\nSQLiteDatabase database = new SQLiteDatabase(new File(\"database.db\"));\n\n// Creating table\ndatabase.getConnection().thenAcceptAsync(connection -> {\n    DSL.using(connection)\n            .createTableIfNotExists(table)\n            .column(\"id\", SQLDataType.INTEGER)\n            .column(\"data\", SQLDataType.VARCHAR)\n            .unique(\"id\")\n            .execute();\n}).join();\n\n// Inserting value into the table\ndatabase.getConnection().thenAcceptAsync(connection -> {\n    DSL.using(connection).insertInto(table)\n            .set(DSL.field(\"id\"), 1)\n            .set(DSL.field(\"data\"), \"Test string\")\n            .execute();\n}).join();\n\n// Getting value from the table\nString value = database.getConnection().thenApplyAsync(connection -> {\n    Result<Record> result = DSL.using(connection).select()\n            .from(table)\n            .where(DSL.field(\"id\").eq(1))\n            .fetch();\n    return result.isEmpty() ? null : result.get(0).get(DSL.field(\"data\", String.class));\n}).join();\n\nSystem.out.println(\"Value from table: \" + value);\n```\n\n### MySQL Example\n```java\nMySQLDatabase database = new MySQLDatabase(\"127.0.0.1:3306\", \"database\", \"user\", \"password\");\n\n// The rest of the code is identical to the SQLite example...\n```\n\n### Switching Between SQLite and MySQL\n```java\nIDatabase database = sqlite ? \n    new SQLiteDatabase(new File(\"database.db\")) : \n    new MySQLDatabase(\"127.0.0.1:3306\", \"database\", \"user\", \"password\");\n```\n\n### Organizing Database Operations in a Class\n```java\npublic class Database {\n\n    private final IDatabase database;\n    private final Table<?> table;\n\n    public Database(IDatabase database, Table<?> table) {\n        this.database = database;\n        this.table = table;\n\n        database.getConnection().thenAcceptAsync(connection -> {\n            DSL.using(connection)\n                    .createTableIfNotExists(table)\n                    .column(\"id\", SQLDataType.INTEGER)\n                    .column(\"data\", SQLDataType.VARCHAR)\n                    .unique(\"id\")\n                    .execute();\n        }).join();\n    }\n\n    public CompletableFuture<Void> addValue(int id, String data) {\n        return database.getConnection().thenAcceptAsync(connection -> {\n            DSL.using(connection).insertInto(table)\n                    .set(DSL.field(\"id\"), id)\n                    .set(DSL.field(\"data\"), data)\n                    .execute();\n        });\n    }\n\n    public CompletableFuture<String> getValue(int id) {\n        return database.getConnection().thenApplyAsync(connection -> {\n            Result<Record> result = DSL.using(connection).select()\n                    .from(table)\n                    .where(DSL.field(\"id\").eq(id))\n                    .fetch();\n\n            return result.isEmpty() ? null : result.get(0).get(DSL.field(\"data\", String.class));\n        });\n    }\n}\n```\n\n## 🔌 Installation\n\n### Plugin Setup\nIf you're not using the standalone API version, place the plugin JAR in your server's `plugins` folder.\n\n### Maven\nAdd the following repository and dependency to your `pom.xml`:\n\n```xml\n<repositories>\n    <repository>\n        <id>jitpack.io</id>\n        <url>https://jitpack.io</url>\n    </repository>\n</repositories>\n\n<dependency>\n    <groupId>com.github.MEFRREEX</groupId>\n    <artifactId>JOOQConnector</artifactId>\n    <version>1.0.1</version>\n    <scope>provided</scope>\n</dependency>\n```\n\n### Gradle\nAdd the following repository and dependency to your `build.gradle`:\n\n```groovy\nrepositories {\n    mavenCentral()\n    maven { url 'https://jitpack.io' }\n}\n\ndependencies {\n    implementation 'com.github.MEFRREEX:JOOQConnector:1.0.1'\n}\n```\n\n___\n\n[Switch to Russian](https://github.com/SocialMoods/JOOQConnector-Hikari/blob/main/README_ru.md)",
+  "detection_confidence": "medium",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/181246913?v=4",
+  "id": "SocialMoods/JOOQConnector-Hikari--plugin-nukkit",
+  "license": {
+    "id": "GPL-3.0",
+    "name": "GNU General Public License v3.0",
+    "url": "https://spdx.org/licenses/GPL-3.0.html"
+  },
+  "links": null,
+  "manifest_path": "plugin-nukkit/src/main/resources/plugin.yml",
+  "name": "JOOQConnector",
+  "primary_target": "nkx",
+  "server_version": "",
+  "source": "https://github.com/SocialMoods/JOOQConnector-Hikari",
+  "stars": 0,
+  "summary": "A library for working with databases using JOOQ ORM for Java",
+  "targets": [
+    "nkx",
+    "nkmot"
+  ],
+  "updated_at": 1798096205,
+  "versions": [
+    {
+      "changelog": "Built from latest sources\r\n\r\n**Full Changelog**: https://github.com/SocialMoods/JOOQConnector-Hikari/commits/1.0.2",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "JOOQConnector-Nukkit-1.0.2.jar",
+          "primary": true,
+          "sha256": "216ee3a57919cdacca92dff84087794d60110e5f78b89055b7cbffa74f1d5112",
+          "size": 22493946,
+          "url": "https://github.com/SocialMoods/JOOQConnector-Hikari/releases/download/1.0.2/JOOQConnector-Nukkit-1.0.2.jar"
+        },
+        {
+          "filename": "JOOQConnector-PNX-1.0.2.jar",
+          "primary": false,
+          "sha256": "7c20a0d9714bf6dd64157e2f1d48d53eeced3bb5bd52ae427b85092a48a3e75a",
+          "size": 22493943,
+          "url": "https://github.com/SocialMoods/JOOQConnector-Hikari/releases/download/1.0.2/JOOQConnector-PNX-1.0.2.jar"
+        },
+        {
+          "filename": "JOOQConnector-WaterdogPE-1.0.2.jar",
+          "primary": false,
+          "sha256": "16f303eaf3dd2e4c23ea2bc14520ace9f4866d8bbf6bd5551f7f711f08e85e83",
+          "size": 22493973,
+          "url": "https://github.com/SocialMoods/JOOQConnector-Hikari/releases/download/1.0.2/JOOQConnector-WaterdogPE-1.0.2.jar"
+        }
+      ],
+      "name": "1.0.2",
+      "prerelease": false,
+      "published_at": 1798096205,
+      "version": "1.0.2"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "api_version": "1.0.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/181246913?v=4",
+      "name": "SocialMoods",
+      "url": "https://github.com/SocialMoods"
+    }
+  ],
+  "categories": [],
+  "created_at": 1798069902,
+  "dependencies": [],
+  "description": "# NGps\n\nПлагин для Nukkit-MOT, который показывает направление и расстояние до заданных координат в текущем мире.\nТак же поддерживаются все Nukkit-MOT совместимые форки (в т.ч Lumi)\n\n![Указатель навигации NGps](https://raw.githubusercontent.com/SocialMoods/NGps/master/img/img.png)\n\n## Команды\n\n- `/gps <x> <y> <z>` — включить навигацию к указанным координатам.\n- `/gps` — остановить навигацию.\n- `/gpsadmin reload` — перечитать настройки и локализацию.\n\nДля навигации нужно право `ngps.command`, для перезагрузки - `ngps.admin`",
+  "detection_confidence": "high",
+  "downloads": 0,
+  "gallery": [
+    {
+      "created": "2026-12-24",
+      "description": "",
+      "title": "Указатель навигации NGps",
+      "url": "https://raw.githubusercontent.com/SocialMoods/NGps/master/img/img.png"
+    }
+  ],
+  "icon_url": "https://avatars.githubusercontent.com/u/181246913?v=4",
+  "id": "SocialMoods/NGps",
+  "license": {
+    "id": "ARR",
+    "name": "All Rights Reserved",
+    "url": ""
+  },
+  "links": null,
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "NGps",
+  "primary_target": "nkmot",
+  "server_version": "",
+  "source": "https://github.com/SocialMoods/NGps",
+  "stars": 0,
+  "summary": "Gps plugin Nukkit-MOT",
+  "targets": [
+    "nkmot"
+  ],
+  "updated_at": 1798070340,
+  "versions": [
+    {
+      "changelog": "Built from latest sources",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "NGps-1.0.0.jar",
+          "primary": true,
+          "sha256": "1ed126fc67d92107ca3480b4ce535a53136ff4d297e449a5aa61d5c4397cfdd0",
+          "size": 28038,
+          "url": "https://github.com/SocialMoods/NGps/releases/download/1.0.0/NGps-1.0.0.jar"
+        }
+      ],
+      "name": "Release",
+      "prerelease": false,
+      "published_at": 1798070340,
+      "version": "1.0.0"
+    }
+  ]
+}
