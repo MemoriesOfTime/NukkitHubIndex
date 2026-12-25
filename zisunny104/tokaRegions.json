@@ -34,9 +34,14 @@
       "dependency_type": "optional",
       "plugin_id": "tokaSigns",
       "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "tokaNPC",
+      "version_range": ""
     }
   ],
-  "description": "# tokaRegions\n\n區域插件：把世界劃分成區域，設定保護模式、購地條件、稅務與公有帳戶，並管理玩家戶籍。\n\n## 保護模式\n\n| 模式 | 誰能建造與互動 |\n| --- | --- |\n| `open` | 所有人 |\n| `protect` | 管理員，以及至少擁有一塊領地的玩家；領地內由領地規則決定 |\n| `lock` | 沒有人（含管理員） |\n\n- 允許名單：在 `protect` 區域不需要領地也能動。\n- 限制名單：即使區域是 `open` 也不能動。\n- 區域外的處理由 `protection.outside` 決定，值同上。\n\n## 指令\n\n| 指令 | 說明 | 權限 |\n| --- | --- | --- |\n| `/region`、`/region info`、`/region list` | 查看區域 | `tokaregions.use` |\n| `/region household` | 查看或變更戶籍 | `tokaregions.use` |\n| `/region set`、`/region add`、`/region delete` | 以選區建立、追加、刪除 | `tokaregions.admin` |\n| `/region mode`、`/region allow`、`/region restrict`、`/region unlist` | 保護模式與名單 | `tokaregions.admin` |\n| `/region land`、`/region tax`、`/region treasury` | 購地、稅率、公有帳戶 | `tokaregions.admin` |\n\n管理員的區域視窗可完成模式、名單與區域外設定。完整指令用 `/region help` 查看。\n\n## 設定 config.yml\n\n- `protection.enforce`、`protection.new-region`、`protection.outside`\n- `household.villages`、`household.player-change`\n- `selection.*`、`treasury.currency`\n\n補齊使用 `delete`，`del` 仍可手動輸入；`set` 建立區域，`add` 追加選區，兩者用途不同。\n\n## 依賴\n\n### 必要\n\n| 項目 | 用途 |\n| --- | --- |\n| Nukkit | 伺服器核心 |\n\n### 選用\n\n| 項目 | 用途 |\n| --- | --- |\n| tokaDisplay | 名稱標籤顯示戶籍 |\n| tokaEconomy | 區域公有帳戶 |\n| tokaLand | 把區域規則交給領地 |\n| tokaProfiles | 舊名稱戶籍對應玩家 |\n| tokaProtect | 從區域視窗設定保護旗標 |\n| tokaSigns | 戶政告示牌 |\n| BoundingBoxAPI | 顯示區域外框 |\n\njar 內已包含，不需另外安裝：tokaStorage（GPL-3.0）、tokaI18n（GPL-3.0）、Gson（Apache-2.0）、SnakeYAML（Apache-2.0）、SQLite JDBC（Apache-2.0）、SLF4J（MIT）。\n\nJava 版本見 `pom.xml`。建置：`build.ps1`。\n\n## 授權\n\n以 [GNU General Public License v3.0](https://github.com/zisunny104/tokaRegions/blob/main/LICENSE) 授權。\n\nCopyright © zisunny104 與貢獻者。\n\n\n## 指令入口\n\n`/region` 顯示插件簡介與可用入口，`/region help` 查看完整指令說明。\n`/region menu` 開啟一般視窗，依原有功能權限提供操作。\n後台使用文字指令；視窗需在遊戲內開啟。\n",
+  "description": "# tokaRegions\n\n區域插件：把世界劃分成區域，設定保護模式、購地條件、稅務與公有帳戶，並管理玩家戶籍。\n\n## 保護模式\n\n| 模式 | 誰能建造與互動 |\n| --- | --- |\n| `open` | 所有人 |\n| `protect` | 管理員，以及至少擁有一塊領地的玩家；領地內由領地規則決定 |\n| `lock` | 沒有人（含管理員） |\n\n- 允許名單：在 `protect` 區域不需要領地也能動。\n- 限制名單：即使區域是 `open` 也不能動。\n- 區域外的處理由 `protection.outside` 決定，值同上。\n- 水和岩漿、活塞、漏斗、發射器與投擲器不能跨越 `protect` 或 `lock` 區域的邊界；同一區域內、`open` 區域與區域外之間照常運作，不受 `protection.outside` 影響。\n\n## 指令\n\n| 指令 | 說明 | 權限 |\n| --- | --- | --- |\n| `/region`、`/region info`、`/region list` | 查看區域 | `tokaregions.use` |\n| `/region household` | 查看或變更戶籍 | `tokaregions.use` |\n| `/region set`、`/region add`、`/region delete` | 以選區建立、追加、刪除 | `tokaregions.admin` |\n| `/region mode`、`/region allow`、`/region restrict`、`/region unlist` | 保護模式與名單 | `tokaregions.admin` |\n| `/region land`、`/region tax`、`/region treasury` | 購地、稅率、公有帳戶 | `tokaregions.admin` |\n\n管理員的區域視窗可完成模式、名單與區域外設定。完整指令用 `/region help` 查看。\n\n## 戶政告示牌\n\n需要 tokaSigns。第一行寫 `household`，其餘留空；建立權限為 `tokaSigns.type.household`（預設 OP）。點牌子開啟戶政視窗。\n\n## NPC 按鈕\n\n有 tokaNPC 時，角色包的按鈕可用 `regions.household` 開啟戶政視窗，需 `tokaregions.use`；沒有 tokaNPC 時不受影響。\n\n## 設定 config.yml\n\n- `protection.enforce`、`protection.new-region`、`protection.outside`\n- `household.villages`、`household.player-change`\n- `selection.*`、`treasury.currency`\n\n補齊使用 `delete`，`del` 仍可手動輸入；`set` 建立區域，`add` 追加選區，兩者用途不同。\n\n## 依賴\n\n### 必要\n\n| 項目 | 用途 |\n| --- | --- |\n| Nukkit | 伺服器核心 |\n\n### 選用\n\n| 項目 | 用途 |\n| --- | --- |\n| tokaDisplay | 名稱標籤顯示戶籍 |\n| tokaEconomy | 區域公有帳戶 |\n| tokaLand | 把區域規則交給領地 |\n| tokaNPC | NPC 按鈕開啟戶政視窗 |\n| tokaProfiles | 舊名稱戶籍對應玩家 |\n| tokaProtect | 從區域視窗設定保護旗標 |\n| tokaSigns | 戶政告示牌 |\n| BoundingBoxAPI | 顯示區域外框 |\n\njar 內已包含，不需另外安裝：tokaStorage（GPL-3.0）、tokaI18n（GPL-3.0）、Gson（Apache-2.0）、SnakeYAML（Apache-2.0）、SQLite JDBC（Apache-2.0）、SLF4J（MIT）。\n\nJava 版本見 `pom.xml`。建置：`build.ps1`。\n\n## 授權\n\n以 [GNU General Public License v3.0](https://github.com/zisunny104/tokaRegions/blob/main/LICENSE) 授權。\n\nCopyright © zisunny104 與貢獻者。\n\n\n## 指令入口\n\n`/region` 顯示插件簡介與可用入口，`/region help` 查看完整指令說明。\n`/region menu` 開啟一般視窗，依原有功能權限提供操作。\n後台使用文字指令；視窗需在遊戲內開啟。\n\n## Plan 整合\n\n在 Plan 網頁顯示區域數、戶籍人數與各區人數、領地數，不含座標。欄位：households、claims。管理指令（tokaregions.admin）：`/region plan status`、`/region plan mode <auto|enable|disable>`、`/region plan fields <all|none|欄位...>`。\n",
   "detection_confidence": "medium",
   "downloads": 0,
   "gallery": [],
@@ -59,8 +64,42 @@
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1797780590,
+  "updated_at": 1798215970,
   "versions": [
+    {
+      "changelog": "- 液體、活塞、漏斗、發射器、投擲器不能跨越受保護區域邊界\n- 阻擋從區域旁伸入的操作\n- tokaNPC 動作 regions.household；Plan 顯示區域、戶數與領地\n- 發射器保護需要含 BlockDispenseEvent 的核心\n\nSHA-256: `3024254bf8dd5ff34e7c1561fac5935ebdf63390dfa986f469dcefe8a551edba`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaRegions-0.3.1.jar",
+          "primary": true,
+          "sha256": "3024254bf8dd5ff34e7c1561fac5935ebdf63390dfa986f469dcefe8a551edba",
+          "size": 12865081,
+          "url": "https://github.com/zisunny104/tokaRegions/releases/download/v0.3.1/tokaRegions-0.3.1.jar"
+        }
+      ],
+      "name": "tokaRegions 0.3.1",
+      "prerelease": false,
+      "published_at": 1798215970,
+      "version": "v0.3.1"
+    },
+    {
+      "changelog": "- 戶政告示牌以 `household` 註冊\n\nSHA-256: `20d9236cc496c639449ae185b166af828d86b13644f5e411b69ae1508d1c375c`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaRegions-0.2.0.jar",
+          "primary": true,
+          "sha256": "20d9236cc496c639449ae185b166af828d86b13644f5e411b69ae1508d1c375c",
+          "size": 12840602,
+          "url": "https://github.com/zisunny104/tokaRegions/releases/download/v0.2.0/tokaRegions-0.2.0.jar"
+        }
+      ],
+      "name": "tokaRegions 0.2.0",
+      "prerelease": false,
+      "published_at": 1798148420,
+      "version": "v0.2.0"
+    },
     {
       "changelog": "- 根指令提供簡介，`/region menu` 查看區域與戶籍。\n- 視窗功能依權限提供，指令提示移除重複別名。\n- 修正視窗開啟受阻時的回應處理。\n\n已通過 44 項自動測試，使用 JDK 21 編譯。\n\n升級時替換 JAR，保留原設定與資料目錄。\n\n[使用說明](https://github.com/zisunny104/tokaRegions/blob/v0.1.51/README.md)\n[完整變更](https://github.com/zisunny104/tokaRegions/compare/v0.1.46...v0.1.51)",
       "downloads": 0,

@@ -85,7 +85,7 @@
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1795080915,
+  "updated_at": 1798159589,
   "versions": [
     {
       "changelog": "### 🔧 Cambios\r\n- Migración de SQLite a **H2 Database**.\r\n- Corrección de conflictos relacionados con SQLite JDBC.\r\n- Integración del controlador H2 dentro del JAR mediante Maven Shade.\r\n- Aislamiento de las dependencias de H2 para evitar conflictos con otros plugins.\r\n- Actualización de la configuración de almacenamiento.\r\n- Mejoras en la conexión y gestión de la base de datos.\r\n\r\n**Nota:** H2 se encuentra integrado en el plugin. No necesitas instalar dependencias adicionales.",

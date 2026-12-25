@@ -639,7 +639,7 @@
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1798088962,
+  "updated_at": 1798159049,
   "versions": [
     {
       "changelog": "# 5.9 build 3986\r\n\r\nThis is a bugfix release for bug in previous release that prevented startup on some setups.\r\n\r\nPrevious release change log https://github.com/plan-player-analytics/Plan/releases/tag/5.9.3983\r\n\r\n# Bugfixes\r\n\r\n- Fixed database index creation on MySQL when running with innodb_default_row_format='COMPACT' instead of 'DYNAMIC' (related error: \"Specified key was too long; max key length is 3072 bytes\")",

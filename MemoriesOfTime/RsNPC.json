@@ -91,18 +91,18 @@
       "downloads": 0,
       "files": [
         {
-          "filename": "RsNPC-2.5.2-NKX.jar",
-          "primary": true,
-          "sha256": "e426a4f43eaba56b3bf90da0b5f4c4176045331edfb4e3d3fae1483670a3b9c3",
-          "size": 144968,
-          "url": "https://github.com/MemoriesOfTime/RsNPC/releases/download/v2.5.2/RsNPC-2.5.2-NKX.jar"
-        },
-        {
           "filename": "RsNPC-2.5.2.jar",
-          "primary": false,
+          "primary": true,
           "sha256": "40c9b01c85418fd95b80b620bdea6f763c9ff2b13f7cc9e1d16181275f9644ae",
           "size": 147822,
           "url": "https://github.com/MemoriesOfTime/RsNPC/releases/download/v2.5.2/RsNPC-2.5.2.jar"
+        },
+        {
+          "filename": "RsNPC-2.5.2-NKX.jar",
+          "primary": false,
+          "sha256": "e426a4f43eaba56b3bf90da0b5f4c4176045331edfb4e3d3fae1483670a3b9c3",
+          "size": 144968,
+          "url": "https://github.com/MemoriesOfTime/RsNPC/releases/download/v2.5.2/RsNPC-2.5.2-NKX.jar"
         }
       ],
       "name": "v2.5.2",
@@ -115,16 +115,16 @@
       "downloads": 0,
       "files": [
         {
-          "filename": "RsNPC-2.5.0-NKX.jar",
-          "primary": true,
-          "size": 136360,
-          "url": "https://github.com/MemoriesOfTime/RsNPC/releases/download/v2.5.0/RsNPC-2.5.0-NKX.jar"
-        },
-        {
           "filename": "RsNPC-2.5.0.jar",
-          "primary": false,
+          "primary": true,
           "size": 138716,
           "url": "https://github.com/MemoriesOfTime/RsNPC/releases/download/v2.5.0/RsNPC-2.5.0.jar"
+        },
+        {
+          "filename": "RsNPC-2.5.0-NKX.jar",
+          "primary": false,
+          "size": 136360,
+          "url": "https://github.com/MemoriesOfTime/RsNPC/releases/download/v2.5.0/RsNPC-2.5.0-NKX.jar"
         }
       ],
       "name": "v2.5.0",

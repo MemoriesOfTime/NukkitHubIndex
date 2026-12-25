@@ -1,0 +1,67 @@
+{
+  "api_version": "1.0.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/18164643?v=4",
+      "name": "zisunny104",
+      "url": "https://github.com/zisunny104"
+    }
+  ],
+  "categories": [],
+  "created_at": 1798166682,
+  "dependencies": [
+    {
+      "dependency_type": "optional",
+      "plugin_id": "tokaDisplay",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "tokaProfiles",
+      "version_range": ""
+    }
+  ],
+  "description": "# tokaNPC\n\n可點擊的角色插件：導覽、領獎勵、辦業務。外型可以是玩家造型或原版生物，不需要資源包；也可以用附資源包的自訂模型。指令是 `/npc`。第一次使用請看[教學](https://github.com/zisunny104/tokaNPC/blob/main/docs/TUTORIAL.md)。\n\n角色由三個部分組成，互不寫死：\n\n| 部分 | 內容 | 位置 |\n| --- | --- | --- |\n| 角色包 | 外型、台詞、點擊後做什麼 | `plugins/tokaNPC/npcs/<id>/npc.yml` |\n| 擺放 | 世界、座標、面向、出現時間 | `plugins/tokaNPC/npcs.yml`，用指令維護 |\n| 動作與條件 | 實際做的事 | 由其他插件註冊 |\n\n## 指令\n\n| 指令 | 說明 |\n| --- | --- |\n| `/npc`、`/npc help [頁碼]` | 簡介、說明 |\n| `/npc edit [編號]` | 編輯視窗；潛行點角色也能開 |\n| `/npc list [頁碼]`、`info <編號>` | 擺放清單、位置、狀態與按鈕問題 |\n| `/npc place <角色包> [編號]` | 放在腳下，面向自己的方向 |\n| `/npc place <角色包> [編號] at <世界> <x> <y> <z> [面向]` | 放在指定位置，後台可用 |\n| `/npc move <編號> [at <世界> <x> <y> <z> [面向]]` | 移到腳下或指定位置；省略面向時不變 |\n| `/npc turn <編號> [面向]` | 轉向指定角度；省略時和自己看的方向相同 |\n| `/npc path <編號> add [停秒數]\\|undo\\|list` | 巡邏路線：加入腳下這一點、拿掉最後一點、查看 |\n| `/npc path <編號> clear [confirm]` | 清除巡邏路線 |\n| `/npc show\\|hide <編號>` | 顯示、隱藏 |\n| `/npc name <編號> <名稱\\|->` | 覆寫名稱，`-` 還原 |\n| `/npc time <編號> <開始\\|-> <結束\\|->` | 出現期間，`-` 表示不限 |\n| `/npc pack-set <編號> <角色包>` | 更換角色包 |\n| `/npc remove <編號> [confirm]` | 移除 |\n| `/npc tp <編號>` | 前往 |\n| `/npc pack list\\|reload`、`pack check <角色包>` | 清單、重新安裝與讀取、檢查 |\n| `/npc actions` | 目前可用的動作與條件 |\n| `/npc reload`、`status` | 重讀設定與資料、數量 |\n\n- x、z 寫整數時取方塊中央；玩家可用 `~`。面向為角度：0 南、90 西、180 北、270 東。\n- 編號只用小寫英文、數字與連字號。\n- 其他插件管理的角色（編號含 `:`）只能用 `list`、`info`、`tp`。\n\n| 權限 | 預設 | 用途 |\n| --- | --- | --- |\n| `tokaNPC.use` | 所有人 | 點擊角色、`/npc`、`/npc help` |\n| `tokaNPC.admin` | OP | 其他全部，含編輯視窗與潛行點角色 |\n\n## 角色包\n\n將 ZIP 放入 `plugins/tokaNPC/npcs/`，執行 `/npc pack reload`。ZIP 內為一個與 `id` 同名的資料夾。版本較新才會更新，舊版備份於 `pack-backups/`；在伺服器上改過的角色包不會被覆蓋。也可直接建立資料夾。\n\n```yaml\nid: station_cat\nuuid: 5a5cf1a1-0f3a-4d0c-8c7e-0d6fd1f3b9e2   # 每個角色包不同，之後不變\nversion: 1.0.0\nformat: 1\ntitle: 站長\nname: 小花\nentity: cat\npose: sit\ngreeting: [喵。, 呼嚕呼嚕……]\n```\n\n| 欄位 | 預設 | 說明 |\n| --- | --- | --- |\n| `id`、`uuid`、`version`、`format`、`name` | 必填 | `format` 為 1 |\n| `entity` | `player` | `player` 或支援的生物 |\n| `skin` | 內建造型 | 包內 PNG，64×64 或 128×128 |\n| `arms` | `wide` | `wide`、`slim` |\n| `hand`、`armor` | 無 | 物品識別碼；`armor` 可填 `head`、`chest`、`legs`、`feet` |\n| `baby`、`variant`、`color` | 無 | 只用於支援的生物 |\n| `pose` | `stand` | `stand`、`sit`、`sneak`、`sleep`，或依 `when` 切換的清單；`sit` 只用於支援的生物 |\n| `model` | 無 | 自訂模型的識別碼，如 `toka:robot`；角色包要附 `resource_pack/`，安裝後完整重啟。它會送給每位玩家，只安裝可信任的 ZIP |\n| `scale` | `1.0` | 0.25–3.0 |\n| `name-visible` | `always` | `always`、`look`、`never` |\n| `look-at-player` | `true` | 有人靠近時轉頭 |\n| `greeting` | 無 | 台詞，文字或清單，清單隨機取一則 |\n| `reactions` | 無 | 玩家走近（`near`）、點擊（`click`）、動作結束（`success`、`refused`）、閒著（`idle`）或其他插件的事件（如 `train.arrive`）時，揮手或拍手（`wave`、`swing`、`clap`）、走一小圈（`spin`）、發出音效（`sound`）或說話，見[教學](https://github.com/zisunny104/tokaNPC/blob/main/docs/TUTORIAL.md) |\n| `use-text` | 語系檔 | 觸控裝置的互動按鈕 |\n| `click` | 無 | 點一下就執行的動作，不可與 `buttons` 同時使用 |\n| `buttons` | 無 | 要玩家選擇時的選單，每層最多 16 個，最多三層 |\n\n支援的生物：`cat`、`fox`、`wolf`、`ocelot`、`rabbit`、`chicken`、`cow`、`mooshroom`、`pig`、`sheep`、`goat`、`panda`、`polar_bear`、`horse`、`donkey`、`mule`、`llama`、`camel`、`armadillo`、`sniffer`、`turtle`、`frog`、`villager`、`wandering_trader`、`iron_golem`、`snow_golem`、`copper_golem`、`parrot`、`allay`、`bee`、`axolotl`。\n\n外型欄位無效時改用內建造型或預設值，後台提示一行；`/npc pack check` 可再次查看。\n\n### 點一下會發生什麼\n\n預設不開視窗。角色說的話一律是聊天訊息，只有點擊的玩家看得到，並帶角色名稱。攻擊、右鍵與觸控按鈕的效果相同。\n\n| 角色包寫了 | 點一下 |\n| --- | --- |\n| 只有 `greeting` | 說一句，清單隨機 |\n| `click` | 直接執行動作，用台詞回覆結果 |\n| `buttons`，可用的有兩個以上 | 開選單，`greeting` 顯示在視窗內 |\n| `buttons`，可用的只有一個 | 直接執行該按鈕，不開視窗 |\n| `buttons`，沒有可用的 | 說 `greeting`；沒寫時說「現在沒有開放」 |\n\n按鈕的內容是 `text` 時，一次說完，清單每項一則訊息；是 `buttons` 時，下一層也依上表判斷。動作本身可能開啟視窗，例如商店。\n\n### 直接執行\n\n```yaml\nclick:\n  action: rewards.claim\n  args: {activity: baker_bread}\n  reply:\n    done: ['這 {amount} 個麵包給你。', '趁熱吃！']\n    used: 今天的已經給你囉，{next} 以後再來。\n```\n\n`click` 可用 `action`、`args`、`require`、`permission`、`when`、`reply`，意義與按鈕相同。`require`、`permission`、`when` 不符合時說 `closed` 的台詞。上一次還沒有結果時，再點不會重複執行。\n\n### 台詞\n\n`reply` 寫成文字或清單時，用於動作成功；寫成對照表時，依結果分別指定。沒寫的結果使用語系檔的預設。清單隨機取一則，佔位符沒有內容的台詞會略過。\n\n| 結果 | 意義 |\n| --- | --- |\n| `done` | 成功 |\n| `used` | 這一期已領過 |\n| `full`、`partial` | 背包放不下、只放得下一部分 |\n| `kept`、`review` | 暫時發不出、需管理員確認 |\n| `unmet`、`closed` | 條件未達成、未開放 |\n| `failed` | 其他失敗 |\n\n`{player}` 隨時可用，其他佔位符由動作提供；`{next}` 顯示為「明天 00:00」這類說法。`rewards.claim` 的佔位符見 tokaRewards 的 `docs/ACTIVITIES.md`。\n\n### 按鈕\n\n`action`、`text`、`buttons` 三項恰好填一項。\n\n| 欄位 | 說明 |\n| --- | --- |\n| `label`、`icon` | 文字、客戶端材質路徑 |\n| `action`、`args` | 動作 ID 與參數 |\n| `text` | 說明文字，清單每項一則訊息 |\n| `buttons` | 子選單 |\n| `require` | 條件清單 `[{id: ..., args: {...}}]`，全部成立才顯示 |\n| `permission` | 需要的權限 |\n| `when` | 時間規則 |\n| `reply` | 動作結果的台詞 |\n\n不符合條件、動作或條件未註冊、條件的參數不正確，或含有看不懂的欄位時，按鈕不顯示。\n\n### 時間規則\n\n用於按鈕與擺放的 `when`。所列條件全部符合才成立，省略的不限制。\n\n```yaml\nwhen:\n  from: '2026-12-24'                      # 含；可加時間與時區，如 2026-12-24T18:00:00+08:00\n  until: '2026-12-27'                     # 不含\n  days: [sat, sun]                        # mon tue wed thu fri sat sun\n  times: ['07:00-09:00', '22:00-02:00']   # 跨午夜算開始的那一天；時段不可重疊\n  zone: Asia/Taipei                       # 省略時用 config.yml 的 timezone\n```\n\n擺放的星期與時段需在 `npcs.yml` 填寫後執行 `/npc reload`。\n\n## 教學與範例\n\n[docs/TUTORIAL.md](https://github.com/zisunny104/tokaNPC/blob/main/docs/TUTORIAL.md)：第一個角色、各項功能、進階條件與組合範例（每日麵包師傅、節慶角色、服務台、輪班）。\n\n[docs/API.md](https://github.com/zisunny104/tokaNPC/blob/main/docs/API.md)：其他插件串接，包含由插件設定與管理的角色。\n\n## 給其他插件\n\n公開靜態方法在 `dev.toka.npc.Main`，只用 JDK 與 Nukkit 型別，可用反射呼叫。需在主執行緒、tokaNPC 啟用後呼叫。\n\n| 方法 | 用途 |\n| --- | --- |\n| `registerAction(Plugin, id, name, description, String[] required, String[] optional, BiPredicate available, BiFunction run)` | 註冊或更新動作 |\n| `unregisterAction(Plugin, id)` | 移除動作 |\n| `registerCondition(Plugin, id, description, String[] required, String[] optional, BiPredicate test)` | 註冊 `require` 用的條件 |\n| `registerActionCheck(Plugin, id, Function check)` | 檢查參數，供 `/npc pack check` 使用 |\n| `actions()` | 已註冊的動作 ID |\n\n回呼收到玩家與不可修改的參數表，另含 `npc.id`、`npc.pack`、`npc.world`、`npc.x`、`npc.y`、`npc.z`。`available` 與 `test` 需快速且不讀寫檔案。\n\n`run` 回傳 `CompletionStage<Map<String, String>>`，在事情有結果時完成，可在任何執行緒。`result` 是結果代碼（見「台詞」，也可自訂小寫代碼），其餘的鍵是台詞的佔位符；`next` 可用 ISO 8601 時刻。動作不自行傳訊息，由角色說出。`null` 表示不必說話，例如玩家關閉確認視窗。立即有結果時回傳 `CompletableFuture.completedFuture(Map.of(\"result\", \"done\"))`。扣款與發獎需等實際結果。\n\n`available` 只決定按鈕是否顯示；`click` 不檢查它，因此 `run` 要自行判斷並回報 `closed`。\n\n權限、餘額與冷卻由提供動作的插件檢查。插件停用時自動移除其動作；tokaNPC 可能較晚啟用，請監聽 `PluginEnableEvent` 補註冊。\n\n`dev.toka.npc.NpcClickEvent` 在玩家點擊角色時發出，可取消。\n\n## 設定\n\n`config.yml`：`language`、`timezone`、`max-npcs`、`look-radius`、`menu-distance`、`name-colour`，說明見檔案內註解。文字可在 `plugins/tokaNPC/lang/` 放同名語系檔覆寫。\n\n## 相依與授權\n\n需要 Nukkit。tokaRewards 為選用，提供 `rewards.claim`、`rewards.activity`、`rewards.menu`。\n\njar 內已包含 tokaI18n（GPL-3.0）與 SnakeYAML（Apache-2.0）。Java 版本見 `pom.xml`。建置：`build.ps1`。授權 GPL-3.0。\n\n更新插件後，`config.yml` 會自動補上新的選項並保留原本的值，舊檔另存為 `config.yml.bak`。\n",
+  "detection_confidence": "medium",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/18164643?v=4",
+  "id": "zisunny104/tokaNPC",
+  "license": {
+    "id": "GPL-3.0",
+    "name": "GNU General Public License v3.0",
+    "url": "https://spdx.org/licenses/GPL-3.0.html"
+  },
+  "links": null,
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "tokaNPC",
+  "primary_target": "nkx",
+  "server_version": "",
+  "source": "https://github.com/zisunny104/tokaNPC",
+  "stars": 0,
+  "summary": "Nukkit NPC 插件：角色包、選單、動作 API",
+  "targets": [
+    "nkx",
+    "nkmot"
+  ],
+  "updated_at": 1798216014,
+  "versions": [
+    {
+      "changelog": "首次發布。NPC 插件：角色包（玩家造型、原版生物、自訂模型）、點擊對話與按鈕、反應與姿勢、巡邏路線、遊戲內編輯視窗，以及讓其他插件放置和控制角色的 API。更新時 config.yml 會自動補上新選項並保留原值。教學見 docs/TUTORIAL.md。\n\nSHA-256: `10b245650b37bae6c174ab7cca20f321d7af69e56c589204a1803bd13e7006d4`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "tokaNPC-0.6.1.jar",
+          "primary": true,
+          "sha256": "10b245650b37bae6c174ab7cca20f321d7af69e56c589204a1803bd13e7006d4",
+          "size": 571648,
+          "url": "https://github.com/zisunny104/tokaNPC/releases/download/v0.6.1/tokaNPC-0.6.1.jar"
+        }
+      ],
+      "name": "tokaNPC 0.6.1",
+      "prerelease": false,
+      "published_at": 1798216014,
+      "version": "v0.6.1"
+    }
+  ]
+}

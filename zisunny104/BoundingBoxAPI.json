@@ -24,7 +24,6 @@
   "links": null,
   "manifest_path": "src/main/resources/plugin.yml",
   "name": "BoundingBoxAPI",
-  "pending": true,
   "primary_target": "nkx",
   "server_version": "",
   "source": "https://github.com/zisunny104/BoundingBoxAPI",
@@ -34,6 +33,24 @@
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1796654806,
-  "versions": []
+  "updated_at": 1798215949,
+  "versions": [
+    {
+      "changelog": "- 修正多個外框重疊、提早消失\n\nSHA-256: `d1f31bee93ca11758fb6aac495e9c76b29e16260b524cc51951203bbe04560a1`",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "BoundingBoxAPI-1.0.1.jar",
+          "primary": true,
+          "sha256": "d1f31bee93ca11758fb6aac495e9c76b29e16260b524cc51951203bbe04560a1",
+          "size": 8952,
+          "url": "https://github.com/zisunny104/BoundingBoxAPI/releases/download/v1.0.1/BoundingBoxAPI-1.0.1.jar"
+        }
+      ],
+      "name": "BoundingBoxAPI 1.0.1",
+      "prerelease": false,
+      "published_at": 1798215949,
+      "version": "v1.0.1"
+    }
+  ]
 }
