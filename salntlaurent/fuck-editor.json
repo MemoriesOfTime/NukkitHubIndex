@@ -1,0 +1,55 @@
+{
+  "api_version": "1.0.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/213545534?v=4",
+      "name": "salntlaurent",
+      "url": "https://github.com/salntlaurent"
+    }
+  ],
+  "categories": [],
+  "created_at": 1797989399,
+  "dependencies": [],
+  "description": "# FuckEditor\n\n**Ядро** — [Lumi](https://github.com/KoshakMineDEV/Lumi)\n\n**Доступ** — `fuckeditor.use` открывает все команды и инструменты. По умолчанию право есть только у операторов.\n\n**Язык** — `language: eng` в `config.yml`. Для русского укажи `language: ru`.\n\n## Команды\n\n`<…>` — обязательный аргумент, `[…]` — необязательный. Блоки можно указывать как `stone` или `minecraft:stone`. Воздух — `air` или `0`. При `legacy-ids: true` также поддерживаются числовые ID (`1`, `1:0`).\n\n| Выделение и правки | Действие |\n|---|---|\n| `/wand` | Получить топор. ЛКМ — первая точка, ПКМ — вторая |\n| `/pos1` · `/pos2` | Поставить точку у ног |\n| `/deselect` | Снять выделение |\n| `/compress` | Включить или выключить пропуск воздуха в выделении |\n| `/set <блок>` | Заполнить выделение |\n| `/walls <блок>` · `/faces <блок>` | Построить стены или всю оболочку с полом и потолком |\n| `/move [число] [направление]` | Сдвинуть по взгляду или в сторону `up`, `down`, `north`, `south`, `west`, `east` |\n| `/undo` · `/redo` | Отменить или вернуть действие |\n\n| Фигуры и кисти | Действие |\n|---|---|\n| `/sphere <блок> <радиус> [режим]` | Создать шар |\n| `/cylinder <блок> <радиус> <высота> [режим]` | Создать вертикальный цилиндр |\n| `/pyramid <блок> <высота> [режим]` | Создать ступенчатую пирамиду |\n| `/brush smooth <радиус> [сила]` | Сгладить рельеф |\n| `/brush gravity <радиус>` | Опустить блоки вниз |\n| `/brush clipboard` · `/brush off` | Включить штамп из буфера или отключить кисть |\n\nФигуры по умолчанию сплошные (`solid`), для полых укажи `hollow`. Кисть применяется ПКМ лопатой по блоку.\n\n| Буфер обмена | Действие |\n|---|---|\n| `/copy` · `/cut` | Скопировать или вырезать выделение |\n| `/paste` | Открыть предпросмотр. ЛКМ — повернуть, ПКМ — закрепить, повторный ПКМ — вставить |\n| `/paste lock` · `/paste confirm` | Закрепить и подтвердить вставку в воздухе |\n\n## Схематики\n\n| Формат | Источник | Поддержка |\n|---|---|---|\n| `.fes` | FuckEditor | Сохранение и загрузка |\n| `.schem` | WorldEdit (Sponge v1–v3) | Импорт |\n| `.litematic` | Litematica | Импорт |\n| `.mcstructure` | Minecraft Bedrock Edition | Импорт |\n\nФайлы для импорта помести в `plugins/FuckEditor/schematics/`. После импорта постройка доступна через `/paste`.\n\n| Команда | Действие |\n|---|---|\n| `/schem save <имя>` · `/schem load <имя>` | Сохранить буфер или загрузить в него схематику |\n| `/schem list [страница]` · `/schem info <имя>` | Открыть список или сведения о схематике |\n| `/schem rename <имя> <новое>` · `/schem delete <имя>` | Переименовать или удалить схематику |\n| `/schem import <файл> [имя]` | Сохранить постройку в формате `.fes` и загрузить в буфер |\n",
+  "detection_confidence": "high",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/213545534?v=4",
+  "id": "salntlaurent/fuck-editor",
+  "license": {
+    "id": "ARR",
+    "name": "All Rights Reserved",
+    "url": ""
+  },
+  "links": null,
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "FuckEditor",
+  "primary_target": "lumi",
+  "server_version": "",
+  "source": "https://github.com/salntlaurent/fuck-editor",
+  "stars": 0,
+  "summary": "FuckEditor",
+  "targets": [
+    "lumi"
+  ],
+  "updated_at": 1798072383,
+  "versions": [
+    {
+      "changelog": "Редактор мира для [Lumi](https://github.com/KoshakMineDEV/Lumi) · Minecraft Bedrock Edition\n\n- Выделение топором, заливка, стены, фигуры и перемещение блоков.\n- Числовые ID блоков (`/set 1`, `/set 1:0`) доступны при `legacy-ids: true` в разделе `edit` файла `config.yml`. По умолчанию из числовых ID работает только `0` (воздух).\n- Пропуск воздуха через `/compress`, отмена и повтор правок.\n- Вставка с предпросмотром, кисти и собственный формат схематик `.fes`.\n- Импорт `.schem` (Sponge v1–v3), `.litematic` и `.mcstructure`.\n\nСкачайте **FuckEditor-0.1.0.jar** и поместите в папку `plugins/`. Дополнительные плагины не требуются.\n\nЕдиное право доступа — `fuckeditor.use`. Для русского языка укажите `language: ru` в `config.yml`.\n\n[Список команд](https://github.com/salntlaurent/fuck-editor/blob/v0.1.0/README.md)",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "FuckEditor-0.1.0.jar",
+          "primary": true,
+          "sha256": "e1d6f1940582dbb9ef5351a7906e98c607fa584360184101643505670d9492a6",
+          "size": 167945,
+          "url": "https://github.com/salntlaurent/fuck-editor/releases/download/v0.1.0/FuckEditor-0.1.0.jar"
+        }
+      ],
+      "name": "FuckEditor 0.1.0",
+      "prerelease": false,
+      "published_at": 1798071920,
+      "version": "v0.1.0"
+    }
+  ]
+}

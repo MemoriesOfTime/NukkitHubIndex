@@ -7,14 +7,14 @@
       "url": "https://github.com/Trollhunters501"
     },
     {
-      "avatar_url": "https://avatars.githubusercontent.com/u/62834438?v=4",
-      "name": "208109916",
-      "url": "https://github.com/208109916"
-    },
-    {
       "avatar_url": "https://avatars.githubusercontent.com/u/121912649?v=4",
       "name": "yefengeeeeeeeeeee",
       "url": "https://github.com/yefengeeeeeeeeeee"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/62834438?v=4",
+      "name": "208109916",
+      "url": "https://github.com/208109916"
     }
   ],
   "categories": [],
@@ -37,29 +37,29 @@
   "primary_target": "nkx",
   "server_version": "",
   "source": "https://github.com/Creadores-Program/Craftsmine",
-  "stars": 9,
+  "stars": 10,
   "summary": "Multiversion legacy protocol bridge for Nukkit-MOT supporting MCPE 0.9.x (Protocol 17) through 1.1.x (Protocol 113).",
   "targets": [
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1798032423,
+  "updated_at": 1798245068,
   "versions": [
     {
-      "changelog": "Latest build from main; the assets below are overwritten on every push.\n\n- Commit: `af4677c`\n- Built: 2026/12/22-18:56:00 (America/Mexico_City)\n- Subject: Add API documentation for CraftsmineNKM in multiple languages (English, Spanish, French, Italian, Portuguese, Russian, Chinese)\n- Run: https://github.com/Creadores-Program/Craftsmine/actions/runs/51213264443\n\n- `CraftsmineNKM.jar` — latest Craftsmine plugin build for Nukkit-MOT.\n- `CraftsmineNKM-min.jar` — minified/optimized ProGuard build for Nukkit-MOT.",
+      "changelog": "Latest build from main; the assets below are overwritten on every push.\n\n- Commit: `647f011`\n- Built: 2026/12/25-18:31:08 (America/Mexico_City)\n- Subject: Merge pull request #50 from yefengeeeeeeeeeee/main\n- Run: https://github.com/Creadores-Program/Craftsmine/actions/runs/51871215397\n\n- `CraftsmineNKM.jar` — latest Craftsmine plugin build for Nukkit-MOT.\n- `CraftsmineNKM-min.jar` — minified/optimized ProGuard build for Nukkit-MOT.",
       "downloads": 0,
       "files": [
         {
           "filename": "CraftsmineNKM.jar",
           "primary": true,
-          "sha256": "5843144fa3ada0e96a56a5e71964cf53dac3494f3391ef8026310ce856fc3d28",
+          "sha256": "6f4fc4c5747ad502be0a78725198aa9905b5073cb2261782120ffb27e4fd9feb",
           "size": 197992,
           "url": "https://github.com/Creadores-Program/Craftsmine/releases/download/snapshot/CraftsmineNKM.jar"
         },
         {
           "filename": "CraftsmineNKM-min.jar",
           "primary": false,
-          "sha256": "965e5b6fede9ffe914ce752969b5087a4140d15a798594609b726fa47f770c6f",
+          "sha256": "4ec36546b16a61176227a358683821121a78eddaf08f614dc886431d1e9937c8",
           "size": 160791,
           "url": "https://github.com/Creadores-Program/Craftsmine/releases/download/snapshot/CraftsmineNKM-min.jar"
         }

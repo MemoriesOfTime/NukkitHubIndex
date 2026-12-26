@@ -1,0 +1,96 @@
+{
+  "api_version": "1.0.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/181246913?v=4",
+      "name": "SocialMoods",
+      "url": "https://github.com/SocialMoods"
+    }
+  ],
+  "categories": [],
+  "created_at": 1798266422,
+  "dependencies": [
+    {
+      "dependency_type": "required",
+      "plugin_id": "JOOQConnector",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "Coins",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "EconomyAPI",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "LlamaEconomy",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "OrynthEconomy",
+      "version_range": ""
+    }
+  ],
+  "description": "# NGifts\n\n![NGifts 1.3.0](https://img.shields.io/badge/version-1.3.0-brightgreen)\n![Nukkit-MOT](https://img.shields.io/badge/Nukkit--MOT-Java%2017-blue)\n![Lumi](https://img.shields.io/badge/Lumi-Java%2021-8B5CF6)\n\n**English** · [Русский](https://github.com/SocialMoods/NGifts/blob/master/README_ru.md)\n\n**NGifts** adds a daily gift hunt to Nukkit-MOT and Lumi servers. Mark gift locations around your worlds, then let players find and tap gifts to earn rewards.\n\n![A gift on the grass and the number of gifts left to find](https://raw.githubusercontent.com/SocialMoods/NGifts/master/img/img.png)\n\n## Installation\n\nInstall the NGifts version for your server, [JOOQConnector](https://github.com/MEFRREEX/JOOQConnector) and your preferred economy plugin. Enable custom blocks on your server. NGifts includes the gift resource pack, so you do not need to install it separately.\n\n## Supported economies\n\nChoose one economy plugin and set `reward-provider` in `config.yml` before starting the server. Coins is the default.\n\n| Plugin          | Download                                                                                                                                                                                                                                                                                                                                              | `reward-provider` | Reward per gift |\n|-----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|-----------------|\n| Coins           | [Download Coins](https://cloudburstmc.org/resources/coinsapi.937/)                                                                                                                                                                                                                                                                                    | `coins`           | `reward-coins`  |\n| EconomyAPI      | [Download EconomyAPI](https://github.com/EconomyS/EconomyAPI/releases/tag/1.0.1)                                                                                                                                                                                                                                                                      | `economyapi`      | `reward-money`  |\n| LlamaEconomy NG | [Download LlamaEconomy](https://cloudburstmc.org/resources/llamaeconomy.1178/)                                                                                                                                                                                                                                                                        | `llamaeconomy`    | `reward-llama`  |\n| OrynthEconomy   | [Download OrynthEconomy](https://cloudburstmc.org/resources/oryntheconomy-%E2%80%94-%D0%B4%D0%B2%D1%83%D1%85%D0%B2%D0%B0%D0%BB%D1%8E%D1%82%D0%BD%D0%B0%D1%8F-%D1%8D%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D0%BA%D0%B0-%D0%B4%D0%BE%D0%BD%D0%B0%D1%82-%D0%B2%D0%B0%D0%BB%D1%8E%D1%82%D0%B0-%D0%BF%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%BA%D0%B0.1160/) | `oryntheconomy`   | `reward-orynth` |\n\nTo award 100 regular coins per gift through EconomyAPI, use these settings.\n\n```yaml\nreward-provider: economyapi\nreward-money: 100\n```\n\nTo award 25 doncoins per gift, enable `doncoin` in LlamaEconomy NG and use these settings in NGifts.\n\n```yaml\nreward-provider: llamaeconomy\nllama-currency: doncoin\nreward-llama: 25\n```\n\nTo award 5 units of OrynthEconomy’s donation currency per gift, use these settings.\n\n```yaml\nreward-provider: oryntheconomy\norynth-currency: donate\nreward-orynth: 5\n```\n\nSet the selected reward amount to `0` to keep the hunt active without payouts.\n\n## Commands\n\nRun these commands **in game** with `ngifts.admin`. Operators have this permission by default. Players can collect gifts without a command or permission.\n\n| Command                  | Action                                                                    |\n|--------------------------|---------------------------------------------------------------------------|\n| `/giftsadmin`            | Show command help.                                                        |\n| `/giftsadmin add [zone]` | Save the block at your feet as a gift location. It must be air.           |\n| `/giftsadmin remove`     | Delete the nearest location within `remove-radius` in your current world. |\n| `/giftsadmin list`       | List location IDs, zones, worlds and coordinates.                         |\n\nThe zone defaults to `default`. Use 1–32 characters from `a-z`, `0-9`, `_` and `-`. For example, use `/giftsadmin add market` at several spots to group them in the same zone.\n\n## Configuration\n\nEdit [`config.yml`](https://github.com/SocialMoods/NGifts/blob/master/core/src/main/resources/config.yml) in `plugins/NGifts/` and restart the server to apply changes.\n\n| Setting            | Default          | Description                                                                                                                        |\n|--------------------|------------------|------------------------------------------------------------------------------------------------------------------------------------|\n| `language`         | `rus`            | Message and block name language. Use `eng` or `en` for English, `rus` or `ru` for Russian.                                         |\n| `gifts-per-day`    | `5`              | Daily gift limit per player across all zones. Minimum 1.                                                                           |\n| `reward-provider`  | `coins`          | Selects the plugin that pays for each gift. Use `coins`, `economyapi`, `llamaeconomy` or `oryntheconomy`.                          |\n| `reward-coins`     | `25`             | Coins awarded per gift when using Coins.                                                                                           |\n| `reward-money`     | `25`             | Regular coins awarded per gift when using EconomyAPI.                                                                              |\n| `llama-currency`   | `money`          | ID of an enabled LlamaEconomy NG currency. Use `money`, `doncoin` or a custom currency.                                            |\n| `reward-llama`     | `25`             | Amount per gift in the selected currency. By default, `money` accepts decimals (`12.50`) and `doncoin` accepts whole numbers only. |\n| `orynth-currency`  | `regular`        | OrynthEconomy currency. Use `regular` for the regular balance or `donate` for the donation balance.                                |\n| `reward-orynth`    | `25`             | Amount per gift in the selected OrynthEconomy currency.                                                                            |\n| `max-points`       | `200`            | Maximum number of saved locations across all worlds. Minimum 1.                                                                    |\n| `click-distance`   | `8`              | Maximum distance to the center of a gift when collecting it, in blocks. Minimum 1.                                                 |\n| `view-distance`    | `48`             | Radius for displaying gifts and particles, in blocks. Minimum 8.                                                                   |\n| `remove-radius`    | `4`              | Search radius for `/giftsadmin remove`, in blocks. Minimum 1.                                                                      |\n| `refresh-interval` | `2`              | Seconds between updates to visible gifts. Minimum 1.                                                                               |\n| `collect-sound`    | `RANDOM_ORB`     | Sound played when the player collects a gift.                                                                                      |\n| `reward-sound`     | `RANDOM_LEVELUP` | Sound played when the player receives a reward.                                                                                    |\n\n## Languages\n\nChoose English with `language: eng` or Russian with `language: rus`. Customize messages in [eng.yml](https://github.com/SocialMoods/NGifts/blob/master/core/src/main/resources/lang/eng.yml) or [rus.yml](https://github.com/SocialMoods/NGifts/blob/master/core/src/main/resources/lang/rus.yml). Keep numbered placeholders such as `[0]` and `[1]`.\n\n---\n\n[Русская версия](https://github.com/SocialMoods/NGifts/blob/master/README_ru.md)\n",
+  "detection_confidence": "high",
+  "downloads": 0,
+  "gallery": [
+    {
+      "created": "2026-12-26",
+      "description": "",
+      "title": "A gift on the grass and the number of gifts left to find",
+      "url": "https://raw.githubusercontent.com/SocialMoods/NGifts/master/img/img.png"
+    }
+  ],
+  "icon_url": "https://avatars.githubusercontent.com/u/181246913?v=4",
+  "id": "SocialMoods/NGifts--plugin-lumi",
+  "license": {
+    "id": "ARR",
+    "name": "All Rights Reserved",
+    "url": ""
+  },
+  "links": null,
+  "manifest_path": "plugin-lumi/src/main/resources/plugin.yml",
+  "name": "NGifts",
+  "primary_target": "nkmot",
+  "server_version": "",
+  "source": "https://github.com/SocialMoods/NGifts",
+  "stars": 0,
+  "summary": "Gifts plugin Nukkit-MOT/Lumi",
+  "targets": [
+    "nkmot",
+    "lumi"
+  ],
+  "updated_at": 1798271132,
+  "versions": [
+    {
+      "changelog": "Release built from last sources\r\n\r\n**Full Changelog**: https://github.com/SocialMoods/NGifts/commits/1.3.0",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "NGifts-1.3.0-Lumi.jar",
+          "primary": true,
+          "sha256": "af132edabde63ea52e69a811acbf5a77180d7183164ed93aa344cdf04649800c",
+          "size": 78647,
+          "url": "https://github.com/SocialMoods/NGifts/releases/download/1.3.0/NGifts-1.3.0-Lumi.jar"
+        },
+        {
+          "filename": "NGifts-1.3.0-NukkitMOT.jar",
+          "primary": false,
+          "sha256": "c3f24c9e5a16fc20a483e45429265d7f0801d06e47dd264e36c81b17bedac40c",
+          "size": 75179,
+          "url": "https://github.com/SocialMoods/NGifts/releases/download/1.3.0/NGifts-1.3.0-NukkitMOT.jar"
+        }
+      ],
+      "name": "Release",
+      "prerelease": false,
+      "published_at": 1798270373,
+      "version": "1.3.0"
+    }
+  ]
+}

@@ -61,7 +61,7 @@
   "primary_target": "nkx",
   "server_version": "",
   "source": "https://github.com/Azuriom/AzLink",
-  "stars": 31,
+  "stars": 32,
   "summary": "The plugin to link your Azuriom website with your server",
   "targets": [
     "nkx",
