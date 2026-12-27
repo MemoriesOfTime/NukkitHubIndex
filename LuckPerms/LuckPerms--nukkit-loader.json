@@ -77,6 +77,11 @@
       "url": "https://github.com/tadhgboyle"
     },
     {
+      "avatar_url": "https://avatars.githubusercontent.com/u/30863452?v=4",
+      "name": "MrMicky-FR",
+      "url": "https://github.com/MrMicky-FR"
+    },
+    {
       "avatar_url": "https://avatars.githubusercontent.com/u/10443061?v=4",
       "name": "LXGaming",
       "url": "https://github.com/LXGaming"
@@ -92,19 +97,19 @@
       "url": "https://github.com/IzzelAliz"
     },
     {
-      "avatar_url": "https://avatars.githubusercontent.com/u/30863452?v=4",
-      "name": "MrMicky-FR",
-      "url": "https://github.com/MrMicky-FR"
+      "avatar_url": "https://avatars.githubusercontent.com/u/58414982?v=4",
+      "name": "Laarryy",
+      "url": "https://github.com/Laarryy"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/69998586?v=4",
+      "name": "castledking",
+      "url": "https://github.com/castledking"
     },
     {
       "avatar_url": "https://avatars.githubusercontent.com/u/11360596?v=4",
       "name": "jpenilla",
       "url": "https://github.com/jpenilla"
-    },
-    {
-      "avatar_url": "https://avatars.githubusercontent.com/u/58414982?v=4",
-      "name": "Laarryy",
-      "url": "https://github.com/Laarryy"
     },
     {
       "avatar_url": "https://avatars.githubusercontent.com/u/55677189?v=4",
@@ -509,12 +514,12 @@
   "primary_target": "nkx",
   "server_version": "",
   "source": "https://github.com/LuckPerms/LuckPerms",
-  "stars": 2336,
+  "stars": 2337,
   "summary": "A permissions plugin",
   "targets": [
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1798055024,
+  "updated_at": 1798369696,
   "versions": []
 }

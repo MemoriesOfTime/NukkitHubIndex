@@ -36,8 +36,25 @@
   "targets": [
     "pnx"
   ],
-  "updated_at": 1798164408,
+  "updated_at": 1798321755,
   "versions": [
+    {
+      "changelog": "## Changes\n\n- Announce a new world before its first chunks. PowerNukkitX sends them from within the teleport, one tick before the previous announcement. The proxy dropped them and they were never sent again. Players could be disconnected with \"World loading timed out\" or be left with holes in the map.\n- Send the announcement in order with the native packets of the world change.\n\n## Installation\n\nJava 21 is required. Replace `souhi-pnx.jar` in the PowerNukkitX `plugins` directory and restart the server. Update the proxy to Souhi v0.0.20 as well.\n\n## Testing\n\nThe automated tests passed on PowerNukkitX 3.0.6. They do not cover the announcement order, which was checked against the server bytecode. This version was not run on PowerNukkitX 3.0.8 or tested in game. Try it on one server first.\n\n[Full changelog since v0.1.2](https://github.com/souhiac/souhi-pnx/compare/v0.1.2...v0.1.3)\n",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "souhi-pnx.jar",
+          "primary": true,
+          "sha256": "b01f9057b5815b600fce9790ff44699f891c907dc66828de894eef9753e74bf2",
+          "size": 66104,
+          "url": "https://github.com/souhiac/souhi-pnx/releases/download/v0.1.3/souhi-pnx.jar"
+        }
+      ],
+      "name": "SouhiPNX v0.1.3",
+      "prerelease": false,
+      "published_at": 1798321755,
+      "version": "v0.1.3"
+    },
     {
       "changelog": "## Changes\n\n- Sync `/ac` and its subcommand permissions with the proxy when a player gains or loses operator status or `souhi.admin`. Explicit permission denials still apply.\n- Respond to position requests even when the player is stationary. Movement corrections preserve rotation and ground state.\n- Announce world changes only after the player enters the new world. Resync player state before confirming the transition. If synchronization stalls for 20 seconds, the backend disconnects the player instead of returning them to the previous world after 100 ticks.\n- Verify hotbar slot changes, track native inventory transactions, and correct rejected interactions. Block updates now include both block layers.\n- Support offhand block placement and offhand firework boosts while gliding with elytra. Unsupported offhand actions are rejected.\n\n## Installation\n\nJava 21 is required. Replace `souhi-pnx.jar` in the PowerNukkitX `plugins` directory and restart the server.\n\n## Testing\n\nAll 13 automated tests passed on PowerNukkitX 3.0.6 and 3.0.8. In-game verification is still pending.\n\n[Full changelog since v0.1.1](https://github.com/souhiac/souhi-pnx/compare/v0.1.1...v0.1.2)",
       "downloads": 0,
