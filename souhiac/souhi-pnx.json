@@ -36,8 +36,25 @@
   "targets": [
     "pnx"
   ],
-  "updated_at": 1798321755,
+  "updated_at": 1798447813,
   "versions": [
+    {
+      "changelog": "Check for world changes before direct chunk and subchunk sends. Stop stale terrain resyncs and prevent an older ready confirmation from ending a newer transition. Built and tested against PowerNukkitX 3.0.6.",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "souhi-pnx.jar",
+          "primary": true,
+          "sha256": "9753b98597e9b99aa48ba23ffa95c5617bbbf7ac4ed02783d436871b3480a847",
+          "size": 66244,
+          "url": "https://github.com/souhiac/souhi-pnx/releases/download/v0.1.4/souhi-pnx.jar"
+        }
+      ],
+      "name": "SouhiPNX v0.1.4",
+      "prerelease": false,
+      "published_at": 1798447813,
+      "version": "v0.1.4"
+    },
     {
       "changelog": "## Changes\n\n- Announce a new world before its first chunks. PowerNukkitX sends them from within the teleport, one tick before the previous announcement. The proxy dropped them and they were never sent again. Players could be disconnected with \"World loading timed out\" or be left with holes in the map.\n- Send the announcement in order with the native packets of the world change.\n\n## Installation\n\nJava 21 is required. Replace `souhi-pnx.jar` in the PowerNukkitX `plugins` directory and restart the server. Update the proxy to Souhi v0.0.20 as well.\n\n## Testing\n\nThe automated tests passed on PowerNukkitX 3.0.6. They do not cover the announcement order, which was checked against the server bytecode. This version was not run on PowerNukkitX 3.0.8 or tested in game. Try it on one server first.\n\n[Full changelog since v0.1.2](https://github.com/souhiac/souhi-pnx/compare/v0.1.2...v0.1.3)\n",
       "downloads": 0,

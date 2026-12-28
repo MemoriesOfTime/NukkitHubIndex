@@ -1,0 +1,56 @@
+{
+  "api_version": "1.0.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/74652542?v=4",
+      "name": "Kredwi",
+      "url": "https://github.com/Kredwi"
+    }
+  ],
+  "categories": [],
+  "created_at": 1798443964,
+  "dependencies": [],
+  "description": "# FireworkGun\n\n**Paper** & **Nukkit** plugin: Turns firework rockets into a launchable firework gun. Right-click a marked rocket to\nspawn a firework entity at eye level, inheriting effects and flight power, launched along the player's view direction.\n\n## Requirements\n\n- Java 17\n\n## Build\n\n```bash\nmvn -B -ntp clean package\n```\n\nJars: `Bukkit/target/`, `Nukkit/target/`.\n\n## Install\n\nDrop the jar into `plugins/`, restart, edit `plugins/FireworkGun/config.yml`.\n\n## Commands\n\n| Command                                        | Permission           |\n|------------------------------------------------|----------------------|\n| `/fireworkgun` — mark held rocket as gun       | `firewallgun.create` |\n| `/fireworkgun reload` — reload config/messages | `firewallgun.reload` |\n\nAlias: `/fwg`\n\nLaunch speed: `max(min-launch-speed, speed-per-light-level * firework.power)`.\n\n## Structure\n\n- `Common/` — shared API, config, cooldown, messages, logger\n- `Bukkit/` — Bukkit/Paper impl (PDC tags)\n- `Nukkit/` — Nukkit impl (NBT tags)\n\n## License\n\nApache 2.0 — see [LICENSE](https://github.com/Kredwi/FireworkGun/blob/main/LICENSE).",
+  "detection_confidence": "medium",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/74652542?v=4",
+  "id": "Kredwi/FireworkGun--nukkit",
+  "license": {
+    "id": "Apache-2.0",
+    "name": "Apache License 2.0",
+    "url": "https://spdx.org/licenses/Apache-2.0.html"
+  },
+  "links": null,
+  "manifest_path": "Nukkit/src/main/resources/plugin.yml",
+  "name": "FireworkGun",
+  "primary_target": "nkx",
+  "server_version": "",
+  "source": "https://github.com/Kredwi/FireworkGun",
+  "stars": 0,
+  "summary": "Turns firework rockets into a launchable \"gun\" using NBT tags.",
+  "targets": [
+    "nkx",
+    "nkmot"
+  ],
+  "updated_at": 1798445728,
+  "versions": [
+    {
+      "changelog": "**Full Changelog**: https://github.com/Kredwi/FireworkGun/compare/dev-2-9199c728c3d00e563da29883ae1db43be14e286b...dev-3-8b1350023a0ba8081ad1a2b6c60aa733dd2ea5c0",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "FireworkGun-nukkit-1.0-SNAPSHOT.jar",
+          "primary": true,
+          "sha256": "27555b0c5508df3f4a97616b01cdd8a97a3e5550a8b5b00468002f316a5a6f80",
+          "size": 1142329,
+          "url": "https://github.com/Kredwi/FireworkGun/releases/download/dev-3-8b1350023a0ba8081ad1a2b6c60aa733dd2ea5c0/FireworkGun-nukkit-1.0-SNAPSHOT.jar"
+        }
+      ],
+      "name": "Dev Build",
+      "prerelease": true,
+      "published_at": 1798445728,
+      "version": "dev-3-8b1350023a0ba8081ad1a2b6c60aa733dd2ea5c0"
+    }
+  ]
+}

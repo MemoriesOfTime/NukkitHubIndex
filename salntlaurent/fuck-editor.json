@@ -28,7 +28,7 @@
   "server_version": "",
   "source": "https://github.com/salntlaurent/fuck-editor",
   "stars": 0,
-  "summary": "FuckEditor",
+  "summary": "FuckEditor - World editor for Lumi.  Simple, with no dependencies. Supports three popular schematic formats. [litematica] [worldedit sponge 1v3] [.mcstructure]",
   "targets": [
     "lumi"
   ],
