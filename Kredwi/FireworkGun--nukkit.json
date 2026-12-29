@@ -33,8 +33,42 @@
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1798445728,
+  "updated_at": 1798523895,
   "versions": [
+    {
+      "changelog": "**Full Changelog**: https://github.com/Kredwi/FireworkGun/compare/dev-4-a14b4962b11d0442711faa6a319118ed9d22958f...dev-5-abdcc6ad1da6094a8c893a003bd929a2e551f633",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "FireworkGun-nukkit-1.0-SNAPSHOT.jar",
+          "primary": true,
+          "sha256": "74ff73853c2b97259e4631fd7f5994b2254abd188ba6890e7c0d0a9ecc0edb9b",
+          "size": 1142385,
+          "url": "https://github.com/Kredwi/FireworkGun/releases/download/dev-5-abdcc6ad1da6094a8c893a003bd929a2e551f633/FireworkGun-nukkit-1.0-SNAPSHOT.jar"
+        }
+      ],
+      "name": "Dev Build",
+      "prerelease": true,
+      "published_at": 1798523895,
+      "version": "dev-5-abdcc6ad1da6094a8c893a003bd929a2e551f633"
+    },
+    {
+      "changelog": "**Full Changelog**: https://github.com/Kredwi/FireworkGun/compare/dev-3-8b1350023a0ba8081ad1a2b6c60aa733dd2ea5c0...dev-4-a14b4962b11d0442711faa6a319118ed9d22958f",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "FireworkGun-nukkit-1.0-SNAPSHOT.jar",
+          "primary": true,
+          "sha256": "6f64f2196a1a4406ba9f8211072b6ed8f77396f9b4f34ad615bdb9136c9b0b92",
+          "size": 1142329,
+          "url": "https://github.com/Kredwi/FireworkGun/releases/download/dev-4-a14b4962b11d0442711faa6a319118ed9d22958f/FireworkGun-nukkit-1.0-SNAPSHOT.jar"
+        }
+      ],
+      "name": "Dev Build",
+      "prerelease": true,
+      "published_at": 1798514229,
+      "version": "dev-4-a14b4962b11d0442711faa6a319118ed9d22958f"
+    },
     {
       "changelog": "**Full Changelog**: https://github.com/Kredwi/FireworkGun/compare/dev-2-9199c728c3d00e563da29883ae1db43be14e286b...dev-3-8b1350023a0ba8081ad1a2b6c60aa733dd2ea5c0",
       "downloads": 0,

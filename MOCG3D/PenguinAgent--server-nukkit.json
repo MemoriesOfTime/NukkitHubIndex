@@ -67,6 +67,13 @@
           "sha256": "ed5391fafc8e2f1288300a7db33b41d00d92967f1cff0ff47fec3e649286621f",
           "size": 32198176,
           "url": "https://github.com/MOCG3D/PenguinAgent/releases/download/v2.2.0/HuHoBot-Penguin_Nukkit-2.2.0-java.jar"
+        },
+        {
+          "filename": "HuHoBot-Penguin_Nukkit-2.2.0-KT.jar",
+          "primary": false,
+          "sha256": "49929c232f87f27c64cd6adacba652c05faf7f8cf36bb575aa94ad0c16333011",
+          "size": 18662113,
+          "url": "https://github.com/MOCG3D/PenguinAgent/releases/download/v2.2.0/HuHoBot-Penguin_Nukkit-2.2.0-KT.jar"
         }
       ],
       "name": "HuHoBot Penguin 2.2.0",

@@ -1,0 +1,76 @@
+{
+  "api_version": "3.0.0",
+  "authors": [
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/238507155?v=4",
+      "name": "chriz-3656",
+      "url": "https://github.com/chriz-3656"
+    }
+  ],
+  "categories": [],
+  "created_at": 1798485959,
+  "dependencies": [],
+  "description": "# ReplayCraft 1.0.0 for PowerNukkitX\n\n**Maintainer:** [chriz-3656](https://github.com/chriz-3656)  \n**Email:** chrizmonsaji@proton.me  \n**Discord:** https://discord.gg/GNStfvvdwP  \n**Repository:** https://github.com/chriz-3656/ReplayCraft\n\n\nA native Java port of the ReplayCraft v1.0.0 Bedrock add-on for **PowerNukkitX 3.0.8**.\n\n> ReplayCraft is GPLv3 software by **DarkBlock Gaming** and **Pete9xi**, with the native PowerNukkitX port maintained by **chriz-3656**. This repository contains a native PNX implementation and is not a Bedrock add-on package.\n\n## Community and Support\n\n- GitHub: https://github.com/chriz-3656\n- ReplayCraft project: https://github.com/chriz-3656/ReplayCraft\n- Discord: https://discord.gg/GNStfvvdwP\n- Email: chrizmonsaji@proton.me\n\n## Status\n\nThe core plugin compiles successfully with Java 21 and targets PNX plugin API `3.0.0`.\n\nIncluded:\n\n- Native PNX replay recording and playback\n- Replay session state machine\n- Player position, rotation, action, equipment, block, damage, item-use, and ambient timelines\n- JSON persistence under `plugins/ReplayCraft/data/players/<uuid>.json`\n- Replay, preview, settings, timeline, and camera forms\n- ReplaySteve/ReplayAlex custom entities\n- In-world replay stick controls\n- PNX commands and non-colon aliases\n- Active-session and database inspection UIs\n- Camera position and rotation points\n- Spectator/camera flight helpers\n- Save, load, delete, reset, and wipe workflows\n\n## Requirements\n\n- PowerNukkitX `3.0.8` or compatible PNX `3.0.x`\n- Plugin API `3.0.0`\n- Java 21\n- Maven 3.9.9 or newer for source builds\n\n## Installation\n\n1. Build `target/ReplayCraft-1.0.0.jar` or download a release artifact.\n2. Copy the jar to the PNX server's `plugins/` directory.\n3. Start or restart the server.\n4. Join the server and run `/rccontrols` or `/rc:controls`.\n\n## Build\n\nSet Java 21 and Maven on `PATH`, then run:\n\n```powershell\n$env:JAVA_HOME=\"C:\\path\\to\\jdk-21\"\n$env:PATH=\"$env:JAVA_HOME\\bin;$env:PATH\"\nmvn -DskipTests clean package\n```\n\nThe output is:\n\n```text\ntarget/ReplayCraft-1.0.0.jar\n```\n\nThe Maven build uses the installed PNX server jar and Bedrock protocol codec for exact local API compatibility. A normal release build can instead resolve PNX dependencies through Maven repositories when available.\n\n## Commands\n\nBoth colon and non-colon forms are registered where listed.\n\n| Colon command | Alias | Purpose |\n|---|---|---|\n| `/rc:controls` | `/rccontrols` | Give Replay/Cinematic sticks |\n| `/rc:skin` | `/rcskin` | Open skin setup |\n| `/rc:add <true|false>` | `/rcadd` | Add camera point |\n| `/rc:pause` | `/rcpause` | Pause recording |\n| `/rc:resume` | `/rcresume` | Resume recording |\n| `/rc:playbackhud <true|false> [0|1]` | `/rcplaybackhud` | Configure playback HUD |\n| `/rc:load <seconds>` | `/rcload` | Load a replay frame |\n| `/rc:fly` | `/rcfly` | Enable camera flight |\n| `/rc:entityrecording <true|false>` | `/rcentityrecording` | Entity recording setting |\n| `/rc:multiplayerrecording <true|false>` | `/rcmultiplayerrecording` | Multiplayer recording setting |\n| `/rc:newrecording` | `/rcnewrecording` | Start a new session/build |\n| `/rc:previewrecording` | `/rcpreviewrecording` | Preview saved recording |\n| `/rc:stopplayback` | `/rcstopplayback` | Stop preview/playback |\n| `/rc:save` | `/rcsave` | Save recording |\n| `/rc:sessions` | `/rcsessions` | Open session manager (admin) |\n| `/rc:environment <day> <weather>` | `/rcenvironment` | Configure world cycles (admin) |\n| `/rc:database` | `/rcdatabase` | Open database UI (admin) |\n| `/rc:playcustomanimation <prop> <value>` | `/rcplaycustomanimation` | Replay animation debug command (admin) |\n| `/rc:listdatabase [id]` | `/rclistdatabase` | Print database entries (admin) |\n| `/rc:printsessiondata` | `/rcprintsessiondata` | Print live session data (admin) |\n| `/rc:dbdelete <db> <key>` | `/rcdbdelete` | Delete a database entry (admin) |\n| `/rc:wipealldatabases` | `/rcwipealldatabases` | Confirmed global wipe (admin) |\n\n## Persistence\n\nEach player's data is stored in:\n\n```text\nplugins/ReplayCraft/data/players/<player-uuid>.json\n```\n\nSaved builds use keys named `rcData<build name>`. The JSON store replaces Bedrock dynamic-property chunking and keeps settings, skin selections, sessions, and player timelines together.\n\n## PNX API Differences / Known Gaps\n\nThe following Bedrock-only concepts have no direct native PNX equivalent and are documented rather than silently mimicking behavior:\n\n- Full Bedrock cinematic toolkit (`cinematic/`): not yet ported.\n- Fine-grained Bedrock entity properties such as `rc:*` are not native PNX entity properties.\n- `rc:playcustomanimation` can find/spawn a playback entity but cannot apply Bedrock property values through PNX.\n- Exact Bedrock 33-type easing curves and camera spline behavior are approximated.\n- Ambient entity component cloning is not fully equivalent to Bedrock component copying.\n- Bedrock HUD hiding is not a native PNX packet-level implementation.\n- Item start/use/charge timing is approximated through PNX projectile, bow, and consume events.\n- Hardcore world detection is unavailable in PNX, so `/rc:fly` uses camera/spectator handling rather than the Bedrock hardcore branch.\n- Colon command labels depend on PNX command map normalization; non-colon aliases are included as fallback.\n\n## Project Layout\n\n```text\nsrc/main/java/org/replaycraft\n├── core/          Recording and world utility helpers\n├── engine/        Replay state and playback engine\n├── entity/        Replay Steve/Alex entities\n├── listener/      PNX event subscriptions\n├── model/         Session and recording models\n├── persistence/   JSON storage\n├── session/       Session lifecycle and database conversion\n├── ui/            PNX form menus\n└── commands/      Command registration and executors\n```\n\n## License\n\nReplayCraft is licensed under the GNU General Public License v3.0. See `LICENSE`.\n",
+  "detection_confidence": "high",
+  "downloads": 0,
+  "gallery": [],
+  "icon_url": "https://avatars.githubusercontent.com/u/238507155?v=4",
+  "id": "chriz-3656/ReplayCraft",
+  "license": {
+    "id": "NOASSERTION",
+    "name": "Other",
+    "url": "https://github.com/chriz-3656/ReplayCraft/blob/main/LICENSE"
+  },
+  "links": {
+    "discord": "",
+    "homepage": "https://github.com/chriz-3656/ReplayCraft",
+    "wiki": ""
+  },
+  "manifest_path": "src/main/resources/plugin.yml",
+  "name": "ReplayCraft",
+  "primary_target": "pnx",
+  "server_version": "",
+  "source": "https://github.com/chriz-3656/ReplayCraft",
+  "stars": 0,
+  "summary": "Record, preview, edit and replay your builds and gameplay with cinematic cameras.",
+  "targets": [
+    "pnx"
+  ],
+  "updated_at": 1798487245,
+  "versions": [
+    {
+      "changelog": "First stable native PowerNukkitX release. Java 21 and PNX API 3.0.0.\n\n**Full Changelog**: https://github.com/chriz-3656/ReplayCraft/compare/v3.2.0...v1.0.0\n\n**Full Changelog**: https://github.com/chriz-3656/ReplayCraft/compare/v3.2.0...v1.0.0\n\n**Full Changelog**: https://github.com/chriz-3656/ReplayCraft/compare/v3.2.0...v1.0.0",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "ReplayCraft-1.0.0.jar",
+          "primary": true,
+          "sha256": "3fc6cf49677bd71fca4a7f5c7e7a9b30fb929b0886c62ef5df99978e697904f3",
+          "size": 156757,
+          "url": "https://github.com/chriz-3656/ReplayCraft/releases/download/v1.0.0/ReplayCraft-1.0.0.jar"
+        }
+      ],
+      "name": "ReplayCraft v1.0.0 - Stable PNX Release",
+      "prerelease": false,
+      "published_at": 1798486363,
+      "version": "v1.0.0"
+    },
+    {
+      "changelog": "First native PowerNukkitX release. Java 21 / PNX API 3.0.0.",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "ReplayCraft-3.2.0.jar",
+          "primary": true,
+          "sha256": "8266ab858747ec6c37ec149351eb5a9b084ca97301bdea6137e8c5a3f75a107a",
+          "size": 156747,
+          "url": "https://github.com/chriz-3656/ReplayCraft/releases/download/v3.2.0/ReplayCraft-3.2.0.jar"
+        }
+      ],
+      "name": "ReplayCraft v3.2.0 - First PNX Release",
+      "prerelease": false,
+      "published_at": 1798485980,
+      "version": "v3.2.0"
+    }
+  ]
+}
