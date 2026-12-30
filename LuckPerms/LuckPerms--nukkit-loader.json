@@ -519,12 +519,12 @@
   "primary_target": "nkx",
   "server_version": "",
   "source": "https://github.com/LuckPerms/LuckPerms",
-  "stars": 2337,
+  "stars": 2339,
   "summary": "A permissions plugin",
   "targets": [
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1798560370,
+  "updated_at": 1798585350,
   "versions": []
 }

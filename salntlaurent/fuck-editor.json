@@ -32,10 +32,27 @@
   "targets": [
     "lumi"
   ],
-  "updated_at": 1798551530,
+  "updated_at": 1798584943,
   "versions": [
     {
-      "changelog": "Исправлена загрузка чанков при больших правках мира. Во время генерации редактор временно удерживает чанк и его соседей, чтобы Lumi не выгрузил их до завершения задачи.\n\nЕсли генерация уже завершалась ошибкой, замените JAR и полностью перезапустите сервер.\n\nСборка для Lumi 1.6.10 · [Команды](https://github.com/salntlaurent/fuck-editor/blob/72e8f4cb1eec63bd701d92dcc7dbe5eafb5a6606/README.md) · [Коммит](https://github.com/salntlaurent/fuck-editor/commit/72e8f4cb1eec63bd701d92dcc7dbe5eafb5a6606)",
+      "changelog": "- 6fae11a ci: list only pushed commits in release notes\n",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "FuckEditor-0.2.3.jar",
+          "primary": true,
+          "sha256": "1b08cc67fb7ebd9b20bdf8861342ed12d60cdb2aa006e84386e18e3f31712fb7",
+          "size": 199036,
+          "url": "https://github.com/salntlaurent/fuck-editor/releases/download/v0.2.3/FuckEditor-0.2.3.jar"
+        }
+      ],
+      "name": "FuckEditor 0.2.3",
+      "prerelease": false,
+      "published_at": 1798584943,
+      "version": "v0.2.3"
+    },
+    {
+      "changelog": "- 130ec11 fix: prevent chunk unloading during asynchronous world generation\n- 72e8f4c ci: publish a versioned GitHub release on every push to main",
       "downloads": 0,
       "files": [
         {

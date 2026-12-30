@@ -9,7 +9,23 @@
   ],
   "categories": [],
   "created_at": 1798165409,
-  "dependencies": [],
+  "dependencies": [
+    {
+      "dependency_type": "optional",
+      "plugin_id": "SWorldEdit",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "Multipass",
+      "version_range": ""
+    },
+    {
+      "dependency_type": "optional",
+      "plugin_id": "WorldEdit",
+      "version_range": ""
+    }
+  ],
   "description": "",
   "detection_confidence": "medium",
   "downloads": 0,
@@ -29,11 +45,11 @@
   "server_version": "",
   "source": "https://github.com/atishay000/KrikRegion",
   "stars": 0,
-  "summary": "GamePE style Region Protection and /rg UI Menu for Nukkit",
+  "summary": "A modscraft /rg menu like plugin for nukkit moded",
   "targets": [
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1798268725,
+  "updated_at": 1798632637,
   "versions": []
 }

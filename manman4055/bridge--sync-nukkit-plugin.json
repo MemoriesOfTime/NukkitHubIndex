@@ -28,12 +28,12 @@
   "primary_target": "nkx",
   "server_version": "",
   "source": "https://github.com/manman4055/bridge",
-  "stars": 0,
+  "stars": 1,
   "summary": "Nukkit 0.14.3 <-> Paper 1.14.4 server-to-server sync",
   "targets": [
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1798551795,
+  "updated_at": 1798627546,
   "versions": []
 }

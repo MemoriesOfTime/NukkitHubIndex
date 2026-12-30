@@ -28,7 +28,7 @@
   "primary_target": "nkx",
   "server_version": "",
   "source": "https://github.com/Fleynaro/Minecraft-Nukkit-FloatingText",
-  "stars": 2,
+  "stars": 3,
   "summary": "The plugin lets create 3D floating text",
   "targets": [
     "nkx",
