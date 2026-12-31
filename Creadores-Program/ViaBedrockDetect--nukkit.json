@@ -52,18 +52,18 @@
       "downloads": 0,
       "files": [
         {
-          "filename": "ViaBedrockDetect-1.0.0-NK-MOT.jar",
-          "primary": true,
-          "sha256": "96214b543af40d6a1ff93c14cb8484dd721011de84734c619cf92f6ec745eed9",
-          "size": 3754,
-          "url": "https://github.com/Creadores-Program/ViaBedrockDetect/releases/download/1.0.0/ViaBedrockDetect-1.0.0-NK-MOT.jar"
-        },
-        {
           "filename": "ViaBedrockDetect-1.0.0-NK.jar",
-          "primary": false,
+          "primary": true,
           "sha256": "e4e08a2d3dc22a27b5dd882798fd6f67801d4161e3b1d291092ff4e671b4077e",
           "size": 3706,
           "url": "https://github.com/Creadores-Program/ViaBedrockDetect/releases/download/1.0.0/ViaBedrockDetect-1.0.0-NK.jar"
+        },
+        {
+          "filename": "ViaBedrockDetect-1.0.0-NK-MOT.jar",
+          "primary": false,
+          "sha256": "96214b543af40d6a1ff93c14cb8484dd721011de84734c619cf92f6ec745eed9",
+          "size": 3754,
+          "url": "https://github.com/Creadores-Program/ViaBedrockDetect/releases/download/1.0.0/ViaBedrockDetect-1.0.0-NK-MOT.jar"
         },
         {
           "filename": "ViaBedrockDetect-1.0.0-VP.jar",

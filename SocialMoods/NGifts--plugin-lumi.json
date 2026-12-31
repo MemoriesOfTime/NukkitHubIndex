@@ -57,13 +57,12 @@
   "links": null,
   "manifest_path": "plugin-lumi/src/main/resources/plugin.yml",
   "name": "NGifts",
-  "primary_target": "nkmot",
+  "primary_target": "lumi",
   "server_version": "",
   "source": "https://github.com/SocialMoods/NGifts",
   "stars": 0,
   "summary": "Gifts plugin Nukkit-MOT/Lumi",
   "targets": [
-    "nkmot",
     "lumi"
   ],
   "updated_at": 1798271132,
@@ -78,13 +77,6 @@
           "sha256": "af132edabde63ea52e69a811acbf5a77180d7183164ed93aa344cdf04649800c",
           "size": 78647,
           "url": "https://github.com/SocialMoods/NGifts/releases/download/1.3.0/NGifts-1.3.0-Lumi.jar"
-        },
-        {
-          "filename": "NGifts-1.3.0-NukkitMOT.jar",
-          "primary": false,
-          "sha256": "c3f24c9e5a16fc20a483e45429265d7f0801d06e47dd264e36c81b17bedac40c",
-          "size": 75179,
-          "url": "https://github.com/SocialMoods/NGifts/releases/download/1.3.0/NGifts-1.3.0-NukkitMOT.jar"
         }
       ],
       "name": "Release",

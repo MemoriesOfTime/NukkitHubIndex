@@ -44,6 +44,7 @@
   "links": null,
   "manifest_path": "server/Nukkit/src/main/resources/plugin.yml",
   "name": "HuHoBotPenguin",
+  "pending": true,
   "primary_target": "nkx",
   "server_version": "",
   "source": "https://github.com/HuHoBot/PenguinAgent",
@@ -54,88 +55,5 @@
     "nkmot"
   ],
   "updated_at": 1795932378,
-  "versions": [
-    {
-      "changelog": "# HuHoBot Penguin 2.1.0\n\n本次主要新增中心化 WebPanel，并移除已停用的中心化链接上报功能。\n\n## 下载\n\n| 文件 | 说明 | 大小 | SHA-256 |\n|---|---|---|---|\n| `HuHoBot-Penguin-2.1.0.jar` | 主包（Spigot / Paper / Purpur / Folia） | 37,539,970 | `f547832882faf050b6bf17ffd5d3671730945fe60c12ebb4c07f51682276a761` |\n| `HuHoBot-Penguin_Proxy-2.1.0.jar` | 代理端（Velocity / BungeeCord / Waterfall） | 19,629,231 | `b7fef376d6496d6296d341bc83e8fd5eaf97879501c5443d9a689bedf8980587` |\n\n需要 Java 17+。主包放入 `plugins/`，代理端单独部署在代理端。\n\n## 新增\n\n- **中心化 WebPanel**：`/hb webpanel` 上传当前 `config.yml` 并生成在线编辑链接；网页保存后执行 `hb config <面板ID>` 即可把更改写回配置并重载。Spigot 与代理端（Velocity / BungeeCord）均支持。\n- 新增 `webpanel.base-url` 配置项，默认 `https://webpanel.huhobot.dpdns.org/`，可在 WebUI 的「WebPanel」分节修改。\n- WebPanel 链接 5 分钟无访问自动过期并销毁会话。\n\nWorker 源码：[huhobot-webpanel](https://github.com/Shabby-666/huhobot-webpanel)\n\n## 移除\n\n- 移除已停用的「中心化链接」（`link.*`）定时上报功能、相关配置项，以及本地 / 在线 WebUI 中对应的分节。\n\n## 验证\n\n- Gradle 全模块编译通过；`:server-Spigot:test` 通过。\n- 打包产物内 `plugin.yml` / `bungee.yml` / `velocity-plugin.json` 版本均为 `2.1.0`。\n- WebPanel Worker 全流程测试通过（上传、编辑、保存、过期、schema 一致性）。\n\n完整变更见 [CHANGELOG.md](https://github.com/HuHoBot/PenguinAgent/blob/master/CHANGELOG.md)。\n",
-      "downloads": 0,
-      "files": [
-        {
-          "filename": "HuHoBot-Penguin-2.1.0.jar",
-          "primary": true,
-          "sha256": "f547832882faf050b6bf17ffd5d3671730945fe60c12ebb4c07f51682276a761",
-          "size": 37539970,
-          "url": "https://github.com/HuHoBot/PenguinAgent/releases/download/v2.1.0/HuHoBot-Penguin-2.1.0.jar"
-        },
-        {
-          "filename": "HuHoBot-Penguin_Proxy-2.1.0.jar",
-          "primary": false,
-          "sha256": "b7fef376d6496d6296d341bc83e8fd5eaf97879501c5443d9a689bedf8980587",
-          "size": 19629231,
-          "url": "https://github.com/HuHoBot/PenguinAgent/releases/download/v2.1.0/HuHoBot-Penguin_Proxy-2.1.0.jar"
-        }
-      ],
-      "name": "HuHoBot Penguin 2.1.0",
-      "prerelease": false,
-      "published_at": 1795932378,
-      "version": "v2.1.0"
-    },
-    {
-      "changelog": "# HuHoBot Penguin 2.0.0\n\n本次为完整版本更新：合入社区 v1.24 全部功能（聊天记录图片、查在线重做、背包/物品图、AI 记忆与联网搜索、TTS、绑定与群管理、扩展系统），并新增 Folia 支持与多项修复。\n\n## 下载\n\n| 文件 | 说明 | 大小 | SHA-256 |\n|---|---|---|---|\n| `HuHoBot-Penguin-2.0.0.jar` | 主包（Spigot / Paper / Folia，内置代理端） | 37,530,761 | `46ddd52290b56a12598b3e2163cdb9faaa47a74570494c988c0eb4d7427acecc` |\n| `HuHoBot-Penguin_Proxy-2.0.0.jar` | 独立代理端（Velocity / BungeeCord / Waterfall） | 19,617,042 | `2e1d835569433c23b9b02d98e5ddb27358dc22d1c36b7fb36e4285f55b363c3c` |\n\n需要 Java 17+，Minecraft 1.18+（推荐 Paper / Folia 1.20.5+）。主包放入 `plugins/`，重启服务器；代理端单独部署在代理端。\n\n## 本次更新要点\n\n- **Folia 支持**：运行期按类探测判定 Paper / Folia，所有调度统一走 `FoliaScheduler`；`plugin.yml` 声明 `folia-supported: true`，可用 `compatibility.server-mode: auto/paper/folia/hybrid` 强制指定。`/hb info`、状态通知与 AI 上下文中的平台名会报告真实运行平台。\n- **网页配置修复**：保存更改后等待新配置真正切进内存才返回成功；WebUI 配置项补全，新分节归入正确导航分组。\n- **`/帮助` 改版**：表格改为罗列 + 指令按钮，点击按钮把命令填入 QQ 输入框；高频命令排在最前，支持按钮翻页。\n- **群聊 AI 触发方式**：改为必须 `@机器人 + 非指令消息` 才触发；`@机器人 查在线`、`@机器人 /查在线` 仍走命令；移除 `/AI` 命令。\n- **定时任务**：修复毫秒当 tick 导致周期放大 50 倍、删除任务后全部任务丢失、定时任务绕过命令黑名单与审批的问题。\n- **其他修复**：TTS 每轮次数不重置、违禁词变形绕过、代理配置只对搜索生效、Webhook 签名重放、AI 记忆并发、CRLF 配置重复键、WebUI 保存首次静默失效。\n\n## 验证\n\n- 全量组件/回归测试通过；打包 JavaScript 回调烟测 `PACKAGED_JAVASCRIPT_CALLBACK_OK`。\n- 主包含 `plugin.yml`（`version: '2.0.0'`、`folia-supported: true`）、`bungee.yml`、`velocity-plugin.json`，版本占位符均已展开。\n- 未覆盖生产 QQ 公网投递及 Windows/macOS 实机；群消息实际投递需要你自己的机器人凭据与群权限。\n\n完整变更见 [CHANGELOG.md](https://github.com/HuHoBot/PenguinAgent/blob/master/CHANGELOG.md) 与仓库内 `Q&A.md`。\n",
-      "downloads": 0,
-      "files": [
-        {
-          "filename": "HuHoBot-Penguin-2.0.0.jar",
-          "primary": true,
-          "sha256": "46ddd52290b56a12598b3e2163cdb9faaa47a74570494c988c0eb4d7427acecc",
-          "size": 37530761,
-          "url": "https://github.com/HuHoBot/PenguinAgent/releases/download/v2.0.0/HuHoBot-Penguin-2.0.0.jar"
-        },
-        {
-          "filename": "HuHoBot-Penguin_Proxy-2.0.0.jar",
-          "primary": false,
-          "sha256": "2e1d835569433c23b9b02d98e5ddb27358dc22d1c36b7fb36e4285f55b363c3c",
-          "size": 19617042,
-          "url": "https://github.com/HuHoBot/PenguinAgent/releases/download/v2.0.0/HuHoBot-Penguin_Proxy-2.0.0.jar"
-        }
-      ],
-      "name": "HuHoBot Penguin 2.0.0",
-      "prerelease": false,
-      "published_at": 1795875194,
-      "version": "v2.0.0"
-    },
-    {
-      "changelog": "## v1.9.0\n\n### 新功能\n- feat: 首次启动自动扫码登录 — 控制台打印二维码，手机 QQ 扫码后自动写入 AppID/Secret 到 config.yml\n- feat: `/hb reload` 改为完整重启（softClose 关闭旧 WebSocket，不杀共享线程池）\n\n### 优化\n- opt: jar 文件名统一为 `PenguinAgent.jar`\n- opt: Gradle 配置缓存清理，确保 plugin.yml 版本号正确替换\n",
-      "downloads": 0,
-      "files": [
-        {
-          "filename": "PenguinAgent.jar",
-          "primary": true,
-          "sha256": "de693f7689c116d7098191db31251b510a84c413060aa3894a11a114ff69ac06",
-          "size": 22750899,
-          "url": "https://github.com/HuHoBot/PenguinAgent/releases/download/v1.9.0/PenguinAgent.jar"
-        }
-      ],
-      "name": "v1.9.0",
-      "prerelease": false,
-      "published_at": 1789829272,
-      "version": "v1.9.0"
-    },
-    {
-      "changelog": "## v1.8.0\n\n### 新功能\n- feat: `/send <消息>` — 游戏内向 QQ 群发送消息，所有人可用\n- feat: `/hb reload` 完整重启 — 注销所有命令 → 重新加载配置 → 重启 QQ 客户端\n\n### Bug 修复\n- fix: plugin.yml 重复 permissions 段导致 `/qqbind` 权限丢失\n- fix: 禁用的命令不再注册到 QQ 指令面板\n- fix: 命令面板同步日志增强，便于排查问题\n- fix: `/hb reload` 后消息重复发送问题（softClose 替代 shutdown）\n- fix: Gradle 配置缓存导致 plugin.yml 版本号未更新\n\n### 其他\n- jar 文件名统一为 `PenguinAgent.jar`\n",
-      "downloads": 0,
-      "files": [
-        {
-          "filename": "PenguinAgent.jar",
-          "primary": true,
-          "sha256": "a5db0715d5e055dcc76907b1bbe140141fe276090d1e3664d840e4bed42ad2e2",
-          "size": 21376052,
-          "url": "https://github.com/HuHoBot/PenguinAgent/releases/download/v1.8.0/PenguinAgent.jar"
-        }
-      ],
-      "name": "v1.8.0",
-      "prerelease": false,
-      "published_at": 1789785955,
-      "version": "v1.8.0"
-    }
-  ]
+  "versions": []
 }

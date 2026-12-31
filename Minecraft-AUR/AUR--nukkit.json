@@ -41,8 +41,7 @@
   "stars": 4,
   "summary": "Make your server easier to create!",
   "targets": [
-    "nkx",
-    "nkmot"
+    "nkx"
   ],
   "updated_at": 1657076109,
   "versions": []

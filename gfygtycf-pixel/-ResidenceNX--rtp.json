@@ -11,7 +11,7 @@
   "created_at": 1783270835,
   "dependencies": [],
   "description": "# -ResidenceNX\n    Residence plugin for Nukkit-MOT\n",
-  "detection_confidence": "high",
+  "detection_confidence": "medium",
   "downloads": 0,
   "gallery": [],
   "icon_url": "https://avatars.githubusercontent.com/u/300181774?v=4",

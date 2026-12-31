@@ -28,6 +28,7 @@
   },
   "manifest_path": "example/src/main/resources/plugin.yml",
   "name": "ExamplePlugin",
+  "pending": true,
   "primary_target": "nkx",
   "server_version": "",
   "source": "https://github.com/Kanelucky/CommandRoute",
@@ -38,23 +39,5 @@
     "nkmot"
   ],
   "updated_at": 1785499029,
-  "versions": [
-    {
-      "changelog": "**Full Changelog**: https://github.com/Kanelucky/CommandRoute/commits/0.1.0",
-      "downloads": 0,
-      "files": [
-        {
-          "filename": "CommandRoute-0.1.0.jar",
-          "primary": true,
-          "sha256": "209379cc31843aab47b6333ed51a51174b6cfc3cddbaa0254454666af63a9375",
-          "size": 21334,
-          "url": "https://github.com/Kanelucky/CommandRoute/releases/download/0.1.0/CommandRoute-0.1.0.jar"
-        }
-      ],
-      "name": "0.1.0",
-      "prerelease": false,
-      "published_at": 1785496675,
-      "version": "0.1.0"
-    }
-  ]
+  "versions": []
 }

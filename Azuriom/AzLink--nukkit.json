@@ -12,6 +12,11 @@
       "url": "https://github.com/MaximeMichaud"
     },
     {
+      "avatar_url": "https://avatars.githubusercontent.com/u/25080946?v=4",
+      "name": "CryLegende",
+      "url": "https://github.com/CryLegende"
+    },
+    {
       "avatar_url": "https://avatars.githubusercontent.com/u/41928812?v=4",
       "name": "nickuc",
       "url": "https://github.com/nickuc"
@@ -35,6 +40,11 @@
       "avatar_url": "https://avatars.githubusercontent.com/u/44037970?v=4",
       "name": "hugoocoding",
       "url": "https://github.com/hugoocoding"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/60575816?v=4",
+      "name": "Akira13345",
+      "url": "https://github.com/Akira13345"
     }
   ],
   "categories": [],
@@ -62,13 +72,13 @@
   "server_version": "",
   "source": "https://github.com/Azuriom/AzLink",
   "stars": 32,
-  "summary": "The plugin to link your Azuriom website with your server",
+  "summary": "The plugin to link your Azuriom website with your server.",
   "targets": [
     "nkx",
     "nkmot",
     "pnx"
   ],
-  "updated_at": 1790794343,
+  "updated_at": 1798743655,
   "versions": [
     {
       "changelog": "## Changelog\r\n\r\n- Update Hytale version\r\n- Fix nLogin error on unregister",

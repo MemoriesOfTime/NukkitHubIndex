@@ -12,7 +12,7 @@
   "dependencies": [
     {
       "dependency_type": "optional",
-      "plugin_id": "SWorldEdit",
+      "plugin_id": "EssentialsNK",
       "version_range": ""
     },
     {
@@ -22,7 +22,7 @@
     },
     {
       "dependency_type": "optional",
-      "plugin_id": "WorldEdit",
+      "plugin_id": "SWorldEdit",
       "version_range": ""
     }
   ],
@@ -45,11 +45,11 @@
   "server_version": "",
   "source": "https://github.com/atishay000/KrikRegion",
   "stars": 0,
-  "summary": "A modscraft /rg menu like plugin for nukkit moded",
+  "summary": "GamePE style Region Protection and /gm toggle plugin for Nukkit-MOT",
   "targets": [
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1798632637,
+  "updated_at": 1798729129,
   "versions": []
 }

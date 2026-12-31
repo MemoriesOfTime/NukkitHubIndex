@@ -127,14 +127,14 @@
       "url": "https://github.com/bobhenl"
     },
     {
-      "avatar_url": "https://avatars.githubusercontent.com/u/10694593?v=4",
-      "name": "PyvesB",
-      "url": "https://github.com/PyvesB"
-    },
-    {
       "avatar_url": "https://avatars.githubusercontent.com/u/18164643?v=4",
       "name": "zisunny104",
       "url": "https://github.com/zisunny104"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/10694593?v=4",
+      "name": "PyvesB",
+      "url": "https://github.com/PyvesB"
     },
     {
       "avatar_url": "https://avatars.githubusercontent.com/u/59896907?v=4",
@@ -152,24 +152,14 @@
       "url": "https://github.com/PerchunPak"
     },
     {
-      "avatar_url": "https://avatars.githubusercontent.com/u/3718398?v=4",
-      "name": "galexrt",
-      "url": "https://github.com/galexrt"
-    },
-    {
-      "avatar_url": "https://avatars.githubusercontent.com/u/10363500?v=4",
-      "name": "Creeperface01",
-      "url": "https://github.com/Creeperface01"
-    },
-    {
-      "avatar_url": "https://avatars.githubusercontent.com/u/13738234?v=4",
-      "name": "Eyremba",
-      "url": "https://github.com/Eyremba"
-    },
-    {
       "avatar_url": "https://avatars.githubusercontent.com/u/20236173?v=4",
       "name": "inductor",
       "url": "https://github.com/inductor"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/65790633?v=4",
+      "name": "ksuvar",
+      "url": "https://github.com/ksuvar"
     },
     {
       "avatar_url": "https://avatars.githubusercontent.com/u/6012891?v=4",
@@ -182,54 +172,19 @@
       "url": "https://github.com/portlek"
     },
     {
-      "avatar_url": "https://avatars.githubusercontent.com/u/59678453?v=4",
-      "name": "developStorm",
-      "url": "https://github.com/developStorm"
+      "avatar_url": "https://avatars.githubusercontent.com/u/13738234?v=4",
+      "name": "Eyremba",
+      "url": "https://github.com/Eyremba"
     },
     {
-      "avatar_url": "https://avatars.githubusercontent.com/u/4625696?v=4",
-      "name": "RoboMWM",
-      "url": "https://github.com/RoboMWM"
+      "avatar_url": "https://avatars.githubusercontent.com/u/10363500?v=4",
+      "name": "Creeperface01",
+      "url": "https://github.com/Creeperface01"
     },
     {
-      "avatar_url": "https://avatars.githubusercontent.com/u/3246162?v=4",
-      "name": "skmedix",
-      "url": "https://github.com/skmedix"
-    },
-    {
-      "avatar_url": "https://avatars.githubusercontent.com/u/11409610?v=4",
-      "name": "Sander0542",
-      "url": "https://github.com/Sander0542"
-    },
-    {
-      "avatar_url": "https://avatars.githubusercontent.com/u/47499708?v=4",
-      "name": "SaolGhra",
-      "url": "https://github.com/SaolGhra"
-    },
-    {
-      "avatar_url": "https://avatars.githubusercontent.com/u/40311581?v=4",
-      "name": "SkipM4",
-      "url": "https://github.com/SkipM4"
-    },
-    {
-      "avatar_url": "https://avatars.githubusercontent.com/u/53542570?v=4",
-      "name": "SniperTVmc",
-      "url": "https://github.com/SniperTVmc"
-    },
-    {
-      "avatar_url": "https://avatars.githubusercontent.com/u/176787731?v=4",
-      "name": "TWJohnJohn20116",
-      "url": "https://github.com/TWJohnJohn20116"
-    },
-    {
-      "avatar_url": "https://avatars.githubusercontent.com/u/46647646?v=4",
-      "name": "XXY233",
-      "url": "https://github.com/XXY233"
-    },
-    {
-      "avatar_url": "https://avatars.githubusercontent.com/u/34498917?v=4",
-      "name": "stashenko",
-      "url": "https://github.com/stashenko"
+      "avatar_url": "https://avatars.githubusercontent.com/u/3718398?v=4",
+      "name": "galexrt",
+      "url": "https://github.com/galexrt"
     },
     {
       "avatar_url": "https://avatars.githubusercontent.com/u/80556999?v=4",
@@ -237,14 +192,64 @@
       "url": "https://github.com/TomPadmanathan"
     },
     {
+      "avatar_url": "https://avatars.githubusercontent.com/u/34498917?v=4",
+      "name": "stashenko",
+      "url": "https://github.com/stashenko"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/46647646?v=4",
+      "name": "XXY233",
+      "url": "https://github.com/XXY233"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/176787731?v=4",
+      "name": "TWJohnJohn20116",
+      "url": "https://github.com/TWJohnJohn20116"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/53542570?v=4",
+      "name": "SniperTVmc",
+      "url": "https://github.com/SniperTVmc"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/40311581?v=4",
+      "name": "SkipM4",
+      "url": "https://github.com/SkipM4"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/47499708?v=4",
+      "name": "SaolGhra",
+      "url": "https://github.com/SaolGhra"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/11409610?v=4",
+      "name": "Sander0542",
+      "url": "https://github.com/Sander0542"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/3246162?v=4",
+      "name": "skmedix",
+      "url": "https://github.com/skmedix"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/4625696?v=4",
+      "name": "RoboMWM",
+      "url": "https://github.com/RoboMWM"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/59678453?v=4",
+      "name": "developStorm",
+      "url": "https://github.com/developStorm"
+    },
+    {
+      "avatar_url": "https://avatars.githubusercontent.com/u/32383605?v=4",
+      "name": "10935336",
+      "url": "https://github.com/10935336"
+    },
+    {
       "avatar_url": "https://avatars.githubusercontent.com/u/75816946?v=4",
       "name": "ToxiWoxi",
       "url": "https://github.com/ToxiWoxi"
-    },
-    {
-      "avatar_url": "https://avatars.githubusercontent.com/u/24662388?v=4",
-      "name": "tkwhd123",
-      "url": "https://github.com/tkwhd123"
     },
     {
       "avatar_url": "https://avatars.githubusercontent.com/u/22937970?v=4",
@@ -297,9 +302,9 @@
       "url": "https://github.com/ColdeZhang"
     },
     {
-      "avatar_url": "https://avatars.githubusercontent.com/u/32383605?v=4",
-      "name": "10935336",
-      "url": "https://github.com/10935336"
+      "avatar_url": "https://avatars.githubusercontent.com/u/24662388?v=4",
+      "name": "tkwhd123",
+      "url": "https://github.com/tkwhd123"
     },
     {
       "avatar_url": "https://avatars.githubusercontent.com/u/68704415?v=4",
@@ -455,7 +460,7 @@
     "nkmot",
     "pnx"
   ],
-  "updated_at": 1798159049,
+  "updated_at": 1798727951,
   "versions": [
     {
       "changelog": "# 5.9 build 3986\r\n\r\nThis is a bugfix release for bug in previous release that prevented startup on some setups.\r\n\r\nPrevious release change log https://github.com/plan-player-analytics/Plan/releases/tag/5.9.3983\r\n\r\n# Bugfixes\r\n\r\n- Fixed database index creation on MySQL when running with innodb_default_row_format='COMPACT' instead of 'DYNAMIC' (related error: \"Specified key was too long; max key length is 3072 bytes\")",

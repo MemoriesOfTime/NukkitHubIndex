@@ -80,23 +80,6 @@
       "prerelease": false,
       "published_at": 1796223381,
       "version": "v2.2.0"
-    },
-    {
-      "changelog": "v1.24.0：聊天 AI、TTS、查在线与群管理增强；新增背包/末影箱指定格物品查询。",
-      "downloads": 0,
-      "files": [
-        {
-          "filename": "HuHoBot-Penguin-1.24.jar",
-          "primary": true,
-          "sha256": "6832795911ab1aebf0c4a4f62daffd346ded9e6a357be0b46b4c9e78511b82e0",
-          "size": 37508401,
-          "url": "https://github.com/MOCG3D/PenguinAgent/releases/download/v1.24.0/HuHoBot-Penguin-1.24.jar"
-        }
-      ],
-      "name": "v1.24.0",
-      "prerelease": false,
-      "published_at": 1795343960,
-      "version": "v1.24.0"
     }
   ]
 }

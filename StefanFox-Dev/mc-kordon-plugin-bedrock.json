@@ -39,7 +39,7 @@
   "primary_target": "nkx",
   "server_version": "",
   "source": "https://github.com/StefanFox-Dev/mc-kordon-plugin-bedrock",
-  "stars": 1,
+  "stars": 0,
   "summary": "Cloud-based proxy and server protection",
   "targets": [
     "nkx",

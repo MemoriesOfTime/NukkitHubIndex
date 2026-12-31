@@ -50,20 +50,6 @@
           "sha256": "216ee3a57919cdacca92dff84087794d60110e5f78b89055b7cbffa74f1d5112",
           "size": 22493946,
           "url": "https://github.com/SocialMoods/JOOQConnector-Hikari/releases/download/1.0.2/JOOQConnector-Nukkit-1.0.2.jar"
-        },
-        {
-          "filename": "JOOQConnector-PNX-1.0.2.jar",
-          "primary": false,
-          "sha256": "7c20a0d9714bf6dd64157e2f1d48d53eeced3bb5bd52ae427b85092a48a3e75a",
-          "size": 22493943,
-          "url": "https://github.com/SocialMoods/JOOQConnector-Hikari/releases/download/1.0.2/JOOQConnector-PNX-1.0.2.jar"
-        },
-        {
-          "filename": "JOOQConnector-WaterdogPE-1.0.2.jar",
-          "primary": false,
-          "sha256": "16f303eaf3dd2e4c23ea2bc14520ace9f4866d8bbf6bd5551f7f711f08e85e83",
-          "size": 22493973,
-          "url": "https://github.com/SocialMoods/JOOQConnector-Hikari/releases/download/1.0.2/JOOQConnector-WaterdogPE-1.0.2.jar"
         }
       ],
       "name": "1.0.2",
