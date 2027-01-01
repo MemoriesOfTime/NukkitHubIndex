@@ -33,7 +33,7 @@
     "nkx",
     "nkmot"
   ],
-  "updated_at": 1798736053,
+  "updated_at": 1798832989,
   "versions": [
     {
       "changelog": "BlobCache\r\n· Adapted the client-cache feature for Nukkit-MOT\r\n· Fixed the issue of it failing on certain versions\r\n· Fixed the issue where associations could not be displayed after expiration\r\n\r\n\r\nResourcePackCache\r\n· Fixed the issue of it failing after /reloadpack\r\n· Fixed the issue of ResourcePackCache not being able to be disabled via -reload\r\n· Fixed the issue where players could not join the server after signature exhaustion",

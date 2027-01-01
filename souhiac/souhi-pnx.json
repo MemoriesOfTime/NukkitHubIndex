@@ -36,8 +36,25 @@
   "targets": [
     "pnx"
   ],
-  "updated_at": 1798447813,
+  "updated_at": 1798788093,
   "versions": [
+    {
+      "changelog": "Compatibility release for Souhi v0.0.58. Optional CPS normalization is configured in the proxy or panel and defaults to off. This build updates the plugin version only. The PNX attack handler and wire protocol are unchanged. Existing v0.1.4 installations remain compatible.",
+      "downloads": 0,
+      "files": [
+        {
+          "filename": "souhi-pnx.jar",
+          "primary": true,
+          "sha256": "f0b14f453594d9150746eaf1043f1b5b27b254e1a0345507de1e589e9833e1f7",
+          "size": 66244,
+          "url": "https://github.com/souhiac/souhi-pnx/releases/download/v0.1.5/souhi-pnx.jar"
+        }
+      ],
+      "name": "SouhiPNX v0.1.5",
+      "prerelease": false,
+      "published_at": 1798788093,
+      "version": "v0.1.5"
+    },
     {
       "changelog": "Check for world changes before direct chunk and subchunk sends. Stop stale terrain resyncs and prevent an older ready confirmation from ending a newer transition. Built and tested against PowerNukkitX 3.0.6.",
       "downloads": 0,
